@@ -147,6 +147,10 @@ body.loaded .band{display:block;animation:bandIn .65s cubic-bezier(.2,.7,.2,1) b
  linear-gradient(180deg,rgba(2,10,7,.34),transparent 18%,transparent 76%,rgba(2,10,7,.62))}
 #doors.film-on .filmShade{opacity:1}
 #doors.film-out .filmShade{opacity:0;transition-duration:.72s}
+/* CSS velvet is ONLY a failure fallback — never shown while the film can play */
+#doors .curtain,#doors .seam,#doors .pelmet{display:none}
+#doors.css-fallback .curtain,#doors.css-fallback .seam,#doors.css-fallback .pelmet{display:block}
+#curtainFilm{background:#04120d none center/cover no-repeat}
 #doors .curtain{position:absolute;top:0;bottom:0;width:51%;will-change:transform;
  transition:transform 1.2s cubic-bezier(.76,0,.16,1);
  box-shadow:inset 0 -70px 90px rgba(0,0,0,.65),inset 0 46px 70px rgba(0,0,0,.6)}
@@ -185,7 +189,7 @@ body.loaded .band{display:block;animation:bandIn .65s cubic-bezier(.2,.7,.2,1) b
 #doors::after{content:"";position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .7s ease;
  background:radial-gradient(92% 76% at 50% 46%,transparent 52%,rgba(0,0,0,.58) 100%),
  linear-gradient(180deg,rgba(0,0,0,.45),transparent 20%,transparent 80%,rgba(0,0,0,.55))}
-#doors.closed::after{opacity:1}
+#doors.css-fallback.closed::after{opacity:1}
 /* warm light glowing through the centre seam while closed */
 #doors .seam{position:absolute;top:0;bottom:0;left:50%;width:2px;z-index:2;transform:translateX(-50%);opacity:0;transition:opacity .45s ease;
  background:linear-gradient(180deg,transparent,rgba(255,226,160,.9) 28%,rgba(255,242,208,1) 50%,rgba(255,226,160,.9) 72%,transparent);
@@ -345,6 +349,52 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
 .roomBar button{margin-left:auto;padding:13px 18px;border-radius:12px;background:linear-gradient(160deg,#f4e3b2,#e8cd93 55%,#c9a45c);color:#241a05;font-size:10px;font-weight:700;letter-spacing:.22em;text-indent:.22em;white-space:nowrap}
 @media(min-width:900px){.gallery.pro{grid-template-columns:repeat(3,1fr)}.gallery.pro figure:first-child{grid-column:span 2}.amen{grid-template-columns:repeat(3,1fr)}.roomBar{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100vw - 190px))}}
 @media(max-width:420px){.roomBar .rbPrice{font-size:16px}.roomBar button{padding:12px 13px}}
+/* ---------- GUEST REVIEWS (real Airbnb reviews, Khwaab & Sukoon) ---------- */
+.doorRating{margin-top:6px;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--gold2);opacity:calc(.45 + var(--focus)*.55);white-space:nowrap}
+.doorRating .drStars{color:var(--gold3)}
+.revWrap{margin-top:4px}
+.revSummary{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:20px;border:1px solid rgba(232,205,147,.45);border-radius:18px;
+ background:linear-gradient(160deg,rgba(18,61,44,.55),rgba(6,26,18,.65));box-shadow:inset 0 1px 0 rgba(255,243,208,.25),0 18px 40px rgba(0,0,0,.35)}
+.revScore{font-family:var(--f-serif);font-size:64px;line-height:.95;color:var(--gold2)}
+.revScore small{font-size:20px;color:rgba(243,234,216,.6)}
+.revSumMid{min-width:170px;flex:1}
+.revStars{font-size:17px;letter-spacing:.22em;color:var(--gold2);text-shadow:0 0 14px rgba(232,205,147,.45)}
+.revBadge{display:inline-block;margin-top:9px;padding:6px 12px;border:1px solid rgba(232,205,147,.65);border-radius:99px;background:rgba(4,18,13,.55);
+ font-size:8.5px;font-weight:700;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:var(--gold3)}
+.revCount{margin-top:9px;font-size:12.5px;font-weight:300;color:rgba(243,234,216,.85)}
+.revCount b{color:var(--gold2);font-weight:600}
+.revCats{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;margin:18px 2px 6px}
+.revCat .rcTop{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.04em;color:rgba(243,234,216,.88)}
+.revCat .rcTop b{color:var(--gold2);font-weight:600;font-variant-numeric:tabular-nums}
+.revCat .rcBar{height:3px;margin-top:6px;border-radius:3px;background:rgba(216,184,120,.22);overflow:hidden}
+.revCat .rcBar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#8a6d3b,var(--gold2));box-shadow:0 0 10px rgba(232,205,147,.55)}
+.revTrack{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:14px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+.revTrack::-webkit-scrollbar{display:none}
+.revTrack.dragging{cursor:grabbing;scroll-snap-type:none}
+.revCard{flex:0 0 min(82%,332px);scroll-snap-align:start;display:flex;flex-direction:column;padding:22px 20px 18px;position:relative;
+ border:1px solid rgba(232,205,147,.38);border-radius:110px 110px 18px 18px;
+ background:linear-gradient(170deg,rgba(18,61,44,.5),rgba(6,26,18,.72) 62%);box-shadow:inset 0 1px 0 rgba(255,243,208,.22),0 16px 36px rgba(0,0,0,.35)}
+.revCard::before{content:"";position:absolute;inset:5px;border:1px solid rgba(232,205,147,.18);border-radius:105px 105px 14px 14px;pointer-events:none}
+.revCard .rcStars{text-align:center;font-size:14px;letter-spacing:.3em;text-indent:.3em;color:var(--gold2)}
+.revCard blockquote{flex:1;margin-top:14px;font-family:var(--f-serif);font-style:italic;font-size:19.5px;font-weight:500;line-height:1.45;color:var(--ivory);text-align:center}
+.revWho{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px}
+.revWho .rcInit{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(232,205,147,.65);
+ background:radial-gradient(circle at 36% 30%,#2c5a44,#0d2b1f 70%);font-family:var(--f-display);font-size:14px;color:var(--gold2)}
+.revWho .rcName{font-size:13.5px;font-weight:600;letter-spacing:.03em;text-align:left}
+.revWho .rcSub{display:block;font-size:10px;font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,234,216,.62);margin-top:1px}
+.revFoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:8px}
+.revNav{display:flex;align-items:center;gap:10px}
+.revNav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(232,205,147,.55);background:rgba(4,18,13,.55);color:var(--gold2);font-size:17px;display:grid;place-items:center}
+.revNav button:disabled{opacity:.32}
+.revDots{display:flex;gap:6px}
+.revDots i{width:6px;height:6px;border-radius:50%;background:rgba(216,184,120,.35);transition:background .3s,transform .3s}
+.revDots i.on{background:var(--gold2);transform:scale(1.35)}
+.revHint{font-size:8.5px;letter-spacing:.3em;color:rgba(243,234,216,.6);text-transform:uppercase}
+.revSource{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(216,184,120,.7);padding-bottom:3px}
+@media(min-width:900px){.revCats{grid-template-columns:repeat(3,1fr)}.revCard{flex-basis:332px}}
+@media(max-width:430px){.revCats{grid-template-columns:1fr}.revScore{font-size:52px}.revSource{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.revDots i{transition:none}}
 /* ---------- LIGHTBOX ---------- */
 #lightbox{position:fixed;inset:0;z-index:90;display:none;background:rgba(2,8,5,.96);backdrop-filter:blur(8px)}
 #lightbox.open{display:flex;flex-direction:column}
@@ -552,7 +602,7 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
 </nav>
 
 <div id="doorGlow" aria-hidden="true"></div>
-<div id="doors" aria-hidden="true"><div class="curtain left"></div><div class="curtain right"></div><div class="seam"></div><div class="pelmet"></div><video id="curtainFilm" muted playsinline preload="metadata" poster="__ASSET_66__" src="__ASSET_67__" tabindex="-1"></video><div class="filmShade"></div></div>
+<div id="doors" aria-hidden="true"><div class="curtain left"></div><div class="curtain right"></div><div class="seam"></div><div class="pelmet"></div><video id="curtainFilm" autoplay muted playsinline webkit-playsinline preload="auto" poster="__ASSET_66__" src="__ASSET_67__" tabindex="-1"></video><div class="filmShade"></div></div>
 <div id="doorLabel"><div class="arch"><div class="eyebrow" id="doorEyebrow">FLOOR</div><div class="big" id="doorBig">G</div><div class="hair"></div><div id="doorName"></div></div></div>
 <!-- GLASS BOOKING FORM -->
 <div id="bookWrap" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
@@ -669,6 +719,9 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
 <script src="assets/assets-19.js"></script>
 <script src="assets/assets-20.js"></script>
 <script src="assets/assets-21.js"></script>
+<script src="assets/assets-22.js"></script>
+<script src="assets/assets-23.js"></script>
+<script src="assets/assets-24.js"></script>
 <script>window.__MAP={"calm-cover-201.jpg": 0, "calm-cover-202.jpg": 1, "calm-cover-203.jpg": 2, "calm-cover-204.jpg": 3, "calm-cover-205.jpg": 4, "calm-cover-206.jpg": 5, "calm-cover-207.jpg": 6, "calm-cover-208.jpg": 7, "flat4-bathroom-dark-moon.jpg": 8, "flat4-bathroom-light.jpg": 9, "flat4-black-balcony-panel.jpg": 10, "flat4-black-bathroom-panel.jpg": 11, "flat4-black-dining-panel.jpg": 12, "flat4-black-kitchenette-panel.jpg": 13, "flat4-emerald-balcony-panel.jpg": 14, "flat4-emerald-dining-panel.jpg": 15, "flat4-emerald-forest-wide.jpg": 16, "flat4-emerald-kitchenette-panel.jpg": 17, "flat4-emerald-welcome-lily.jpg": 18, "flat4-emerald-wide-variant.jpg": 19, "flat4-emerald-wide.jpg": 20, "flat4-gul-cover.jpg": 21, "flat4-kitchenette-door.jpg": 22, "flat4-maroon-welcome.jpg": 23, "flat4-navy-balcony-panel.jpg": 24, "flat4-navy-bedroom-armchair.jpg": 25, "flat4-navy-dining-panel.jpg": 26, "flat4-navy-kitchenette.jpg": 27, "flat4-navy-moon-wide.jpg": 28, "flat4-navy-reverse-wardrobe.jpg": 29, "flat4-navy-welcome-hydrangea.jpg": 30, "flat4-navy-welcome-plant.jpg": 31, "flat4-navy-welcome-white.jpg": 32, "flat4-raaz-cover.jpg": 33, "sig-101-bedroom.jpg": 34, "sig-101-living.jpg": 35, "sig-101-screen.jpg": 36, "sig-102-bedroom.jpg": 37, "sig-102-living.jpg": 38, "sig-102-screen.jpg": 39, "sig-103-bedroom.jpg": 40, "sig-103-living.jpg": 41, "sig-103-screen.jpg": 42, "sig-104-bedroom.jpg": 43, "sig-104-living.jpg": 44, "sig-104-screen.jpg": 45, "sig-105-bedroom.jpg": 46, "sig-105-living.jpg": 47, "sig-105-screen.jpg": 48, "sig-106-bedroom.jpg": 49, "sig-106-living.jpg": 50, "sig-106-screen.jpg": 51, "sig-107-bedroom.jpg": 52, "sig-107-living.jpg": 53, "sig-107-screen.jpg": 54, "sig-108-bedroom.jpg": 55, "sig-108-living.jpg": 56, "sig-108-screen.jpg": 57, "studio-cafe.jpg": 58, "studio-day.jpg": 59, "studio-kitchen.jpg": 60, "studio-night.jpg": 61, "studio-wide.jpg": 62};window.__M=function(k){return window.__A[window.__MAP[k]]};(function(){document.querySelectorAll("*").forEach(function(el){for(var k=0;k<el.attributes.length;k++){var a=el.attributes[k];var m=a.value.match(/^__ASSET_(\d+)__$/);if(m){a.value=window.__A[+m[1]];}}});document.querySelectorAll('script[type="application/ld+json"]').forEach(function(x){x.textContent=x.textContent.replace(/__ASSET_(\d+)__/g,function(_,i){return window.__A[+i]})})})();</script>
 <script>
 const WA='https://wa.me/919990585926?text='; /* booking WhatsApp per owner */
@@ -797,8 +850,26 @@ const FLOORS={
 1:{label:'1',name:'Floor 1 · The Dream Homes',bg:window.__A[84],poster:window.__A[85],
  note:'Khwaab & Sukoon — two homes, two doors: the dream and the peace. Drag sideways, tap a door to enter.',
  rooms:[
- {num:'KHWAAB',title:'Khwaab by 12STORIES',desc:'The dream. Fairy-light flower deck, king bed and a moonlit bedroom in Sector 57 — a Guest Favourite home.',cover:window.__A[86],film:window.__A[84],poster:window.__A[85],filmCaption:'Khwaab — the dream, under fairy lights.',photos:[window.__A[87],window.__A[86],window.__A[88]],badge:'Guest Favourite · Sector 57',rating:'Guest Favourite · ★ 5.0 · 15 reviews',checkin:'Check-in 1–8 PM (lockbox) · Check-out 10 AM',amenities:['Fairy-light flower balcony','65-inch 4K TV','L-shaped sofa','Dedicated workspace','Full kitchen','Washing machine','Wi-Fi · Air conditioning','Parking · Lift · Power backup'],facts:['Sector 57, Gurugram','1BHK','Up to 3 guests','King bed + sofa bed','★ 5.0 · 15 reviews'],rules:['Check-in 1–8 PM by lockbox · Check-out 10 AM','Government ID required for all guests','Smoking only on the flower balcony','No pets · No parties','Quiet hours 11 PM – 7 AM'],price:'₹2,999 / night + taxes',airbnb:'https://www.airbnb.com/h/khwaab'},
- {num:'SUKOON',title:'Sukoon by 12STORIES',desc:'The peace. A private hot jacuzzi, steam and petals in Sushant Lok, Sector 43 — a Guest Favourite home.',cover:window.__A[89],film:window.__A[90],poster:window.__A[91],filmCaption:'Sukoon — the jacuzzi, steam and petals.',photos:[window.__A[89],window.__A[92],window.__A[93],window.__A[94]],badge:'Guest Favourite · Sector 43',rating:'Guest Favourite · ★ 4.83 · 24 reviews',checkin:'Check-in 1–8 PM · Check-out 10 AM',amenities:['Private hot jacuzzi','Kitchen','Balcony','Dedicated workspace','Wi-Fi · Air conditioning','Parking','Caretaker','Pets allowed'],facts:['Sector 43, Sushant Lok','1BHK','Up to 3 guests','Double bed + sofa bed','★ 4.83 · 24 reviews'],rules:['Check-in 1–8 PM · Check-out 10 AM','Government ID required for all guests','Shower before the jacuzzi · No food or drink inside it','Pets allowed · No parties','Quiet hours 11 PM – 7 AM'],price:'₹2,999 / night + taxes',airbnb:'https://www.airbnb.com/h/sukoonbytwelvestories'}]},
+ {num:'KHWAAB',title:'Khwaab by 12STORIES',desc:'The dream. Fairy-light flower deck, king bed and a moonlit bedroom in Sector 57 — a Guest Favourite home.',cover:window.__A[86],film:window.__A[84],poster:window.__A[85],filmCaption:'Khwaab — the dream, under fairy lights.',photos:[window.__A[87],window.__A[86],window.__A[88]],badge:'Guest Favourite · Sector 57',rating:'Guest Favourite · ★ 5.0 · 15 reviews',checkin:'Check-in 1–8 PM (lockbox) · Check-out 10 AM',amenities:['Fairy-light flower balcony','65-inch 4K TV','L-shaped sofa','Dedicated workspace','Full kitchen','Washing machine','Wi-Fi · Air conditioning','Parking · Lift · Power backup'],facts:['Sector 57, Gurugram','1BHK','Up to 3 guests','King bed + sofa bed','★ 5.0 · 15 reviews'],rules:['Check-in 1–8 PM by lockbox · Check-out 10 AM','Government ID required for all guests','Smoking only on the flower balcony','No pets · No parties','Quiet hours 11 PM – 7 AM'],price:'₹2,999 / night + taxes',airbnb:'https://www.airbnb.com/h/khwaab',
+ reviews:{score:'5.0',count:15,fiveStar:'100% 5-star reviews',
+  cats:[['Cleanliness',5.0],['Communication',5.0],['Accuracy',4.9],['Check-in',4.9],['Location',4.9],['Value',4.9]],
+  cards:[['Divya','Easily the nicest AirBnB I have stayed at in terms of space, cleanliness and convenience. Will highly recommend this to anyone transiting through Delhi!'],
+  ['Komal','We had a wonderful stay! The place was really good, clean, and beautifully maintained.'],
+  ['Jatin','Had a wonderful stay! The place was clean, comfortable, and exactly as described.'],
+  ['Aditya','Highly recommended! A perfect stay if you are looking for a clean, peaceful, aesthetically pleasing, and spacious place.'],
+  ['Arpit','My first time in Gurugram in a BnB and the stay was perfect!! The hosts were very kind and helpful'],
+  ['Anshul','The location was very great and a market nearby. The stay was very relaxing and had all the amenities listed'],
+  ['Deepanshu','Ankush was an amazing host! Extremely welcoming, polite, and responsive throughout our stay.']]}},
+ {num:'SUKOON',title:'Sukoon by 12STORIES',desc:'The peace. A private hot jacuzzi, steam and petals in Sushant Lok, Sector 43 — a Guest Favourite home.',cover:window.__A[89],film:window.__A[90],poster:window.__A[91],filmCaption:'Sukoon — the jacuzzi, steam and petals.',photos:[window.__A[89],window.__A[92],window.__A[93],window.__A[94]],badge:'Guest Favourite · Sector 43',rating:'Guest Favourite · ★ 4.83 · 24 reviews',checkin:'Check-in 1–8 PM · Check-out 10 AM',amenities:['Private hot jacuzzi','Kitchen','Balcony','Dedicated workspace','Wi-Fi · Air conditioning','Parking','Caretaker','Pets allowed'],facts:['Sector 43, Sushant Lok','1BHK','Up to 3 guests','Double bed + sofa bed','★ 4.83 · 24 reviews'],rules:['Check-in 1–8 PM · Check-out 10 AM','Government ID required for all guests','Shower before the jacuzzi · No food or drink inside it','Pets allowed · No parties','Quiet hours 11 PM – 7 AM'],price:'₹2,999 / night + taxes',airbnb:'https://www.airbnb.com/h/sukoonbytwelvestories',
+ reviews:{score:'4.83',count:24,fiveStar:'88% 5-star reviews',
+  cats:[['Check-in',5.0],['Communication',4.9],['Accuracy',4.8],['Location',4.8],['Value',4.8],['Cleanliness',4.7]],
+  cards:[['Jayant','The place was exactly as described. Really loved the stay, especially the jacuzzi.'],
+  ['Harsh','Great for a soothing and comfortable stay, check-in/out very smooth and hassle free... everything felt very private'],
+  ['Anuj','Clean and well-maintained, check-in super easy, private jacuzzi was definitely the highlight.'],
+  ['Srishti','The checkin, coordination, stay, vibes and the highlight JACUZZI. Everything was great.'],
+  ['Pallav','Had an amazing stay! The room was absolutely fantastic, and the jacuzzi experience was the cherry on top.'],
+  ['Urvij','Fantastic place! Very aesthetically pleasing, well-maintained, equipped with all amenities'],
+  ['Shashank','Had an incredible stay! The space was spotless, beautifully designed, and very comfortable.']]}}]},
 2:{label:'2',name:'Floor 2 · The Calm Collection',note:'Eight normal studios — the same layout as the Signature floor, without themed decor: plain beige walls. Drag sideways, tap a door to enter.',bgImg:window.__A[95],poster:window.__A[95],
  rooms:Array.from({length:8},(_,i)=>({num:'20'+(i+1),title:'Studio 20'+(i+1)+' by 12STORIES',style:'Beige walls · no decor',
   desc:'Normal studio in the same layout as the Signature floor — living area, bedroom and TV wall, with plain beige walls and no themed decor or wallpaper.',
@@ -820,7 +891,9 @@ const FLOORS={
 let cur=0,busy=false,curtainPlays=0,curtainFailed=false;
 const $=id=>document.getElementById(id);
 const curtainFilm=$('curtainFilm');
-if(curtainFilm)curtainFilm.addEventListener('error',()=>{curtainFailed=true});
+if(curtainFilm){curtainFilm.muted=true;curtainFilm.playsInline=true;curtainFilm.preload='auto';
+ curtainFilm.addEventListener('error',()=>{curtainFailed=true});
+ try{curtainFilm.load()}catch(e){}}
 function imgRetry(im){if(im.dataset.retried)return;im.dataset.retried='1';
  setTimeout(()=>{im.src=im.src.split('?')[0]+'?r=1'},600)}
 function setLiftInd(f){$('liftInd').textContent=FLOORS[f].label;$('liftName').textContent=FLOORS[f].name.split('· ')[1]||FLOORS[f].name}
@@ -832,52 +905,63 @@ function goFloor(f){
  if(busy)return;busy=true;const fl=FLOORS[f];const from=cur;
  $('doorEyebrow').textContent=f===0?'GROUND FLOOR':'FLOOR';$('doorBig').textContent=fl.label;$('doorName').textContent=fl.name.split('· ')[1]||fl.name;
  const doors=$('doors');
- const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- const useFilm=!reduce&&!curtainFailed&&curtainFilm&&curtainFilm.readyState>=2;
- doors.classList.remove('film-on','film-out','closed');
- $('doorLabel').classList.toggle('film',!!useFilm);
+ doors.classList.remove('film-on','film-out','closed','css-fallback');
+ $('doorLabel').classList.remove('on');
  doors.classList.add('active');
+ const rate=curtainPlays===0?1.22:1.5;
+ const at=t=>Math.round(t*1000/rate); /* film-time -> wall-time */
  /* lift indicator counts through the floors it passes */
  const steps=Math.abs(f-from);let s=0;
  document.querySelectorAll('.lbtn[data-f]').forEach(b=>b.classList.toggle('active',+b.dataset.f===f));
- const countMs=useFilm?Math.round(3000/(curtainPlays===0?1.22:1.5)):620;
- if(steps>0){const iv=setInterval(()=>{s++;const at=from+Math.sign(f-from)*s;
-   setLiftInd(at);if(s>=steps)clearInterval(iv)},Math.max(140,countMs/steps));}
- if(useFilm){
-   /* owner film: closed velvet parts to the gold 12 STORIES reveal, floor card
-      centred over the glow, then the film melts into the corridor behind it.
-      First opening plays full and slow; repeats run a touch faster. */
-   const rate=curtainPlays===0?1.22:1.5;curtainPlays++;
-   const at=t=>Math.round(t*1000/rate); /* film-time → wall-time */
-   doors.classList.add('film-on');
-   try{curtainFilm.pause();curtainFilm.currentTime=0;curtainFilm.playbackRate=rate;
-     const p=curtainFilm.play();
-     if(p&&p.catch)p.catch(()=>{curtainFailed=true;doors.classList.remove('film-on');doors.classList.add('closed')});
-   }catch(e){curtainFailed=true;doors.classList.remove('film-on');doors.classList.add('closed')}
-   setTimeout(()=>$('doorLabel').classList.add('on'),at(3.18));
-   setTimeout(()=>{renderFloor(f);show('floorView');cur=f;setLiftInd(f);playVisible()},at(3.78));
-   setTimeout(()=>{ /* film fades, light spills, corridor revealed */
-     $('doorLabel').classList.remove('on');
-     const glow=$('doorGlow');glow.classList.remove('spill');void glow.offsetWidth;glow.classList.add('spill');
-     doors.classList.add('film-out');doors.classList.remove('closed');
-     const ind=$('liftInd');ind.classList.remove('ding');void ind.offsetWidth;ind.classList.add('ding');
-   },at(4.08));
-   setTimeout(()=>{doors.classList.remove('active','film-on','film-out');
-     try{curtainFilm.pause()}catch(e){} busy=false},at(4.08)+760);
-   return;
+ if(steps>0){const iv=setInterval(()=>{s++;const a=from+Math.sign(f-from)*s;
+   setLiftInd(a);if(s>=steps)clearInterval(iv)},Math.max(140,at(3)/steps));}
+ let timers=[],started=false,fellBack=false;
+ const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+ function reveal(){const glow=$('doorGlow');glow.classList.remove('spill');void glow.offsetWidth;glow.classList.add('spill');
+   const ind=$('liftInd');ind.classList.remove('ding');void ind.offsetWidth;ind.classList.add('ding')}
+ function cssFallback(){ /* only if the film truly cannot play */
+   if(fellBack)return;fellBack=true;started=true;curtainFailed=true;
+   timers.forEach(clearTimeout);timers=[];
+   try{curtainFilm&&curtainFilm.pause()}catch(e){}
+   doors.classList.remove('film-on','film-out');
+   $('doorLabel').classList.remove('film');
+   doors.classList.add('css-fallback');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>doors.classList.add('closed')));
+   later(()=>$('doorLabel').classList.add('on'),620);
+   later(()=>{renderFloor(f);show('floorView');cur=f;setLiftInd(f);
+     later(()=>{$('doorLabel').classList.remove('on');reveal();
+       doors.classList.remove('closed');playVisible();
+       later(()=>{doors.classList.remove('active','css-fallback');busy=false},1260);
+     },560);
+   },1020);
  }
- /* fallback: CSS velvet curtains */
- requestAnimationFrame(()=>requestAnimationFrame(()=>doors.classList.add('closed')));
- setTimeout(()=>$('doorLabel').classList.add('on'),620);
- setTimeout(()=>{renderFloor(f);show('floorView');cur=f;setLiftInd(f);
-   setTimeout(()=>{ /* curtains part, light spills, floor revealed */
-     $('doorLabel').classList.remove('on');
-     const glow=$('doorGlow');glow.classList.remove('spill');void glow.offsetWidth;glow.classList.add('spill');
-     doors.classList.remove('closed');playVisible();
-     const ind=$('liftInd');ind.classList.remove('ding');void ind.offsetWidth;ind.classList.add('ding');
-     setTimeout(()=>{doors.classList.remove('active');busy=false},1260);
-   },560);
- },1020);
+ if(curtainFailed||!curtainFilm){cssFallback();return}
+ /* Owner emerald curtain film on EVERY floor switch: closed velvet parts
+    to the gold 12 STORIES reveal, centred floor card over the glow, then
+    the film melts into the corridor. No readyState gate — the poster holds
+    the frame while the (preloaded) film starts, and the timeline begins
+    the moment playback actually begins. */
+ curtainPlays++;
+ $('doorLabel').classList.add('film');
+ doors.classList.add('film-on');
+ function begin(){if(started||fellBack)return;started=true;
+   later(()=>$('doorLabel').classList.add('on'),at(3.18));
+   later(()=>{renderFloor(f);show('floorView');cur=f;setLiftInd(f);playVisible()},at(3.78));
+   later(()=>{$('doorLabel').classList.remove('on');reveal();
+     doors.classList.add('film-out')},at(4.08));
+   later(()=>{doors.classList.remove('active','film-on','film-out');
+     try{curtainFilm.pause()}catch(e){} busy=false},at(4.08)+760);
+ }
+ later(()=>{if(!started)cssFallback()},1800); /* stall guard */
+ try{
+   curtainFilm.muted=true;curtainFilm.playsInline=true;curtainFilm.preload='auto';
+   curtainFilm.pause();
+   try{curtainFilm.currentTime=0}catch(e){}
+   curtainFilm.playbackRate=rate;
+   curtainFilm.addEventListener('playing',begin,{once:true});
+   const p=curtainFilm.play();
+   if(p&&p.then)p.then(begin).catch(()=>{if(!started)cssFallback()});
+ }catch(e){cssFallback()}
 }
 function renderFloor(f){const fl=FLOORS[f];
  /* Corridor covers load EAGERLY: lazy images inside a sideways-scrolling
@@ -891,6 +975,7 @@ function renderFloor(f){const fl=FLOORS[f];
   <button class="door" data-i="${i}" onclick="openRoom(${f},${i},this)" aria-label="Enter ${r.num} ${r.title}${r.style?', '+r.style+' styling':''} — ${r.price}"><div class="media">
    ${r.cover?`<img class="coverImg" src="${r.cover}" alt="${r.title} — ${flatAlt[r.cover.split('/').pop()]||'studio cover'}" loading="eager" fetchpriority="${i<2?'high':'low'}" decoding="async" onerror="imgRetry(this)">${r.style?`<span class="styleTag">${r.style}</span>`:''}`:`<video muted loop playsinline preload="none" poster="${r.poster}" data-src="${r.film}"></video>`}<span class="knob"></span>
    <div class="info"><div class="num">${r.num}</div><h3>${r.title}</h3><p>${r.desc}</p>
+   ${r.reviews?`<div class="doorRating"><span class="drStars">★</span> ${r.reviews.score} · ${r.reviews.count} reviews · Guest Favourite</div>`:''}
    <div class="priceRow"><span class="price">${r.price}</span><span class="enterCue">${f===0?'CHOOSE ↑':'ENTER →'}</span></div></div>
   </div></button>`).join('')}</div><div class="hint">← DRAG · TAP A DOOR →</div>`;
  initCorridor(f);
@@ -1016,6 +1101,54 @@ function openRoom(f,i,el){
    setTimeout(()=>{openingRoom=false;renderRoom(f,i)},270);
  }else renderRoom(f,i);
 }
+/* Real guest reviews from Airbnb (extracted 19 Dec 2026) — shown only
+   where a listing's reviews were verified: Khwaab & Sukoon. */
+function reviewsHTML(r){const v=r.reviews;if(!v)return'';
+ return `<div class="secHead"><h3>Guest reviews</h3><span>Real guest reviews from Airbnb</span></div>
+ <div class="revWrap" role="region" aria-label="Guest reviews for ${r.title} from Airbnb">
+  <div class="revSummary"><div class="revScore">${v.score}<small> / 5</small></div>
+   <div class="revSumMid"><div class="revStars" role="img" aria-label="Rated ${v.score} out of 5 stars">★★★★★</div>
+   <span class="revBadge">Guest Favourite</span>
+   <div class="revCount"><b>${v.count} reviews</b> · ${v.fiveStar}</div></div></div>
+  <div class="revCats">${v.cats.map(c=>`<div class="revCat"><div class="rcTop"><span>${c[0]}</span><b>${c[1].toFixed(1)}</b></div><div class="rcBar"><i style="width:${(c[1]/5*100).toFixed(0)}%"></i></div></div>`).join('')}</div>
+  <div class="revTrack" tabindex="0" aria-label="Swipe through guest reviews">${v.cards.map(c=>`
+   <article class="revCard"><div class="rcStars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+    <blockquote>“${c[1]}”</blockquote>
+    <div class="revWho"><span class="rcInit" aria-hidden="true">${c[0][0]}</span><span class="rcName">${c[0]}<span class="rcSub">Airbnb guest</span></span></div>
+   </article>`).join('')}</div>
+  <div class="revFoot"><div class="revNav">
+    <button type="button" class="revPrev" aria-label="Previous review">‹</button>
+    <span class="revDots" aria-hidden="true">${v.cards.map((c,ci)=>`<i${ci===0?' class="on"':''}></i>`).join('')}</span>
+    <button type="button" class="revNext" aria-label="Next review">›</button></div>
+   <span class="revHint">Swipe for more</span>
+   ${r.airbnb?`<a class="revSource" target="_blank" rel="noopener" href="${r.airbnb}">Read all ${v.count} on Airbnb →</a>`:''}
+  </div></div>`;
+}
+function initReviews(){
+ const track=document.querySelector('#roomView .revTrack');if(!track)return;
+ const cards=[...track.querySelectorAll('.revCard')];
+ const dots=[...document.querySelectorAll('#roomView .revDots i')];
+ const prev=document.querySelector('#roomView .revPrev'),next=document.querySelector('#roomView .revNext');
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let idx=0,raf=0;
+ function paint(){raf=0;let best=0,bestD=1e9;
+  cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-track.scrollLeft-2);if(d<bestD){bestD=d;best=i}});
+  idx=best;dots.forEach((d,i)=>d.classList.toggle('on',i===idx));
+  if(prev)prev.disabled=idx===0;if(next)next.disabled=idx===cards.length-1}
+ function go(i){i=Math.max(0,Math.min(cards.length-1,i));
+  track.scrollTo({left:cards[i].offsetLeft-2,behavior:reduce?'auto':'smooth'})}
+ track.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(paint)},{passive:true});
+ if(prev)prev.addEventListener('click',()=>go(idx-1));
+ if(next)next.addEventListener('click',()=>go(idx+1));
+ /* desktop grab-and-drag, same feel as the corridor */
+ track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;
+  const x0=e.clientX,s0=track.scrollLeft;track.classList.add('dragging');
+  const move=ev=>{track.scrollLeft=s0-(ev.clientX-x0)};
+  const up=()=>{track.classList.remove('dragging');
+   window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);go(idx)};
+  window.addEventListener('pointermove',move);window.addEventListener('pointerup',up)});
+ paint();
+}
 function renderRoom(f,i){const r=FLOORS[f].rooms[i];
  document.querySelectorAll('#floorView video').forEach(v=>{if(!v.paused)v.pause()});
  const pro=f>=1;
@@ -1046,6 +1179,7 @@ function renderRoom(f,i){const r=FLOORS[f].rooms[i];
   <div class="secHead"><h3>Gallery</h3><span>${r.photos.length} photos · tap to enlarge</span></div>
   <div class="gallery pro">${r.photos.map((p,pi)=>`<figure><button type="button" onclick="openLightbox(${f},${i},${pi})" aria-label="Enlarge photo: ${capOf(p)}"><img loading="${pi===0?'eager':'lazy'}" decoding="async" onerror="imgRetry(this)" src="${p}" alt="${altOf(r,p,pi)}"></button><figcaption>${capOf(p)}</figcaption></figure>`).join('')}</div>
   ${r.expect?`<div class="expect">${r.expect}</div>`:''}
+  ${reviewsHTML(r)}
   ${r.amenities?`<div class="secHead"><h3>Amenities</h3></div><ul class="amen">${r.amenities.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
   ${r.rules?`<div class="secHead"><h3>House rules</h3></div><ul class="amen rules">${r.rules.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
   <div class="ctaRow" style="margin-top:26px"><button class="cta fill" onclick="openBooking('${r.title}')">BOOK THIS STAY</button>
@@ -1056,7 +1190,7 @@ function renderRoom(f,i){const r=FLOORS[f].rooms[i];
   <div class="roomBar"><div><span class="rbPrice">${r.price}</span><span class="rbMeta">${r.num} · ${FLOORS[f].name.split('· ')[1]||''}</span></div>
   <button type="button" onclick="openBooking('${r.title}')">BOOK →</button></div>`;
  }
- show('roomView');$('roomView').scrollTop=0;playVisible();
+ show('roomView');$('roomView').scrollTop=0;initReviews();playVisible();
 }
 /* ---------- LIGHTBOX ---------- */
 let lb=null,lbReturn=null;
