@@ -541,7 +541,16 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
 @media(max-width:380px){#storyCard .dir div{font-size:9px;letter-spacing:.08em;gap:7px}#loader .dir span{font-size:8.5px}#storyCard{padding:14px 13px 11px}}
 @media(max-height:640px){#loader .ring{width:46px;height:46px}#loader h1{font-size:21px;margin-top:8px}#loader .tag{font-size:15px}#storyCard{margin-top:10px;padding:12px 14px 10px}#storyCard .lead{font-size:16.5px}#storyCard .dir div{padding:3.5px 2px}#storyCard .fine{font-size:11.5px;margin-top:7px}#loadBarWrap{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body>
+</style>
+<style>
+.bookDates{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.bookDates label{flex:1;min-width:130px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.bookDates input,.bookDates select{width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);background:rgba(0,0,0,.35);color:#fff;font-size:15px;color-scheme:dark}
+.availNote{font-size:13px;opacity:.85;margin:8px 0 2px}
+.roomLogo{width:150px;height:150px;object-fit:cover;border-radius:16px;border:1px solid rgba(212,175,55,.5);float:right;margin:0 0 12px 16px}
+@media(max-width:560px){.roomLogo{width:104px;height:104px}}
+</style>
+</head><body>
 
 <!-- LOADING / INTRO -->
 <div id="loader" role="status" aria-label="Loading 12STORIES">
@@ -722,6 +731,7 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
 <script src="assets/assets-22.js"></script>
 <script src="assets/assets-23.js"></script>
 <script src="assets/assets-24.js"></script>
+<script src="assets/airbnb-logos.js"></script>
 <script>window.__MAP={"calm-cover-201.jpg": 0, "calm-cover-202.jpg": 1, "calm-cover-203.jpg": 2, "calm-cover-204.jpg": 3, "calm-cover-205.jpg": 4, "calm-cover-206.jpg": 5, "calm-cover-207.jpg": 6, "calm-cover-208.jpg": 7, "flat4-bathroom-dark-moon.jpg": 8, "flat4-bathroom-light.jpg": 9, "flat4-black-balcony-panel.jpg": 10, "flat4-black-bathroom-panel.jpg": 11, "flat4-black-dining-panel.jpg": 12, "flat4-black-kitchenette-panel.jpg": 13, "flat4-emerald-balcony-panel.jpg": 14, "flat4-emerald-dining-panel.jpg": 15, "flat4-emerald-forest-wide.jpg": 16, "flat4-emerald-kitchenette-panel.jpg": 17, "flat4-emerald-welcome-lily.jpg": 18, "flat4-emerald-wide-variant.jpg": 19, "flat4-emerald-wide.jpg": 20, "flat4-gul-cover.jpg": 21, "flat4-kitchenette-door.jpg": 22, "flat4-maroon-welcome.jpg": 23, "flat4-navy-balcony-panel.jpg": 24, "flat4-navy-bedroom-armchair.jpg": 25, "flat4-navy-dining-panel.jpg": 26, "flat4-navy-kitchenette.jpg": 27, "flat4-navy-moon-wide.jpg": 28, "flat4-navy-reverse-wardrobe.jpg": 29, "flat4-navy-welcome-hydrangea.jpg": 30, "flat4-navy-welcome-plant.jpg": 31, "flat4-navy-welcome-white.jpg": 32, "flat4-raaz-cover.jpg": 33, "sig-101-bedroom.jpg": 34, "sig-101-living.jpg": 35, "sig-101-screen.jpg": 36, "sig-102-bedroom.jpg": 37, "sig-102-living.jpg": 38, "sig-102-screen.jpg": 39, "sig-103-bedroom.jpg": 40, "sig-103-living.jpg": 41, "sig-103-screen.jpg": 42, "sig-104-bedroom.jpg": 43, "sig-104-living.jpg": 44, "sig-104-screen.jpg": 45, "sig-105-bedroom.jpg": 46, "sig-105-living.jpg": 47, "sig-105-screen.jpg": 48, "sig-106-bedroom.jpg": 49, "sig-106-living.jpg": 50, "sig-106-screen.jpg": 51, "sig-107-bedroom.jpg": 52, "sig-107-living.jpg": 53, "sig-107-screen.jpg": 54, "sig-108-bedroom.jpg": 55, "sig-108-living.jpg": 56, "sig-108-screen.jpg": 57, "studio-cafe.jpg": 58, "studio-day.jpg": 59, "studio-kitchen.jpg": 60, "studio-night.jpg": 61, "studio-wide.jpg": 62};window.__M=function(k){return window.__A[window.__MAP[k]]};(function(){document.querySelectorAll("*").forEach(function(el){for(var k=0;k<el.attributes.length;k++){var a=el.attributes[k];var m=a.value.match(/^__ASSET_(\d+)__$/);if(m){a.value=window.__A[+m[1]];}}});document.querySelectorAll('script[type="application/ld+json"]').forEach(function(x){x.textContent=x.textContent.replace(/__ASSET_(\d+)__/g,function(_,i){return window.__A[+i]})})})();</script>
 <script>
 const WA='https://wa.me/919990585926?text='; /* booking WhatsApp per owner */
@@ -843,6 +853,45 @@ const sigCover=n=>n===106?window.__A[49]:sigPhotos(n)[0];
 /* NOTE: source clips were name-swapped — khwaab-v.* is the Sukoon jacuzzi
    film and khwaab-dream-v.* is the Khwaab bedroom film (both verified from
    frames). Mapping below is correct; do not "fix" it by filename. */
+
+/* ===== Airbnb sync config (Floor 4 / Sector 52 studios) =====
+   Each room links to its exact Airbnb listing. Date picker deep-links to
+   Airbnb with check_in/check_out/guests so availability + taxes are live.
+   CALENDAR SYNC: paste each listing's Airbnb iCal export URL into `ical`
+   below (Airbnb host: Calendar > Availability > Connect calendars >
+   Export calendar). Once pasted, the site fetches it and marks booked
+   dates in the picker. Leave '' until owner provides it — no fake data. */
+const AIRBNB_ROOMS=[
+ {name:'Noor',room:301,id:'1843998676476252824',studio:2,ical:''},
+ {name:'Meher',room:302,id:'1844016155677926099',studio:7,ical:''},
+ {name:'Gul',room:303,id:'1844025048446916693',studio:3,ical:''},
+ {name:'Lamha',room:304,id:'1844018499751573554',studio:6,ical:''},
+ {name:'Aangaan',room:305,id:'1844022508854722183',studio:1,ical:''},
+ {name:'Afsana',room:306,id:'1844023779040701910',studio:9,ical:''},
+ {name:'Thehraav',room:307,id:'1844215781035220532',studio:4,ical:''},
+ {name:'Riwayat',room:308,id:'1844219927564716079',studio:5,ical:''},
+ {name:'Raabta',room:309,id:'1844222745015095812',studio:8,ical:''},
+ {name:'Raaz',room:401,id:'1844021311677788059',studio:0,ical:''}];
+function airbnbBook(id){const ci=document.getElementById('bkIn'),co=document.getElementById('bkOut'),g=document.getElementById('bkGuests');
+ let u='https://www.airbnb.co.in/rooms/'+id;const q=[];
+ if(ci&&ci.value)q.push('check_in='+ci.value);
+ if(co&&co.value)q.push('check_out='+co.value);
+ q.push('guests='+(g?g.value:2));q.push('adults='+(g?g.value:2));
+ window.open(u+'?'+q.join('&'),'_blank','noopener');}
+function bookingWidget(r){if(!r.airbnbId)return'';
+ const today=new Date().toISOString().slice(0,10);
+ const tmr=new Date(Date.now()+864e5).toISOString().slice(0,10);
+ return `<div class="bookDates"><label>Check-in<input type="date" id="bkIn" min="${today}" value="${today}"></label>
+ <label>Check-out<input type="date" id="bkOut" min="${tmr}" value="${tmr}"></label>
+ <label>Guests<select id="bkGuests"><option value="1">1 guest</option><option value="2" selected>2 guests</option></select></label></div>
+ <p class="availNote" id="availNote">Live availability, taxes &amp; instant booking on Airbnb — pick dates and tap Book on Airbnb.</p>`;}
+/* iCal availability: active only when owner pastes ical URLs above. */
+async function loadIcal(r){const el=document.getElementById('availNote');if(!el||!r.ical)return;
+ try{const t=await (await fetch(r.ical)).text();const booked=[];
+  t.split('BEGIN:VEVENT').slice(1).forEach(ev=>{const s=(ev.match(/DTSTART[^:]*:(\d{8})/)||[])[1],e=(ev.match(/DTEND[^:]*:(\d{8})/)||[])[1];
+   if(s&&e)booked.push(s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8)+' → '+e.slice(0,4)+'-'+e.slice(4,6)+'-'+e.slice(6,8));});
+  el.textContent=booked.length?('Booked on Airbnb: '+booked.slice(0,6).join(' · ')+(booked.length>6?' …':'')):'Calendar synced with Airbnb — no upcoming blocks.';
+ }catch(e){el.textContent='Live availability on Airbnb — pick dates and tap Book on Airbnb.';}}
 const FLOORS={
 0:{label:'G',name:'Ground · The Threshold',note:'Arrival & parking — gates open, the lift is waiting. Choose your floor.',bg:window.__A[78],poster:window.__A[79],rooms:[
  {num:'G',title:'The Entrance',desc:'Gates open. Chandelier lobby. The lift is waiting — choose your floor.',film:window.__A[78],poster:window.__A[79],photos:[window.__A[80]],facts:['Entrance','Parking area','Lift access'],price:'Choose a floor ↑'},
@@ -882,11 +931,15 @@ const FLOORS={
 3:{label:'3',name:'Floor 3 · The Signature Worlds',note:'Eight themed studios, shown as proposed design concepts. Drag sideways, tap a door to enter.',bg:window.__A[70],poster:window.__A[71],
  rooms:sig.map(s=>({num:s[0],title:s[1],desc:s[2]+'. Shown as a proposed design concept.',cover:sigCover(s[0]),style:'Proposed design concept',film:s[3],poster:s[4],filmCaption:s[1]+' — the world in motion (concept film).',photos:sigPhotos(s[0]),badge:'Proposed design concept',amenities:['Themed living mural','Themed bedroom wall','Styled TV wall','Sofa living area','Jali partition'],facts:['The Signature Worlds','Themed studio','Proposed design concept'],price:'₹3,999 / night + taxes'}))},
 4:{label:'4',name:'Floor 4 · The Story Suites',bg:window.__A[98],poster:window.__A[20],
- note:'Noor to Afsana — ten identical 1RK layouts, each door with its own name and colour story. Drag sideways, tap a door to enter.',
- rooms:names.map((n,i)=>({num:String(401+i),title:n+' by 12STORIES',style:tenStudios[i].style,cover:tenStudios[i].cover,
-  desc:tenStudios[i].style+' styling over the same 1RK layout as every flat on this floor — bed, dining nook, kitchenette and marble bathroom. Same architecture, your own door.',
-  film:window.__A[98],poster:tenStudios[i].cover,photos:tenStudios[i].photos,
-  badge:tenStudios[i].style+' styling',amenities:['Air conditioning','TV','Kitchenette','Marble bathroom','Dining / work nook','Welcome tray'],facts:['1RK studio','Identical layout, own colour story','AC · TV · Kitchenette','Marble bathroom'],price:'₹1,999 / night + taxes'}))}
+ note:'Noor to Raaz — ten luxury studios in Sector 52, Gurugram, each with its own name, logo and Airbnb listing. Pick your dates, tap a door, book live on Airbnb.',
+ rooms:AIRBNB_ROOMS.map(r=>({num:String(r.room),title:r.name+' by 12 Stories | Luxury Studio Sec 52',style:tenStudios[r.studio].style,cover:tenStudios[r.studio].cover,
+  desc:'Welcome to '+r.name+' by 12 Stories — Room No. '+r.room+', Sector 52, Gurugram. A calm, elegant luxury studio for 2 guests with a queen bed, made for rest, work and quiet evenings. Whether visiting for work or a slow getaway, '+r.name+' feels like yours.',
+  film:window.__A[98],poster:tenStudios[r.studio].cover,photos:tenStudios[r.studio].photos,logo:(window.__LOGO||{})[r.room],
+  badge:'Sector 52 · Room '+r.room,checkin:'Check-in after 1 PM · Check-out before 11 AM',
+  amenities:['Queen bed','Air conditioning','TV','Fast Wi-Fi','Dedicated workspace','Kitchen for light cooking','Free parking on premises','Marble bathroom'],
+  facts:['Sector 52, Gurugram','Room No. '+r.room,'Entire studio','2 guests','1 bedroom · 1 bathroom'],
+  rules:['Check-in after 1 PM · Check-out before 11 AM','Government ID required for all guests','Maximum 2 guests · No unregistered visitors','No parties or events','Quiet hours 10 PM – 8 AM','Smoking outdoors only'],
+  price:'₹1,999 / night + taxes',airbnb:'https://www.airbnb.co.in/rooms/'+r.id,airbnbId:r.id,ical:r.ical}))}
 };
 let cur=0,busy=false,curtainPlays=0,curtainFailed=false;
 const $=id=>document.getElementById(id);
@@ -1167,13 +1220,13 @@ function renderRoom(f,i){const r=FLOORS[f].rooms[i];
   <a class="cta" target="_blank" rel="noopener" href="${wa(r.title)}">WHATSAPP ENQUIRY</a>
   <button class="cta" onclick="goFloor(${f})">BACK TO CORRIDOR</button></div>${policy}</div>`;
  }else{
-  $('roomView').innerHTML=hero+`<div class="roomBody pro"><p class="sub" style="font-size:16px">${r.desc}</p>
+  $('roomView').innerHTML=hero+`<div class="roomBody pro">${r.logo?`<img class="roomLogo" src="${r.logo}" alt="${r.title} logo">`:''}<p class="sub" style="font-size:16px">${r.desc}</p>
   <div class="facts">${r.facts.map(x=>`<span>${x}</span>`).join('')}</div>
   <div class="bookCard"><div class="bcPrice">${r.price}</div>
    ${r.rating?`<div class="bcMeta" style="color:var(--gold2)">${r.rating}</div>`:''}
-   <div class="bcMeta">${r.checkin||'Check-in 2 PM · Check-out 10 AM'} · Non-refundable${r.price.includes('₹')?' · Taxes calculated at checkout':''}</div>
+   <div class="bcMeta">${r.checkin||'Check-in 2 PM · Check-out 10 AM'} · Non-refundable${r.price.includes('₹')?' · Taxes calculated at checkout':''}</div>${bookingWidget(r)}
    <div class="ctaRow"><button class="cta fill" onclick="openBooking('${r.title}')">BOOK THIS STAY</button>
-   ${r.airbnb?`<a class="cta" target="_blank" rel="noopener" href="${r.airbnb}">BOOK ON AIRBNB</a>`:''}
+   ${r.airbnbId?`<button class="cta" onclick="airbnbBook('${r.airbnbId}')">CHECK DATES · BOOK ON AIRBNB</button>`:(r.airbnb?`<a class="cta" target="_blank" rel="noopener" href="${r.airbnb}">BOOK ON AIRBNB</a>`:'')}
    <a class="cta" target="_blank" rel="noopener" href="${wa(r.title)}">WHATSAPP ENQUIRY</a></div></div>
   ${filmFig}
   <div class="secHead"><h3>Gallery</h3><span>${r.photos.length} photos · tap to enlarge</span></div>
@@ -1183,14 +1236,14 @@ function renderRoom(f,i){const r=FLOORS[f].rooms[i];
   ${r.amenities?`<div class="secHead"><h3>Amenities</h3></div><ul class="amen">${r.amenities.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
   ${r.rules?`<div class="secHead"><h3>House rules</h3></div><ul class="amen rules">${r.rules.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
   <div class="ctaRow" style="margin-top:26px"><button class="cta fill" onclick="openBooking('${r.title}')">BOOK THIS STAY</button>
-  ${r.airbnb?`<a class="cta" target="_blank" rel="noopener" href="${r.airbnb}">BOOK ON AIRBNB</a>`:''}
+  ${r.airbnbId?`<button class="cta" onclick="airbnbBook('${r.airbnbId}')">CHECK DATES · BOOK ON AIRBNB</button>`:(r.airbnb?`<a class="cta" target="_blank" rel="noopener" href="${r.airbnb}">BOOK ON AIRBNB</a>`:'')}
   <a class="cta" target="_blank" rel="noopener" href="${wa(r.title)}">WHATSAPP ENQUIRY</a>
   <button class="cta" onclick="goFloor(${f})">BACK TO CORRIDOR</button></div>
   ${policy}</div>
   <div class="roomBar"><div><span class="rbPrice">${r.price}</span><span class="rbMeta">${r.num} · ${FLOORS[f].name.split('· ')[1]||''}</span></div>
   <button type="button" onclick="openBooking('${r.title}')">BOOK →</button></div>`;
  }
- show('roomView');$('roomView').scrollTop=0;initReviews();playVisible();
+ show('roomView');$('roomView').scrollTop=0;initReviews();playVisible();loadIcal(r);
 }
 /* ---------- LIGHTBOX ---------- */
 let lb=null,lbReturn=null;
