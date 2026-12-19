@@ -1,0 +1,46 @@
+{
+ "name": "12STORIES \u2014 Every Stay Has a Story",
+ "short_name": "12STORIES",
+ "description": "Boutique stays in Gurugram: Khwaab, Sukoon, Signature themed studios and 1RK studios. Every Stay Has a Story.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#04120d",
+ "theme_color": "#04120d",
+ "lang": "en-IN",
+ "categories": [
+  "travel",
+  "lifestyle"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "og-image.jpg",
+   "sizes": "1200x630",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "12STORIES \u2014 Every Stay Has a Story"
+  }
+ ]
+}
