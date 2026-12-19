@@ -62,9 +62,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 #loader .dir div:last-child{border-bottom:0}
 #loader .dir b{font-family:var(--f-display);font-weight:400;font-size:16px;color:var(--gold2);width:18px;text-align:center;letter-spacing:0}
 #loader .dir span{margin-left:auto;font-size:10px;letter-spacing:.14em;color:rgba(243,234,216,.5);text-transform:none}
-#loadBarWrap{width:min(360px,100%);margin-top:26px}
-#loadTrack{height:1px;background:rgba(216,184,120,.22);position:relative}
-#loadBar{position:absolute;left:0;top:0;height:1px;width:0;background:linear-gradient(90deg,#8a6d3b,var(--gold2));box-shadow:0 0 12px rgba(232,205,147,.8);transition:width .35s ease}
+#loadBarWrap{width:min(360px,100%);margin-top:16px}
+#loadTrack{height:2px;border-radius:2px;background:rgba(216,184,120,.22);position:relative}
+#loadBar{position:absolute;left:0;top:0;height:2px;border-radius:2px;width:1%;background:linear-gradient(90deg,#8a6d3b,var(--gold2));box-shadow:0 0 12px rgba(232,205,147,.8)}
 #loadMeta{display:flex;justify-content:space-between;margin-top:10px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,234,216,.55)}
 #loadPct{color:var(--gold2);font-family:var(--f-display);font-size:13px;letter-spacing:.1em}
 
@@ -227,9 +227,15 @@ body.loaded .band{display:block;animation:bandIn .65s cubic-bezier(.2,.7,.2,1) b
 #doorLabel.film .big{font-size:clamp(56px,15vw,88px)}
 
 /* ---------- FLOOR / CORRIDOR ---------- */
-.floorBg{position:absolute;inset:0}.floorBg video{width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(1.05)}
-.floorBg.feature video{filter:brightness(.8) saturate(1.05)}
-.floorShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,10,7,.62),transparent 34%,transparent 58%,rgba(2,10,7,.9));pointer-events:none}
+.floorBg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#020a07}
+.floorBg video{display:block;width:100%;height:100%;object-fit:cover;opacity:1;filter:brightness(.5) saturate(1.05)}
+/* Floor 1: the Khwaab film IS the background. The film is letterboxed
+   (chapter cards, black bars), so it is scaled up until the picture band
+   fills the floor; the poster sits behind it so the floor is never black. */
+.floorBg.feature{background:#020a07 url(__ASSET_43__) center 47%/auto 185% no-repeat}
+.floorBg.feature video{filter:brightness(.88) saturate(1.05);transform:scale(1.85);transform-origin:50% 47%}
+@media(min-width:900px){.floorBg.feature{background-size:auto 130%}.floorBg.feature video{transform:scale(1.3)}}
+.floorShade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(2,10,7,.62),transparent 34%,transparent 58%,rgba(2,10,7,.9));pointer-events:none}
 .floorShade.feature{background:linear-gradient(180deg,rgba(2,10,7,.58),transparent 30%,transparent 52%,rgba(2,10,7,.9))}
 #filmSoundBtn{position:absolute;top:16px;right:88px;z-index:5;letter-spacing:.26em;font-size:9.5px;font-weight:600;padding:10px 2px;min-height:40px;color:var(--gold2);text-shadow:0 2px 12px rgba(0,0,0,.9);border-bottom:1px solid rgba(216,184,120,.7);white-space:nowrap}
 .floorHead{position:absolute;top:66px;left:20px;right:88px;z-index:3;text-shadow:0 2px 16px rgba(0,0,0,.85)}
@@ -378,7 +384,10 @@ body.loaded .band{display:block;animation:bandIn .65s cubic-bezier(.2,.7,.2,1) b
 #installClose{margin-top:16px;padding:10px 26px;border-radius:999px;border:1px solid rgba(232,205,147,.7);color:var(--gold2);letter-spacing:.24em;font-size:10px;font-weight:600}
 /* ---------- LOADER STORY ---------- */
 #loader{overflow-y:auto}
-#storySlides{position:relative;width:min(430px,100%);min-height:258px;margin-top:20px}
+#storySlides{position:relative;width:min(430px,100%);min-height:222px;margin-top:16px}
+#loadBig{margin-top:12px;font-family:var(--f-display);font-size:clamp(58px,16vw,84px);line-height:1;color:var(--ivory);font-variant-numeric:tabular-nums;text-shadow:0 0 34px rgba(216,184,120,.25);transition:color .6s ease,text-shadow .6s ease}
+#loadBig .pc{font-size:.4em;color:var(--gold2);margin-left:.08em}
+#loader.ready #loadBig{color:var(--gold3);text-shadow:0 0 48px rgba(232,205,147,.6)}
 .storySlide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1);pointer-events:none}
 .storySlide.on{opacity:1;transform:none}
 .storySlide .k{font-size:9px;letter-spacing:.42em;text-indent:.42em;color:var(--gold);text-transform:uppercase;font-weight:600}
@@ -389,12 +398,12 @@ body.loaded .band{display:block;animation:bandIn .65s cubic-bezier(.2,.7,.2,1) b
 #storyDots{display:flex;gap:7px;justify-content:center;margin-top:6px}
 #storyDots i{width:5px;height:5px;border-radius:50%;background:rgba(216,184,120,.3);transition:background .4s,transform .4s}
 #storyDots i.on{background:var(--gold2);transform:scale(1.45)}
-#enterBtn{margin-top:20px;padding:13px 34px;border-radius:999px;border:1px solid rgba(232,205,147,.8);color:var(--gold2);letter-spacing:.3em;text-indent:.3em;font-size:10.5px;font-weight:700;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .5s ease,transform .5s ease,background .3s}
+#enterBtn{margin-top:16px;padding:13px 34px;border-radius:999px;border:1px solid rgba(232,205,147,.8);color:var(--gold2);letter-spacing:.3em;text-indent:.3em;font-size:10.5px;font-weight:700;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .5s ease,transform .5s ease,background .3s}
 #enterBtn.on{opacity:1;transform:none;pointer-events:auto}
 #enterBtn:hover{background:rgba(216,184,120,.14)}
 #enterAnyway{margin-top:14px;padding:8px 4px;letter-spacing:.26em;font-size:9.5px;font-weight:600;color:rgba(243,234,216,.75);border-bottom:1px solid rgba(216,184,120,.45)}
 #enterAnyway[hidden]{display:none}
-@media(max-height:700px){#loader .ring{width:64px;height:64px}#loader h1{font-size:26px;margin-top:12px}#storySlides{min-height:150px;margin-top:12px}}
+@media(max-height:700px){#loader .ring{width:58px;height:58px}#loader h1{font-size:24px;margin-top:10px}#loader .tag{font-size:16px}#storySlides{min-height:142px;margin-top:10px}#loadBig{font-size:46px;margin-top:6px}#loadBarWrap{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 
@@ -416,8 +425,9 @@ body.loaded .band{display:block;animation:bandIn .65s cubic-bezier(.2,.7,.2,1) b
   <div class="storySlide"><span class="k">Floors 2 &amp; 4 · Studios</span><h2>Ten identical studios,<br><em>zero ordinary nights.</em></h2><p>Calm standard studios and ten 1RK homes. Check-in 2 PM, check-out 10 AM — book in one WhatsApp tap.</p></div>
  </div>
  <div id="storyDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+ <div id="loadBig" aria-hidden="true"><span id="loadNum">1</span><span class="pc">%</span></div>
  <div id="loadBarWrap"><div id="loadTrack"><div id="loadBar"></div></div>
- <div id="loadMeta"><span id="loadStatus">Lighting the lobby</span><span id="loadPct">0%</span></div></div>
+ <div id="loadMeta"><span id="loadStatus">Lighting the lobby</span><span id="loadPct"></span></div></div>
  <button id="enterBtn" type="button">ENTER 12STORIES →</button>
  <button id="enterAnyway" type="button" hidden>Enter anyway →</button>
 </div>
@@ -601,7 +611,8 @@ const flatAlt={
  'studio-wide.jpg':'Studio wide view — black bedding, balcony door and warm cove lighting',
  'studio-cafe.jpg':'Bed detail at night — black bedding, cushions and gold-lit floral wall',
  'studio-kitchen.jpg':'Kitchenette at night — wooden cabinets, induction hob, kettle and sink',
- 'studio-bathroom.jpg':'TV wall at night — backlit stone panel, wooden slats and pampas vases'};
+ 'studio-bathroom.jpg':'TV wall at night — backlit stone panel, wooden slats and pampas vases',
+ 'khwaab-bedroom.jpg':'Khwaab bedroom — warm cove lighting, panelled wall, floating bed with checked throw'};
 const tenStudios=[
  {style:'Black & Gold',cover:A+'flat4-black-wide.jpg',photos:[A+'flat4-black-wide.jpg',A+'flat4-black-collage.jpg',A+'studio-night.jpg',A+'studio-wide.jpg',A+'studio-cafe.jpg',A+'studio-bathroom.jpg']},
  {style:'Emerald Forest',cover:A+'flat4-emerald-forest-wide.jpg',photos:[A+'flat4-emerald-forest-wide.jpg',A+'flat4-emerald-welcome-lily.jpg',A+'flat4-emerald-collage.jpg',A+'studio-day.jpg',A+'flat4-kitchenette-door.jpg',A+'flat4-bathroom-light.jpg']},
@@ -630,9 +641,9 @@ const FLOORS={
  {num:'G',title:'The Entrance',desc:'Gates open. Chandelier lobby. The lift is waiting — choose your floor.',film:window.__A[19],poster:window.__A[20],photos:[window.__A[0]],facts:['Entrance','Parking area','Lift access'],price:'Choose a floor ↑'},
  {num:'G',title:'Parking & Arrival',desc:'Arrive, park, enter. Ground-floor navigation to every stay above.',film:window.__A[21],poster:window.__A[22],photos:[window.__A[23]],facts:['Parking','Concept visual'],price:'Choose a floor ↑'}]},
 1:{label:'1',name:'Floor 1 · Khwaab & Sukoon',bg:window.__A[42],poster:window.__A[43],
- note:'Two homes, two doors — Khwaab’s film fills this floor, sound on. Tap Khwaab to watch it full-frame.',
+ note:'Two homes, two doors — Khwaab’s film fills this floor. Tap ♪ for its sound, tap Khwaab to watch it full-frame.',
  rooms:[
- {num:'KHWAAB',title:'Khwaab by 12STORIES',desc:'The dream. Fairy-light deck, moonlit bedroom, Sector 57.',showcase:true,film:window.__A[42],poster:window.__A[43],photos:[window.__A[26],window.__A[27],window.__A[28]],facts:['Sector 57, Gurugram','1BHK','Up to 4 guests','Fairy-light deck','Wi-Fi · AC · Kitchen'],price:'From ₹2,999 / night',airbnb:'https://www.airbnb.co.in/rooms/1518665896599974428'},
+ {num:'KHWAAB',title:'Khwaab by 12STORIES',desc:'The dream. Fairy-light deck, moonlit bedroom, Sector 57.',showcase:true,cover:window.__A[27],film:window.__A[42],poster:window.__A[43],photos:[window.__A[26],window.__A[27],window.__A[28]],facts:['Sector 57, Gurugram','1BHK','Up to 4 guests','Fairy-light deck','Wi-Fi · AC · Kitchen'],price:'From ₹2,999 / night',airbnb:'https://www.airbnb.co.in/rooms/1518665896599974428'},
  {num:'SUKOON',title:'Sukoon by 12STORIES',desc:'The peace. Bedroom jacuzzi, steam, petals, Sector 43.',film:window.__A[29],poster:window.__A[30],photos:[window.__A[31],window.__A[32],window.__A[33],window.__A[34]],facts:['Sector 43, Gurugram','1BHK','Up to 2 guests','Bedroom jacuzzi','Wi-Fi · AC · Parking · Lift'],price:'From ₹3,499 / night',airbnb:'https://www.airbnb.co.in/rooms/1583729679330345953'}]},
 2:{label:'2',name:'Floor 2 · Standard Studios',bg:window.__A[35],poster:window.__A[36],
  rooms:Array.from({length:8},(_,i)=>({num:'20'+(i+1),title:'Standard Studio 20'+(i+1),desc:'Standard interior, no theme. Same calm studio, day to night.',film:window.__A[35],poster:window.__A[36],photos:studioPhotos,facts:['Studio','Standard interior','AC · TV · Kitchenette','Marble bathroom'],price:'Price on enquiry'}))},
@@ -712,14 +723,19 @@ function goFloor(f){
  },1020);
 }
 function renderFloor(f){const fl=FLOORS[f];if(f===1)floorFilmStarted=false;
- $('floorView').innerHTML=`<div class="floorBg${f===1?' feature':''}"><video${f===1?' id="floorFilm" title="Khwaab — Every Stay Has a Story"':''} muted loop playsinline preload="none" poster="${fl.poster}" data-src="${fl.bg}"></video></div><div class="floorShade${f===1?' feature':''}"></div>
+ /* Floor 1 film: real src + muted autoplay so it renders immediately;
+    other floors keep lazy data-src backgrounds */
+ const bgVideo=f===1
+  ?`<video id="floorFilm" title="Khwaab — Every Stay Has a Story" src="${fl.bg}" autoplay muted loop playsinline preload="auto" poster="${fl.poster}" onplaying="syncFilmSoundUI()" onpause="syncFilmSoundUI()"></video>`
+  :`<video muted loop playsinline preload="none" poster="${fl.poster}" data-src="${fl.bg}"></video>`;
+ $('floorView').innerHTML=`<div class="floorBg${f===1?' feature':''}">${bgVideo}</div><div class="floorShade${f===1?' feature':''}"></div>
  <button class="back" onclick="showBuilding()">← BUILDING</button>
- ${f===1?`<button id="filmSoundBtn" onclick="toggleFloorFilmSound()" aria-label="Toggle Khwaab film sound">♪ FILM SOUND</button>`:''}
+ ${f===1?`<button id="filmSoundBtn" onclick="toggleFloorFilmSound()" aria-label="Toggle Khwaab film sound">♪ TAP FOR FILM SOUND</button>`:''}
  <div class="floorHead"><div class="eyebrow">${f===0?'Ground':'Floor '+f}</div><h2>${fl.name.split('· ')[1]||fl.name}</h2>
  <p class="sub">${fl.note||fl.rooms.length+' door'+(fl.rooms.length>1?'s':'')+' lined up — drag sideways, tap a door to enter.'}</p></div>
  <div class="corridor">${fl.rooms.map((r,i)=>`
   <button class="door" onclick="openRoom(${f},${i})" aria-label="Enter ${r.num} ${r.title}${r.style?', '+r.style+' styling':''}${r.showcase?' — watch the Khwaab film with sound':''}"><div class="media">
-   ${r.cover?`<img class="coverImg" src="${r.cover}" alt="${r.title} — ${flatAlt[r.cover.split('/').pop()]||'studio cover'}" loading="lazy" decoding="async">${r.style?`<span class="styleTag">${r.style}</span>`:''}`:`<video${r.showcase?' class="feature"':''} muted loop playsinline preload="none" poster="${r.poster}" data-src="${r.film}"></video>${r.showcase?`<span class="styleTag">▶ The Film · 0:37</span>`:''}`}<span class="knob"></span>
+   ${r.cover?`<img class="coverImg" src="${r.cover}" alt="${r.title} — ${flatAlt[r.cover.split('/').pop()]||'studio cover'}" loading="lazy" decoding="async">${r.showcase?`<span class="styleTag">▶ The Film · 0:37</span>`:r.style?`<span class="styleTag">${r.style}</span>`:''}`:`<video muted loop playsinline preload="none" poster="${r.poster}" data-src="${r.film}"></video>`}<span class="knob"></span>
    <div class="info"><div class="num">${r.num}</div><h3>${r.title}</h3><p>${r.desc}</p><div class="price">${r.price}</div></div>
   </div></button>`).join('')}</div><div class="hint">← DRAG · TAP A DOOR →</div>`;
 }
@@ -740,7 +756,7 @@ function openRoom(f,i){const r=FLOORS[f].rooms[i];pauseFloorFilm();if(f===1)sile
  <div class="roomBody"><p class="sub" style="font-size:16px">${r.desc}</p>
  <div class="facts">${r.facts.map(x=>`<span>${x}</span>`).join('')}</div>
  <div class="serif gold" style="font-size:30px">${r.price}</div>
- ${r.cover&&r.film?`<figure class="roomFilm"><video muted loop playsinline autoplay preload="metadata" poster="${r.cover}" src="${r.film}"></video><figcaption>The same 1RK layout, day melting into night.</figcaption></figure>`:''}
+ ${r.cover&&r.film&&!r.showcase?`<figure class="roomFilm"><video muted loop playsinline autoplay preload="metadata" poster="${r.cover}" src="${r.film}"></video><figcaption>The same 1RK layout, day melting into night.</figcaption></figure>`:''}
  <div class="gallery">${r.photos.map((p,pi)=>`<img loading="lazy" decoding="async" ${p.includes('collage')?'class="wide"':''} src="${p}" alt="${r.title} at 12STORIES Gurugram — ${flatAlt[p.split('/').pop()]||'photo '+(pi+1)}">`).join('')}</div>
  <div class="ctaRow"><button class="cta fill" onclick="openBooking('${r.title}')">BOOK THIS STAY</button>
  ${r.airbnb?`<a class="cta" target="_blank" rel="noopener" href="${r.airbnb}">BOOK ON AIRBNB</a>`:''}
@@ -761,12 +777,17 @@ function syncFilmSoundUI(){const v=$('floorFilm'),b=$('filmSoundBtn');
  const on=!!(v&&!v.muted&&!v.paused);
  if(b)b.textContent=on?'♪ FILM SOUND ON':'♪ TAP FOR FILM SOUND';
  setMusicUI()}
-function playFloorFilm(){const v=$('floorFilm');if(!v||floorFilmStarted)return;floorFilmStarted=true;
+function playFloorFilm(){const v=$('floorFilm');if(!v)return;
+ if(!v.paused){syncFilmSoundUI();return} /* already rolling: leave sound as-is */
+ floorFilmStarted=true;
  if(v.dataset.src&&!v.src)v.src=v.dataset.src;
  document.querySelectorAll('video').forEach(o=>{if(o!==v&&!o.paused)o.pause()});
- silenceMusic();v.muted=false;v.volume=1;
+ silenceMusic();
+ /* muted autoplay always renders; the film's sound is one tap on ♪.
+    Any later tap retries playback if the browser held it back. */
+ v.muted=true;
  const p=v.play();
- if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{});syncFilmSoundUI()});
+ if(p&&p.catch)p.catch(()=>syncFilmSoundUI());
  syncFilmSoundUI()}
 function toggleFloorFilmSound(){const v=$('floorFilm');if(!v)return;floorFilmStarted=true;
  if(v.muted||v.paused){if(v.dataset.src&&!v.src)v.src=v.dataset.src;
@@ -871,21 +892,31 @@ function submitBooking(e){e.preventDefault();
  window.open(WA+encodeURIComponent(lines.join('\n')),'_blank','noopener');
  closeBooking();return false}
 
-/* ---------- LOADER STORY: full preload gate ----------
+/* ---------- LOADER STORY: full preload gate, visible 1 → 100 ----------
    The site is revealed only when EVERY floor/room image, film and the music
-   are fully loaded, so nothing renders late. Story slides play meanwhile,
-   progress is the real loaded/total count, Enter appears only at 100%.
+   are fully loaded, so nothing renders late. The big percentage counts
+   1 → 100 smoothly: it is tied to the real loaded/total progress (it never
+   runs ahead of what has actually loaded, and waits if the network does),
+   but it is paced so even a cached load shows the full counting journey
+   instead of jumping straight to 100. Story slides advance with the count.
+   At 100 the doors open on their own after a short beat (Enter also works).
    A failed/timed-out asset offers Retry (and a quiet Enter anyway). */
 (function(){
- let entered=false,slide=0,complete=false,failed=[];
+ let entered=false,slide=0,complete=false,failed=[],shown=1,ready=false,autoTimer=null;
+ const MIN_MS=4600,started=performance.now();
  const slides=[...document.querySelectorAll('.storySlide')],dots=[...document.querySelectorAll('#storyDots i')];
- const bar=$('loadBar'),pct=$('loadPct'),status=$('loadStatus'),enter=$('enterBtn'),anyway=$('enterAnyway');
+ const bar=$('loadBar'),pct=$('loadPct'),num=$('loadNum'),status=$('loadStatus'),enter=$('enterBtn'),anyway=$('enterAnyway'),loader=$('loader');
  function showSlide(i){slide=i;slides.forEach((s,j)=>s.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));}
- const slideTimer=setInterval(()=>showSlide((slide+1)%slides.length),1600);
- function enterSite(){if(entered)return;entered=true;clearInterval(slideTimer);
+ /* if loading stalls, keep telling the story instead of freezing a slide */
+ let lastCheckShown=1;
+ const stallTimer=setInterval(()=>{if(complete||entered)return;
+   if(shown-lastCheckShown<2)showSlide((slide+1)%slides.length);
+   lastCheckShown=shown;},3400);
+ function enterSite(){if(entered)return;entered=true;clearInterval(stallTimer);
+   if(autoTimer)clearTimeout(autoTimer);
    status.textContent='Welcome in';
-   setTimeout(()=>{$('loader').classList.add('done');document.body.classList.add('loaded');
-     setTimeout(()=>{const l=$('loader');if(l)l.remove();},1000);
+   setTimeout(()=>{loader.classList.add('done');document.body.classList.add('loaded');
+     setTimeout(()=>{if(loader)loader.remove();},1000);
    },240);}
  /* collect every media asset the site can show: all floors/rooms + page media */
  const found=new Set();
@@ -910,8 +941,34 @@ function submitBooking(e){e.preventDefault();
  if(document.fonts&&document.fonts.ready)queue.unshift('__fonts');
  const total=queue.length;let done=0;
  function paint(note){const p=total?done/total:1;
-   bar.style.width=Math.round(p*100)+'%';pct.textContent=Math.round(p*100)+'%';
-   status.textContent=note||((p<.3?'Lighting the lobby':p<.6?'Calling the lift':p<.9?'Opening every door':'Polishing the brass')+' · '+done+' / '+total);}
+   pct.textContent=done+' / '+total;
+   status.textContent=note||(p<.3?'Lighting the lobby':p<.6?'Calling the lift':p<.9?'Opening every door':'Polishing the brass');}
+ /* the counting journey: shown chases real progress, paced over MIN_MS */
+ let lastT=performance.now(),lastBar='';
+ function tick(now){
+   if(entered)return;
+   const dt=Math.min(64,now-lastT);lastT=now;
+   const elapsed=now-started;
+   const real=total?done/total*100:100;
+   const paced=1+Math.min(1,elapsed/MIN_MS)*99;
+   const target=Math.min(Math.max(1,real),paced);
+   shown+=(target-shown)*Math.min(1,dt/130);
+   if(complete&&elapsed>=MIN_MS&&shown>99.35&&!ready){
+     shown=100;ready=true;
+     loader.classList.add('ready');
+     loader.setAttribute('aria-label','12STORIES is ready');
+     status.textContent='Every floor is ready';
+     enter.textContent='ENTER 12STORIES →';enter.classList.add('on');
+     autoTimer=setTimeout(enterSite,900);
+   }
+   const disp=ready?100:Math.min(99,Math.max(1,Math.floor(shown)));
+   if(num.textContent!==String(disp))num.textContent=disp;
+   const w=shown.toFixed(2)+'%';
+   if(w!==lastBar){bar.style.width=w;lastBar=w;}
+   const want=Math.min(slides.length-1,Math.floor(shown/20));
+   if(want>slide&&!ready)showSlide(want);
+   if(!ready)requestAnimationFrame(tick);
+ }
  function loadOne(src){
    if(src==='__fonts')return document.fonts.ready.then(()=>{});
    if(/\.(jpe?g|png|webp|gif)$/i.test(src))return new Promise((res,rej)=>{
@@ -939,17 +996,17 @@ function submitBooking(e){e.preventDefault();
    const workers=[];for(let i=0;i<Math.min(6,list.length);i++)workers.push(worker());
    return Promise.all(workers).then(()=>{
      if(failed.length){
-       paint(failed.length+' item'+(failed.length>1?'s':'')+' could not load — check your connection · '+done+' / '+total);
+       paint(failed.length+' item'+(failed.length>1?'s':'')+' could not load — check your connection');
        enter.textContent='RETRY LOADING';enter.classList.add('on');anyway.hidden=false;
      }else{
-       complete=true;done=total;paint('Every floor is ready · '+total+' / '+total);
-       enter.textContent='ENTER 12STORIES →';enter.classList.add('on');
+       /* all loaded: the count finishes its journey to 100, then auto-opens */
+       complete=true;done=total;paint();
      }});}
  enter.addEventListener('click',()=>{
-   if(complete){enterSite();return}
+   if(ready){enterSite();return}
    if(failed.length){const retry=failed.slice();run(retry);}});
  anyway.addEventListener('click',enterSite);
- paint();run(queue);
+ paint();requestAnimationFrame(tick);run(queue);
 })();
 </script>
 <script>
