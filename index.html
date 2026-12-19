@@ -679,7 +679,7 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
  </div>
 </div>
 
-<button id="music" onclick="toggleMusic()">♪ EMERALD VELVET</button>
+<button id="music" onclick="toggleMusic()">♪ 12STORIES THEME</button>
 <div id="installApp" role="complementary" aria-label="Install the 12STORIES app">
  <img src="__ASSET_63__" alt="" width="30" height="30">
  <span class="iaTxt"><b>12STORIES APP</b><small>Every stay, one tap away</small></span>
@@ -705,7 +705,7 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
  <div id="lbCap"><div id="lbTitle"></div><div id="lbSub"></div></div>
 </div>
 
-<audio id="audio" src="__ASSET_68__" loop preload="none"></audio>
+<audio id="audio"  loop preload="none"></audio>
 
 <script src="assets/assets-0.js"></script>
 <script src="assets/assets-1.js"></script>
@@ -966,7 +966,7 @@ function setLift(f){cur=f;setLiftInd(f);document.querySelectorAll('.lbtn[data-f]
 function show(id){document.body.dataset.view=id;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
 function showBuilding(){stopObservers();document.querySelectorAll('#floorView video,#roomView video').forEach(v=>{if(!v.paused)v.pause()});show('buildingView');setLift(0);setMusicUI()}
 function goFloor(f){
- startMusicOnce(); /* first floor tap is the gesture that starts Emerald Velvet */
+ startMusicOnce(); /* first floor tap is the gesture that starts the 12STORIES Theme */
  if(busy)return;busy=true;const fl=FLOORS[f];const from=cur;
  $('doorEyebrow').textContent=f===0?'GROUND FLOOR':'FLOOR';$('doorBig').textContent=fl.label;$('doorName').textContent=fl.name.split('· ')[1]||fl.name;
  const doors=$('doors');
@@ -1332,15 +1332,16 @@ function playVisible(){
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)document.querySelectorAll('video').forEach(v=>{if(!v.paused)v.pause()});
  else playVisible();});
-/* music: Emerald Velvet starts on the first floor tap (any floor, Floor 1
+/* music: 12STORIES Theme starts on the first floor tap (any floor, Floor 1
    included), toggle pauses/resumes, never restarts while playing. */
 let mus=false,musicStarted=false;
 function setMusicUI(){const b=$('music');if(!b)return;
- b.textContent=mus?'♪ PLAYING':'♪ EMERALD VELVET';b.classList.toggle('playing',mus)}
+ b.textContent=mus?'♪ PLAYING':'♪ 12STORIES THEME';b.classList.toggle('playing',mus)}
 function startMusic(){const a=$('audio');if(mus)return;a.volume=0;a.play().then(()=>{mus=true;setMusicUI();
   const fade=setInterval(()=>{a.volume=Math.min(.55,a.volume+.05);if(a.volume>=.55)clearInterval(fade)},90);
  }).catch(()=>{})}
 function startMusicOnce(){if(musicStarted)return;musicStarted=true;startMusic()}
+['pointerdown','touchstart','wheel','keydown'].forEach(e=>document.addEventListener(e,startMusicOnce,{once:true,passive:true}));
 function toggleMusic(){musicStarted=true;const a=$('audio');
  if(mus){a.pause();mus=false;setMusicUI()}else startMusic()}
 
@@ -1532,4 +1533,4 @@ function submitBooking(e){e.preventDefault();
    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=5',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});var swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(swReloaded||sessionStorage.getItem('12s-sw-reloaded'))return;try{sessionStorage.setItem('12s-sw-reloaded','1');}catch(e){}swReloaded=true;location.reload();});}
 })();
 </script>
-</body></html>
+<script src="assets/theme-12stories.js"></script><script>document.querySelectorAll("audio").forEach(function(a){a.src=window.__THEME12})</script></body></html>
