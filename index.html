@@ -550,6 +550,7 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
 .roomLogo{width:150px;height:150px;object-fit:cover;border-radius:16px;border:1px solid rgba(212,175,55,.5);float:right;margin:0 0 12px 16px}
 @media(max-width:560px){.roomLogo{width:104px;height:104px}}
 </style>
+<style>.calWrap{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}.calMonth b{color:var(--gold2);font-size:13px;letter-spacing:.08em}.calGrid{display:grid;grid-template-columns:repeat(7,30px);gap:3px;margin-top:6px;text-align:center;font-size:12px}.calGrid i{opacity:.55;font-style:normal}.calGrid span{padding:5px 0;border-radius:7px;background:rgba(212,175,55,.14);color:#ffe9a8}.calGrid span.busy{background:rgba(255,255,255,.06);color:#888;text-decoration:line-through}.calGrid span.past{background:transparent;color:#666}</style>
 </head><body>
 
 <!-- LOADING / INTRO -->
@@ -862,16 +863,16 @@ const sigCover=n=>n===106?window.__A[49]:sigPhotos(n)[0];
    Export calendar). Once pasted, the site fetches it and marks booked
    dates in the picker. Leave '' until owner provides it — no fake data. */
 const AIRBNB_ROOMS=[
- {name:'Noor',room:301,id:'1843998676476252824',studio:2,ical:''},
- {name:'Meher',room:302,id:'1844016155677926099',studio:7,ical:''},
- {name:'Gul',room:303,id:'1844025048446916693',studio:3,ical:''},
- {name:'Lamha',room:304,id:'1844018499751573554',studio:6,ical:''},
- {name:'Aangaan',room:305,id:'1844022508854722183',studio:1,ical:''},
- {name:'Afsana',room:306,id:'1844023779040701910',studio:9,ical:''},
- {name:'Thehraav',room:307,id:'1844215781035220532',studio:4,ical:''},
- {name:'Riwayat',room:308,id:'1844219927564716079',studio:5,ical:''},
- {name:'Raabta',room:309,id:'1844222745015095812',studio:8,ical:''},
- {name:'Raaz',room:401,id:'1844021311677788059',studio:0,ical:''}];
+ {name:'Noor',room:301,id:'1843998676476252824',studio:2,ical:'https://www.airbnb.co.in/calendar/ical/t/fe7f084f4c2b4782889ca32d15b922f5.ics'},
+ {name:'Meher',room:302,id:'1844016155677926099',studio:7,ical:'https://www.airbnb.co.in/calendar/ical/t/258668c16ea441b3adae7555960f2b71.ics'},
+ {name:'Gul',room:303,id:'1844025048446916693',studio:3,ical:'https://www.airbnb.co.in/calendar/ical/t/57f229604d3a4fbeaca670c06ea1cfa8.ics'},
+ {name:'Lamha',room:304,id:'1844018499751573554',studio:6,ical:'https://www.airbnb.co.in/calendar/ical/t/9043fa5a710648ad963be2c8747ec36b.ics'},
+ {name:'Aangaan',room:305,id:'1844022508854722183',studio:1,ical:'https://www.airbnb.co.in/calendar/ical/t/5d484d2203b34a039e082d8fefc22a97.ics'},
+ {name:'Afsana',room:306,id:'1844023779040701910',studio:9,ical:'https://www.airbnb.co.in/calendar/ical/t/90edc14f63304cb1a570f4e4c3929c6c.ics'},
+ {name:'Thehraav',room:307,id:'1844215781035220532',studio:4,ical:'https://www.airbnb.co.in/calendar/ical/t/9d6cbdd7119c454d91852f9ba64c76c7.ics'},
+ {name:'Riwayat',room:308,id:'1844219927564716079',studio:5,ical:'https://www.airbnb.co.in/calendar/ical/t/4dc0f48272bb4f38869b5a58055e212f.ics'},
+ {name:'Raabta',room:309,id:'1844222745015095812',studio:8,ical:'https://www.airbnb.co.in/calendar/ical/t/546401cd7a1f4933bab110ba3c85b5c3.ics'},
+ {name:'Raaz',room:401,id:'1844021311677788059',studio:0,ical:'https://www.airbnb.co.in/calendar/ical/t/94e03fa77a7244e280ab4e41d1853d70.ics'}];
 function airbnbBook(id){const ci=document.getElementById('bkIn'),co=document.getElementById('bkOut'),g=document.getElementById('bkGuests');
  let u='https://www.airbnb.co.in/rooms/'+id;const q=[];
  if(ci&&ci.value)q.push('check_in='+ci.value);
@@ -885,12 +886,23 @@ function bookingWidget(r){if(!r.airbnbId)return'';
  <label>Check-out<input type="date" id="bkOut" min="${tmr}" value="${tmr}"></label>
  <label>Guests<select id="bkGuests"><option value="1">1 guest</option><option value="2" selected>2 guests</option></select></label></div>
  <p class="availNote" id="availNote">Live availability, taxes &amp; instant booking on Airbnb — pick dates and tap Book on Airbnb.</p>`;}
-/* iCal availability: active only when owner pastes ical URLs above. */
-async function loadIcal(r){const el=document.getElementById('availNote');if(!el||!r.ical)return;
- try{const t=await (await fetch(r.ical)).text();const booked=[];
-  t.split('BEGIN:VEVENT').slice(1).forEach(ev=>{const s=(ev.match(/DTSTART[^:]*:(\d{8})/)||[])[1],e=(ev.match(/DTEND[^:]*:(\d{8})/)||[])[1];
-   if(s&&e)booked.push(s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8)+' → '+e.slice(0,4)+'-'+e.slice(4,6)+'-'+e.slice(6,8));});
-  el.textContent=booked.length?('Booked on Airbnb: '+booked.slice(0,6).join(' · ')+(booked.length>6?' …':'')):'Calendar synced with Airbnb — no upcoming blocks.';
+/* Availability calendar: assets/availability.json is refreshed hourly from
+   Airbnb iCal by GitHub Action (scripts/fetch_availability.py). */
+let __AVAIL=null;
+async function loadIcal(r){const el=document.getElementById('availNote');if(!el||!r.airbnbId)return;
+ try{if(!__AVAIL)__AVAIL=await (await fetch('assets/availability.json?v='+Date.now())).json();
+  const busy=(__AVAIL.rooms||{})[String(r.num)]||[];
+  const busySet=new Set();busy.forEach(([s,e])=>{let d=new Date(s+'T00:00:00Z');const end=new Date(e+'T00:00:00Z');
+   while(d<end){busySet.add(d.toISOString().slice(0,10));d=new Date(d.getTime()+864e5);}});
+  const now=new Date();let months='';
+  for(let m=0;m<2;m++){const base=new Date(now.getFullYear(),now.getMonth()+m,1);
+   const y=base.getFullYear(),mo=base.getMonth(),days=new Date(y,mo+1,0).getDate(),first=(base.getDay()+6)%7;
+   let cells='<span></span>'.repeat(first);
+   for(let d=1;d<=days;d++){const iso=y+'-'+String(mo+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const past=iso<now.toISOString().slice(0,10);
+    cells+='<span class="'+(busySet.has(iso)?'busy':past?'past':'free')+'" title="'+iso+(busySet.has(iso)?' booked':' available')+'">'+d+'</span>';}
+   months+='<div class="calMonth"><b>'+base.toLocaleString('en-IN',{month:'long',year:'numeric'})+'</b><div class="calGrid"><i>Mo</i><i>Tu</i><i>We</i><i>Th</i><i>Fr</i><i>Sa</i><i>Su</i>'+cells+'</div></div>';}
+  el.innerHTML='Calendar synced with Airbnb'+(__AVAIL.updated?' · updated '+new Date(__AVAIL.updated).toLocaleString('en-IN'):'')+'<div class="calWrap">'+months+'</div><small>Gold = available · struck = booked. Final price, taxes &amp; instant booking on Airbnb.</small>';
  }catch(e){el.textContent='Live availability on Airbnb — pick dates and tap Book on Airbnb.';}}
 const FLOORS={
 0:{label:'G',name:'Ground · The Threshold',note:'Arrival & parking — gates open, the lift is waiting. Choose your floor.',bg:window.__A[78],poster:window.__A[79],rooms:[
@@ -935,11 +947,11 @@ const FLOORS={
  rooms:AIRBNB_ROOMS.map(r=>({num:String(r.room),title:r.name+' by 12 Stories | Luxury Studio Sec 52',style:tenStudios[r.studio].style,cover:tenStudios[r.studio].cover,
   desc:'Welcome to '+r.name+' by 12 Stories — Room No. '+r.room+', Sector 52, Gurugram. A calm, elegant luxury studio for 2 guests with a queen bed, made for rest, work and quiet evenings. Whether visiting for work or a slow getaway, '+r.name+' feels like yours.',
   film:window.__A[98],poster:tenStudios[r.studio].cover,photos:tenStudios[r.studio].photos,logo:(window.__LOGO||{})[r.room],
-  badge:'Sector 52 · Room '+r.room,checkin:'Check-in after 1 PM · Check-out before 11 AM',
-  amenities:['Queen bed','Air conditioning','TV','Fast Wi-Fi','Dedicated workspace','Kitchen for light cooking','Free parking on premises','Marble bathroom'],
-  facts:['Sector 52, Gurugram','Room No. '+r.room,'Entire studio','2 guests','1 bedroom · 1 bathroom'],
+  badge:'Sector 52 · Room '+r.room,checkin:'Self check-in (lockbox) after 1 PM · Check-out before 11 AM · Moderate cancellation',
+  amenities:['Queen bed','Air conditioning','43-inch HDTV with Netflix','Wi-Fi 300 Mbps','Dedicated workspace','Kitchen','Fridge · Microwave · Kettle','Washing machine','Pool','Free parking on premises','Hot water','Iron · Hair dryer','Linen · Room-darkening shades','Housekeeping on request'],
+  facts:['Sector 52, Gurugram','Room No. '+r.room,'Entire studio','2 guests','Near Cyber City & Golf Course Road','10% weekly discount'],
   rules:['Check-in after 1 PM · Check-out before 11 AM','Government ID required for all guests','Maximum 2 guests · No unregistered visitors','No parties or events','Quiet hours 10 PM – 8 AM','Smoking outdoors only'],
-  price:'₹1,999 / night + taxes',airbnb:'https://www.airbnb.co.in/rooms/'+r.id,airbnbId:r.id,ical:r.ical}))}
+  price:'₹1,999 / night + taxes · Dec promo ₹1,599',airbnb:'https://www.airbnb.co.in/rooms/'+r.id,airbnbId:r.id,ical:r.ical}))}
 };
 let cur=0,busy=false,curtainPlays=0,curtainFailed=false;
 const $=id=>document.getElementById(id);
