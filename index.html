@@ -601,12 +601,12 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
 <section class="view" id="roomView"></section>
 
 <nav id="lift" aria-label="Lift">
- <div class="lab">LIFT</div><div id="liftInd">G</div><div id="liftName">The Threshold</div><div class="sep"></div>
+ <div class="lab">LIFT</div><div id="liftInd">⌂</div><div id="liftName">Home</div><div class="sep"></div>
  <button class="lbtn" data-f="4" onclick="goFloor(4)" title="Floor 4 · The Story Suites" aria-label="Go to floor 4, The Story Suites">4</button>
  <button class="lbtn" data-f="3" onclick="goFloor(3)" title="Floor 3 · The Signature Worlds" aria-label="Go to floor 3, The Signature Worlds">3</button>
  <button class="lbtn" data-f="2" onclick="goFloor(2)" title="Floor 2 · The Calm Collection" aria-label="Go to floor 2, The Calm Collection">2</button>
  <button class="lbtn" data-f="1" onclick="goFloor(1)" title="Floor 1 · The Dream Homes — Khwaab and Sukoon" aria-label="Go to floor 1, The Dream Homes, Khwaab and Sukoon">1</button>
- <button class="lbtn active" data-f="0" onclick="goFloor(0)" title="Ground · The Threshold" aria-label="Go to ground floor, The Threshold">G</button>
+ <button class="lbtn" data-f="0" onclick="location.href='passport.html'" title="P · The Story Passport" aria-label="Open The Story Passport" style="color:#f0d48a;border-color:rgba(240,212,138,.8)">P</button>
  <div class="sep"></div>
  <button class="lbtn home" title="Building" onclick="showBuilding()" aria-label="Back to building">⌂</button>
 </nav>
@@ -905,8 +905,8 @@ async function loadIcal(r){const el=document.getElementById('availNote');if(!el|
   el.innerHTML='Calendar synced with Airbnb'+(__AVAIL.updated?' · updated '+new Date(__AVAIL.updated).toLocaleString('en-IN'):'')+'<div class="calWrap">'+months+'</div><small>Gold = available · struck = booked. Final price, taxes &amp; instant booking on Airbnb.</small>';
  }catch(e){el.textContent='Live availability on Airbnb — pick dates and tap Book on Airbnb.';}}
 const FLOORS={
-0:{label:'G',name:'Ground · The Story Passport',note:'12 stays paid + 2 stays free = 14 stays. Your steel card, your QR, your story.',bg:window.__A[78],poster:window.__A[79],rooms:[
- {num:'G',title:'The Story Passport',desc:'Tap to enter your passport — 12 chapters, gold stamps, memories, priority booking.',link:'passport.html',film:window.__A[78],poster:window.__A[79],photos:[window.__A[80]],facts:['14 stays','Steel card','QR dashboard'],price:'12 + 2 FREE'}]},
+0:{label:'P',name:'Passport · The Story Passport',note:'12 stays paid + 2 stays free = 14 stays. Your steel card, your QR, your story.',bg:window.__A[78],poster:window.__A[79],rooms:[
+ {num:'P',title:'The Story Passport',desc:'Tap to enter your passport — 12 chapters, gold stamps, memories, priority booking.',link:'passport.html',film:window.__A[78],poster:window.__A[79],photos:[window.__A[80]],facts:['14 stays','Steel card','QR dashboard'],price:'12 + 2 FREE'}]},
 1:{label:'1',name:'Floor 1 · The Dream Homes',bg:window.__A[84],poster:window.__A[85],
  note:'Khwaab & Sukoon — two homes, two doors: the dream and the peace. Drag sideways, tap a door to enter.',
  rooms:[
@@ -955,7 +955,7 @@ const FLOORS={
 let cur=0,busy=false,curtainPlays=0,curtainFailed=false;
 const $=id=>document.getElementById(id);
 const curtainFilm=$('curtainFilm');
-if(curtainFilm){curtainFilm.muted=true;curtainFilm.playsInline=true;curtainFilm.preload='auto';
+if(curtainFilm){curtainFilm.muted=true;curtainFilm.defaultMuted=true;curtainFilm.playsInline=true;curtainFilm.preload='auto';try{var _cs=curtainFilm.getAttribute('src');if(_cs&&_cs.indexOf('data:')===0){fetch(_cs).then(r=>r.blob()).then(b=>{curtainFilm.src=URL.createObjectURL(b);curtainFilm.load()}).catch(()=>{})}}catch(e){}
  curtainFilm.addEventListener('error',()=>{curtainFailed=true});
  try{curtainFilm.load()}catch(e){}}
 function imgRetry(im){if(im.dataset.retried)return;im.dataset.retried='1';
@@ -963,8 +963,9 @@ function imgRetry(im){if(im.dataset.retried)return;im.dataset.retried='1';
 function setLiftInd(f){$('liftInd').textContent=FLOORS[f].label;$('liftName').textContent=FLOORS[f].name.split('· ')[1]||FLOORS[f].name}
 function setLift(f){cur=f;setLiftInd(f);document.querySelectorAll('.lbtn[data-f]').forEach(b=>b.classList.toggle('active',+b.dataset.f===f))}
 function show(id){document.body.dataset.view=id;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
-function showBuilding(){stopObservers();document.querySelectorAll('#floorView video,#roomView video').forEach(v=>{if(!v.paused)v.pause()});show('buildingView');setLift(0);setMusicUI()}
+function showBuilding(){stopObservers();document.querySelectorAll('#floorView video,#roomView video').forEach(v=>{if(!v.paused)v.pause()});show('buildingView');cur=0;document.querySelectorAll('.lbtn[data-f]').forEach(b=>b.classList.remove('active'));$('liftInd').textContent='⌂';$('liftName').textContent='Home';setMusicUI()}
 function goFloor(f){
+ if(f===0){location.href='passport.html';return}
  startMusicOnce(); /* first floor tap is the gesture that starts the 12STORIES Theme */
  if(busy)return;busy=true;const fl=FLOORS[f];const from=cur;
  $('doorEyebrow').textContent=f===0?'GROUND FLOOR':'FLOOR';$('doorBig').textContent=fl.label;$('doorName').textContent=fl.name.split('· ')[1]||fl.name;
@@ -999,6 +1000,7 @@ function goFloor(f){
      },560);
    },1020);
  }
+ if(curtainFailed&&curtainFilm&&curtainFilm.readyState>=2)curtainFailed=false;
  if(curtainFailed||!curtainFilm){cssFallback();return}
  /* Owner emerald curtain film on EVERY floor switch: closed velvet parts
     to the gold 12 STORIES reveal, centred floor card over the glow, then
@@ -1016,7 +1018,7 @@ function goFloor(f){
    later(()=>{doors.classList.remove('active','film-on','film-out');
      try{curtainFilm.pause()}catch(e){} busy=false},at(4.08)+760);
  }
- later(()=>{if(!started)cssFallback()},1800); /* stall guard */
+ later(()=>{if(!started)cssFallback()},3800); /* stall guard: slow Android gets time to start the film */
  try{
    curtainFilm.muted=true;curtainFilm.playsInline=true;curtainFilm.preload='auto';
    curtainFilm.pause();
@@ -1024,7 +1026,7 @@ function goFloor(f){
    curtainFilm.playbackRate=rate;
    curtainFilm.addEventListener('playing',begin,{once:true});
    const p=curtainFilm.play();
-   if(p&&p.then)p.then(begin).catch(()=>{if(!started)cssFallback()});
+   if(p&&p.then)p.then(begin).catch(()=>{curtainFilm.muted=true;const p2=curtainFilm.play();if(p2&&p2.then)p2.then(begin).catch(()=>{if(!started)cssFallback()})});
  }catch(e){cssFallback()}
 }
 function renderFloor(f){const fl=FLOORS[f];
@@ -1529,7 +1531,7 @@ function submitBooking(e){e.preventDefault();
  document.getElementById('installClose').addEventListener('click',closeSheet);
  sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet();});
  if('serviceWorker' in navigator&&/(^|\.)github\.io$/.test(location.hostname)){
-   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=5',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});var swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(swReloaded||sessionStorage.getItem('12s-sw-reloaded'))return;try{sessionStorage.setItem('12s-sw-reloaded','1');}catch(e){}swReloaded=true;location.reload();});}
+   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=6',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});var swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(swReloaded||sessionStorage.getItem('12s-sw-reloaded'))return;try{sessionStorage.setItem('12s-sw-reloaded','1');}catch(e){}swReloaded=true;location.reload();});}
 })();
 </script>
 <script src="assets/theme-12stories.js"></script><script>document.querySelectorAll("audio").forEach(function(a){a.src=window.__THEME12})</script></body></html>
