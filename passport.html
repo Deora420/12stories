@@ -280,7 +280,17 @@ function burst(){for(let i=0;i<36;i++)parts.push({x:innerWidth/2+(Math.random()-
  requestAnimationFrame(tick);
 })(0);
 </script>
-<button id="musicBtn" style="position:fixed;right:14px;bottom:14px;z-index:99;background:rgba(6,35,26,.85);color:#f0d48a;border:1px solid rgba(240,212,138,.7);border-radius:99px;padding:10px 16px;font:600 11px sans-serif;letter-spacing:.18em;cursor:pointer">♪ 12STORIES THEME</button>
+<section id="luxuryQR" style="text-align:center;padding:70px 20px;background:radial-gradient(ellipse at center,rgba(216,184,120,.14),transparent 65%)">
+<div style="max-width:420px;margin:auto;background:linear-gradient(145deg,#0a2e22,#04120d);border:1px solid rgba(240,212,138,.75);border-radius:28px;padding:34px 26px;box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 0 0 6px rgba(240,212,138,.08)">
+<div style="letter-spacing:.35em;color:#f0d48a;font-size:11px">STEEL MEMBERSHIP CARD</div>
+<h2 style="font-family:serif;color:#f3ead8;font-weight:500;font-size:34px;margin:12px 0 4px">Scan. Enter Your Story.</h2>
+<p style="color:#cbbd97;font-size:14px;line-height:1.6">Your QR opens your personal Story Passport dashboard — stamps, memories and priority booking.</p>
+<div style="position:relative;width:220px;height:220px;margin:26px auto;background:#f3ead8;border:6px solid #d8b878;border-radius:18px;display:grid;place-items:center;overflow:hidden">
+<div style="font-size:150px;line-height:1;color:#06231a;letter-spacing:-18px">▦▦<br>▦▦</div>
+<div style="position:absolute;width:64px;height:64px;border-radius:50%;background:#06231a;border:2px solid #d8b878;color:#f0d48a;display:grid;place-items:center;font-family:serif;font-size:22px">12</div></div>
+<div style="letter-spacing:.28em;color:#f0d48a;font-size:11px">DEMO QR · YOURS ARRIVES IN THE BOX</div>
+</div></section>
+<script src="assets/theme-12stories.js"></script><button id="musicBtn" style="position:fixed;right:14px;bottom:14px;z-index:99;background:rgba(6,35,26,.85);color:#f0d48a;border:1px solid rgba(240,212,138,.7);border-radius:99px;padding:10px 16px;font:600 11px sans-serif;letter-spacing:.18em;cursor:pointer">♪ 12STORIES THEME</button>
 <audio id="themeAudio"  loop preload="none"></audio>
 <script>(function(){var a=document.getElementById('themeAudio'),b=document.getElementById('musicBtn'),on=false,started=false;
 function play(){a.volume=0;a.play().then(function(){on=true;b.textContent='♪ PLAYING';var f=setInterval(function(){a.volume=Math.min(.55,a.volume+.05);if(a.volume>=.55)clearInterval(f)},90)}).catch(function(){})}
