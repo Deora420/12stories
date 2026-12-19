@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Story Passport — 12STORIES</title>
+<!-- passport v20261220-2 --><title>The Story Passport — 12STORIES</title>
 <meta name="description" content="12 stays paid + 2 stays free = 14 stays. The Story Passport by 12STORIES. Every stay has a story.">
 <link rel="icon" href="favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,9 +70,9 @@ h2.big{font-family:"Cormorant Garamond",serif;font-size:clamp(36px,6.5vw,56px);t
 .face img.pageimg,.inside img.pageimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .inside{padding:0}
 .tapbar{position:absolute;left:0;right:0;bottom:18px;z-index:4;text-align:center;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#f0d48a;text-shadow:0 2px 12px #000;animation:pulse 2.2s infinite}
-.stamp{border:none;background:none;width:118px;height:118px;right:10px;top:8px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+.stamp{position:absolute;border:none;background:none;width:118px;height:118px;right:10px;top:8px;opacity:0;transform:rotate(-13deg) scale(2.6);pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
 .stamp:before{display:none}
-.stamp img{width:100%;height:100%;object-fit:contain}
+.stamp img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .stamp .ch{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:#06231a;border:1px solid rgba(240,212,138,.7);color:#f0d48a;border-radius:99px;padding:2px 9px;font-size:8.5px;letter-spacing:.22em;white-space:nowrap}
 @media(max-width:560px){.book{width:min(72vw,380px)}}
 </style>
@@ -97,10 +97,6 @@ h2.big{font-family:"Cormorant Garamond",serif;font-size:clamp(36px,6.5vw,56px);t
 .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(240,212,138,.7),transparent);margin:20px 4px;position:relative;z-index:2}
 .sticker{position:relative;z-index:2;min-height:138px;border:1.5px dashed rgba(240,212,138,.4);border-radius:14px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:18px;overflow:hidden}
 .sticker .wait{align-self:center;letter-spacing:.26em;font-size:11px;text-transform:uppercase;color:rgba(240,212,138,.65);line-height:2}
-.stamp{position:absolute;right:14px;top:12px;width:104px;height:104px;border:2.5px solid var(--gold2);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--gold2);transform:rotate(-13deg) scale(2.6);opacity:0;pointer-events:none;background:rgba(6,35,26,.35)}
-.stamp:before{content:"";position:absolute;inset:6px;border:1px solid rgba(240,212,138,.6);border-radius:50%}
-.stamp b{font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.12em;line-height:1.25}
-.stamp small{font-size:8.5px;letter-spacing:.24em}
 .sticker.done .stamp{animation:slam .55s cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes slam{to{transform:rotate(-13deg) scale(1);opacity:1}}
 .sticker.done{border-style:solid;border-color:rgba(240,212,138,.65)}
@@ -133,7 +129,7 @@ footer{padding:80px 0 54px;text-align:center}
 footer .serif{font-size:clamp(28px,5vw,42px);letter-spacing:.22em;line-height:1.4}
 footer p{margin-top:16px;font-weight:300;color:#cdbd93;font-size:13.5px;letter-spacing:.14em}
 footer a{color:var(--gold2)}
-@media(max-width:560px){.offer{flex-wrap:nowrap;gap:8px}.offer .num{font-size:46px}.offer .op{font-size:30px}.offer .lab{font-size:9px;letter-spacing:.18em}.book{width:min(60vw,372px)}.book.open{transform:translateX(30%) rotateY(-6deg)}.verified{width:64px;height:64px;font-size:8px;right:14px;bottom:14px}.steps4{gap:10px}.book.open .cover{transform:rotateY(-160deg)}.inside{padding:28px 22px}.inside h2{font-size:26px}.steps4 div{font-size:13px}.sticker .msg{max-width:70%}}
+@media(max-width:560px){.offer{flex-wrap:nowrap;gap:8px}.offer .num{font-size:46px}.offer .op{font-size:30px}.offer .lab{font-size:9px;letter-spacing:.18em}.book{width:min(86vw,372px)}.book.open{transform:none}.verified{width:64px;height:64px;font-size:8px;right:14px;bottom:14px}.steps4{gap:10px}.book.open .cover{transform:rotateY(-160deg)}.inside{padding:28px 22px}.inside h2{font-size:26px}.steps4 div{font-size:13px}.sticker .msg{max-width:70%}}
 </style></head><body>
 <div class="velvet"></div><canvas id="dust"></canvas>
 <div class="wrap">

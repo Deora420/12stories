@@ -1529,7 +1529,7 @@ function submitBooking(e){e.preventDefault();
  document.getElementById('installClose').addEventListener('click',closeSheet);
  sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet();});
  if('serviceWorker' in navigator&&/(^|\.)github\.io$/.test(location.hostname)){
-   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=3',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});var swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(swReloaded||sessionStorage.getItem('12s-sw-reloaded'))return;try{sessionStorage.setItem('12s-sw-reloaded','1');}catch(e){}swReloaded=true;location.reload();});}
+   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=4',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});var swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(swReloaded||sessionStorage.getItem('12s-sw-reloaded'))return;try{sessionStorage.setItem('12s-sw-reloaded','1');}catch(e){}swReloaded=true;location.reload();});}
 })();
 </script>
 </body></html>
