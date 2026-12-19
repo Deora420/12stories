@@ -1496,15 +1496,22 @@ function submitBooking(e){e.preventDefault();
 <script>
 /* ---------- PWA: install prompt + service worker (GitHub Pages) ---------- */
 (function(){
- var deferred=null,dismissed=false,bar=document.getElementById('installApp'),
+ var deferred=null,bar=document.getElementById('installApp'),
      sheet=document.getElementById('installSheet'),steps=document.getElementById('installSteps');
- var standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+ function lsSet(k){try{localStorage.setItem(k,'1');}catch(e){}}
+ var dismissed=lsGet('12s-install-dismissed')==='1';
+ var installed=lsGet('12s-app-installed')==='1';
+ var standalone=(window.matchMedia&&['standalone','fullscreen','minimal-ui'].some(function(m){return window.matchMedia('(display-mode: '+m+')').matches;}))||window.navigator.standalone===true;
+ if(standalone){installed=true;lsSet('12s-app-installed');}
  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;maybeShow();});
- window.addEventListener('appinstalled',function(){deferred=null;bar.classList.remove('on');closeSheet();});
- function maybeShow(){if(standalone||dismissed)return;
+ function hideBar(){bar.classList.remove('on');}
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();if(installed||standalone||dismissed)return;deferred=e;maybeShow();});
+ window.addEventListener('appinstalled',function(){installed=true;lsSet('12s-app-installed');deferred=null;hideBar();closeSheet();});
+ function maybeShow(){if(standalone||installed||dismissed)return;
    var wait=setInterval(function(){if(document.body.classList.contains('loaded')){clearInterval(wait);
-     setTimeout(function(){if(!dismissed&&!standalone)bar.classList.add('on');},900);}},300);}
+     setTimeout(function(){if(!dismissed&&!installed&&!standalone)bar.classList.add('on');},900);}},300);}
+ if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(apps){if(apps&&apps.length){installed=true;lsSet('12s-app-installed');hideBar();}}).catch(function(){});}
  maybeShow();
  function closeSheet(){sheet.classList.remove('on');setTimeout(function(){sheet.hidden=true;},420);}
  function openSheet(){
@@ -1516,9 +1523,9 @@ function submitBooking(e){e.preventDefault();
    if(deferred){var d=deferred;deferred=null;
      /* BeforeInstallPromptEvent's own method: shows the browser install dialog */
      var showInstallDialog=d['prompt'].bind(d);showInstallDialog();
-     if(d.userChoice)d.userChoice.then(function(c){if(c&&c.outcome==='accepted')bar.classList.remove('on');}).catch(function(){});}
+     if(d.userChoice)d.userChoice.then(function(c){if(c&&c.outcome==='accepted'){installed=true;lsSet('12s-app-installed');hideBar();};}).catch(function(){});}
    else openSheet();});
- document.getElementById('installX').addEventListener('click',function(){dismissed=true;bar.classList.remove('on');});
+ document.getElementById('installX').addEventListener('click',function(){dismissed=true;lsSet('12s-install-dismissed');hideBar();});
  document.getElementById('installClose').addEventListener('click',closeSheet);
  sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet();});
  if('serviceWorker' in navigator&&/(^|\.)github\.io$/.test(location.hostname)){
