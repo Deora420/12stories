@@ -565,7 +565,7 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
    <div><b>3</b> The Signature Worlds <span>8 themed studios</span></div>
    <div><b>2</b> The Calm Collection <span>8 standard studios</span></div>
    <div><b>1</b> The Dream Homes <span>Khwaab · Sukoon</span></div>
-   <div><b>G</b> The Threshold <span>arrival &amp; parking</span></div>
+   <div><b>G</b> The Story Passport <span>12 + 2 free stays</span></div>
   </div>
   <p class="fine"><b>Khwaab</b> Sector 57, fairy-light deck · <b>Sukoon</b> Sector 43, bedroom jacuzzi — <b>₹2,999/night</b> + taxes.<br>Khwaab &amp; Sukoon check-in 1–8 PM · Other stays 2 PM · Check-out 10 AM.</p>
  </div>
@@ -905,9 +905,8 @@ async function loadIcal(r){const el=document.getElementById('availNote');if(!el|
   el.innerHTML='Calendar synced with Airbnb'+(__AVAIL.updated?' · updated '+new Date(__AVAIL.updated).toLocaleString('en-IN'):'')+'<div class="calWrap">'+months+'</div><small>Gold = available · struck = booked. Final price, taxes &amp; instant booking on Airbnb.</small>';
  }catch(e){el.textContent='Live availability on Airbnb — pick dates and tap Book on Airbnb.';}}
 const FLOORS={
-0:{label:'G',name:'Ground · The Threshold',note:'Arrival & parking — gates open, the lift is waiting. Choose your floor.',bg:window.__A[78],poster:window.__A[79],rooms:[
- {num:'G',title:'The Entrance',desc:'Gates open. Chandelier lobby. The lift is waiting — choose your floor.',film:window.__A[78],poster:window.__A[79],photos:[window.__A[80]],facts:['Entrance','Parking area','Lift access'],price:'Choose a floor ↑'},
- {num:'G',title:'Parking & Arrival',desc:'Arrive, park, enter. Ground-floor navigation to every stay above.',film:window.__A[81],poster:window.__A[82],photos:[window.__A[83]],facts:['Parking','Concept visual'],price:'Choose a floor ↑'}]},
+0:{label:'G',name:'Ground · The Story Passport',note:'12 stays paid + 2 stays free = 14 stays. Your steel card, your QR, your story.',bg:window.__A[78],poster:window.__A[79],rooms:[
+ {num:'G',title:'The Story Passport',desc:'Tap to enter your passport — 12 chapters, gold stamps, memories, priority booking.',link:'passport.html',film:window.__A[78],poster:window.__A[79],photos:[window.__A[80]],facts:['14 stays','Steel card','QR dashboard'],price:'12 + 2 FREE'}]},
 1:{label:'1',name:'Floor 1 · The Dream Homes',bg:window.__A[84],poster:window.__A[85],
  note:'Khwaab & Sukoon — two homes, two doors: the dream and the peace. Drag sideways, tap a door to enter.',
  rooms:[
@@ -1157,7 +1156,7 @@ function altOf(r,p,pi){return r.title+' at 12STORIES Gurugram — '+(flatAlt[p.s
 let openingRoom=false;
 function openRoom(f,i,el){
  if(openingRoom)return;
- const r=FLOORS[f].rooms[i];
+ const r=FLOORS[f].rooms[i];if(r&&r.link){location.href=r.link;return}
  if(r){preloadImg(r.cover);preloadImg(r.photos&&r.photos[0])}
  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(el&&el.classList&&!reduce){
