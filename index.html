@@ -6,21 +6,33 @@
 <meta name="author" content="12STORIES">
 <meta name="theme-color" content="#04120d">
 <meta name="geo.region" content="IN-HR"><meta name="geo.placename" content="Gurugram">
-<!-- TODO: replace "./" and the relative og:image with the production domain URL when it is finalised -->
-<link rel="canonical" href="./">
+<link rel="canonical" href="https://deora420.github.io/12stories-immersive/">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="12STORIES">
+<meta name="msapplication-TileImage" content="icon-192.png"><meta name="msapplication-TileColor" content="#04120d">
+<link rel="preload" as="image" href="building-facade-web.jpg" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="12STORIES">
+<meta property="og:url" content="https://deora420.github.io/12stories-immersive/">
 <meta property="og:title" content="12STORIES Gurugram — Every Stay Has a Story">
 <meta property="og:description" content="Tap a floor, step inside. Khwaab &amp; Sukoon, Signature themed studios, standard studios and ten 1RK studios in Gurugram.">
-<meta property="og:image" content="__ASSET_0__">
-<meta property="og:image:alt" content="12STORIES building facade at night with glowing gold 12 logo">
+<meta property="og:image" content="https://deora420.github.io/12stories-immersive/og-image.jpg">
+<meta property="og:image:secure_url" content="https://deora420.github.io/12stories-immersive/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="12STORIES gold house logo on emerald beside the building facade at night — Every Stay Has a Story">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="12STORIES Gurugram — Every Stay Has a Story">
 <meta name="twitter:description" content="A boutique stay house in Gurugram — five floors, twenty-eight doors. Khwaab, Sukoon, themed studios and 1RK stays.">
-<meta name="twitter:image" content="__ASSET_0__">
+<meta name="twitter:image" content="https://deora420.github.io/12stories-immersive/og-image.jpg">
+<meta name="twitter:image:alt" content="12STORIES gold house logo on emerald beside the building facade at night — Every Stay Has a Story">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LodgingBusiness","name":"12STORIES","slogan":"Every Stay Has a Story.","description":"Boutique stay house in Gurugram with Khwaab (Sector 57) and Sukoon (Sector 43) 1BHK stays, Signature themed studios, standard studios and ten identical 1RK studios.","image":"__ASSET_0__","logo":"__ASSET_1__","telephone":"+91-9990585926","priceRange":"₹2,999–₹3,499","currenciesAccepted":"INR","checkinTime":"14:00","checkoutTime":"10:00","address":{"@type":"PostalAddress","addressLocality":"Gurugram","addressRegion":"Haryana","addressCountry":"IN"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Wi-Fi"},{"@type":"LocationFeatureSpecification","name":"Air conditioning"},{"@type":"LocationFeatureSpecification","name":"Parking"},{"@type":"LocationFeatureSpecification","name":"Lift"}],"sameAs":["https://www.instagram.com/12stories.stay"]}
+{"@context":"https://schema.org","@type":"LodgingBusiness","name":"12STORIES","slogan":"Every Stay Has a Story.","description":"Boutique stay house in Gurugram with Khwaab (Sector 57) and Sukoon (Sector 43) 1BHK stays, Signature themed studios, standard studios and ten identical 1RK studios.","image":"https://deora420.github.io/12stories-immersive/og-image.jpg","logo":"https://deora420.github.io/12stories-immersive/icon-512.png","url":"https://deora420.github.io/12stories-immersive/","telephone":"+91-9990585926","priceRange":"₹2,999–₹3,499","currenciesAccepted":"INR","checkinTime":"14:00","checkoutTime":"10:00","address":{"@type":"PostalAddress","addressLocality":"Gurugram","addressRegion":"Haryana","addressCountry":"IN"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Wi-Fi"},{"@type":"LocationFeatureSpecification","name":"Air conditioning"},{"@type":"LocationFeatureSpecification","name":"Parking"},{"@type":"LocationFeatureSpecification","name":"Lift"}],"sameAs":["https://www.instagram.com/12stories.stay"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -71,8 +83,11 @@ body.loaded #stage img.facade{transform:scale(1)}
 .caption .line{font-family:var(--f-serif);font-size:21px;line-height:1.15;white-space:nowrap}
 .caption .line em{color:var(--gold2)}
 /* floor buttons: gold arch plaques centred on the dark green slab of the facade */
-.band{position:absolute;left:0;right:0;z-index:3;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-body.loaded .band{opacity:1;transform:none}
+.band{position:absolute;left:0;right:0;z-index:3;display:none}
+body.loaded .band{display:block;animation:bandIn .65s cubic-bezier(.2,.7,.2,1) both}
+#stage .band:nth-of-type(1){animation-delay:.28s}#stage .band:nth-of-type(2){animation-delay:.22s}
+#stage .band:nth-of-type(3){animation-delay:.16s}#stage .band:nth-of-type(4){animation-delay:.1s}
+@keyframes bandIn{from{opacity:0;transform:translateY(10px)}}
 .band::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
  background:radial-gradient(46% 90% at 50% 50%,rgba(232,205,147,.17),rgba(216,184,120,.05) 55%,transparent 78%)}
 .band:hover::after,.band:focus-visible::after,.band:active::after{opacity:1}
@@ -213,7 +228,10 @@ body.loaded .band{opacity:1;transform:none}
 
 /* ---------- FLOOR / CORRIDOR ---------- */
 .floorBg{position:absolute;inset:0}.floorBg video{width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(1.05)}
+.floorBg.feature video{filter:brightness(.8) saturate(1.05)}
 .floorShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,10,7,.62),transparent 34%,transparent 58%,rgba(2,10,7,.9));pointer-events:none}
+.floorShade.feature{background:linear-gradient(180deg,rgba(2,10,7,.58),transparent 30%,transparent 52%,rgba(2,10,7,.9))}
+#filmSoundBtn{position:absolute;top:16px;right:88px;z-index:5;letter-spacing:.26em;font-size:9.5px;font-weight:600;padding:10px 2px;min-height:40px;color:var(--gold2);text-shadow:0 2px 12px rgba(0,0,0,.9);border-bottom:1px solid rgba(216,184,120,.7);white-space:nowrap}
 .floorHead{position:absolute;top:66px;left:20px;right:88px;z-index:3;text-shadow:0 2px 16px rgba(0,0,0,.85)}
 .floorHead h2{font-family:var(--f-serif);font-size:clamp(30px,8vw,52px);font-weight:500;line-height:1.02;margin:6px 0}
 .floorHead p{font-size:12.5px}
@@ -240,6 +258,22 @@ body.loaded .band{opacity:1;transform:none}
 .roomHero{position:relative;height:68svh}.roomHero video,.roomHero img.heroImg{width:100%;height:100%;object-fit:cover;display:block}
 .roomFilm{margin:22px 0 4px}.roomFilm video{width:100%;max-height:72svh;object-fit:cover;display:block;border-radius:10px;border:1px solid rgba(216,184,120,.4)}
 .roomFilm figcaption{margin-top:10px;font-family:var(--f-serif);font-style:italic;font-size:16px;color:rgba(243,234,216,.78);text-align:center}
+/* ---------- SHOWCASE FILM (Khwaab couple film, shown as-is, full frame) ---------- */
+.door video.feature{object-fit:contain;background:#020a07}
+.showcaseHero{position:relative;padding:66px 20px 6px;text-align:center;background:radial-gradient(90% 55% at 50% 0%,rgba(216,184,120,.15),transparent 62%)}
+.showcaseHead .eyebrow{text-indent:.38em}
+.showcaseHead h2{font-family:var(--f-serif);font-weight:500;font-size:clamp(30px,7.6vw,46px);line-height:1.08;margin:8px auto 6px;max-width:640px}
+.showcaseHead h2 em{color:var(--gold2)}
+.showcaseHead p{font-size:13px;font-weight:300;line-height:1.6;color:rgba(243,234,216,.82);max-width:460px;margin:auto}
+.showcasePlayer{position:relative;width:min(92vw,430px,calc(72svh*9/16));margin:20px auto 0;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid rgba(232,205,147,.55);background:#000;box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 6px rgba(4,18,13,.55),0 0 44px rgba(216,184,120,.14)}
+.showcasePlayer video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.showcasePlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,10,7,.22),transparent 38%,transparent 62%,rgba(2,10,7,.58));transition:opacity .45s ease}
+.showcasePlay.hide{opacity:0;pointer-events:none}
+.spCircle{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:26px;padding-left:6px;color:#241a05;background:radial-gradient(circle at 38% 30%,#fff3d0,#e8cd93 55%,#b98f4a);border:1px solid rgba(255,243,208,.8);box-shadow:0 0 0 10px rgba(216,184,120,.14),0 18px 44px rgba(0,0,0,.55),0 0 34px rgba(232,205,147,.45);transition:transform .3s cubic-bezier(.2,.8,.25,1)}
+.showcasePlay:hover .spCircle,.showcasePlay:focus-visible .spCircle{transform:scale(1.06)}
+.spTxt{letter-spacing:.34em;text-indent:.34em;font-size:11px;font-weight:700;color:var(--ivory);text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.spSub{font-family:var(--f-serif);font-style:italic;font-size:16px;color:var(--gold2);text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.showcaseCap{margin:14px auto 2px;font-family:var(--f-serif);font-style:italic;font-size:17px;color:rgba(243,234,216,.8)}
 .roomTitle{position:absolute;left:20px;right:88px;bottom:26px;z-index:4;text-shadow:0 2px 18px rgba(0,0,0,.9)}
 .roomTitle h2{font-family:var(--f-serif);font-size:clamp(32px,9vw,56px);font-weight:500;line-height:1;margin-top:6px}
 .roomBody{padding:24px 20px 110px;max-width:880px;margin:auto}
@@ -321,32 +355,79 @@ body.loaded .band{opacity:1;transform:none}
 @media(min-width:700px){#bookWrap{place-items:center;padding:22px}#bookPanel{border-radius:24px;border-bottom:1px solid rgba(232,205,147,.45)}}
 @media(min-width:900px){.door{flex-basis:310px}.gallery{grid-template-columns:repeat(3,1fr)}.caption .line{font-size:25px}}
 @media(max-width:700px){.caption{right:104px}.band .tag{width:108px;padding:6px 5px 5px}.band .n{font-size:14px}}
+
+/* ---------- INSTALL APP ---------- */
+#installApp{position:fixed;left:16px;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:46;display:none;align-items:center;gap:9px;padding:7px 8px 7px 7px;border-radius:999px;border:1px solid rgba(232,205,147,.65);background:linear-gradient(160deg,rgba(18,53,39,.92),rgba(4,18,13,.94));box-shadow:0 14px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,243,208,.3)}
+#installApp.on{display:flex;animation:installIn .6s cubic-bezier(.2,.8,.25,1) both}
+@keyframes installIn{from{opacity:0;transform:translateY(14px)}}
+#installApp img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid rgba(216,184,120,.7)}
+#installApp .iaTxt{text-align:left;line-height:1.15}#installApp .iaTxt b{display:block;font-family:var(--f-display);font-weight:400;font-size:11px;letter-spacing:.22em;color:var(--gold2)}
+#installApp .iaTxt small{font-size:9.5px;color:rgba(243,234,216,.75);letter-spacing:.04em}
+#installGo{padding:8px 13px;border-radius:999px;background:linear-gradient(160deg,#f4e3b2,#d8b878);color:#241a05;font-size:10px;font-weight:700;letter-spacing:.16em}
+#installX{width:26px;height:26px;border-radius:50%;color:rgba(243,234,216,.8);font-size:15px;line-height:1}
+#installSheet[hidden]{display:none}
+#installSheet{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;padding:18px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(2,10,7,.62);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}
+#installSheet.on{opacity:1;visibility:visible}
+#installCard{width:min(420px,100%);text-align:center;padding:26px 24px 22px;border-radius:110px 110px 22px 22px;border:1px solid rgba(232,205,147,.55);background:linear-gradient(170deg,#0d2f22,#04120d 70%);box-shadow:0 30px 70px rgba(0,0,0,.65);transform:translateY(18px);transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+#installSheet.on #installCard{transform:none}
+#installCard img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid rgba(216,184,120,.7)}
+#installCard h2{font-family:var(--f-display);font-weight:400;letter-spacing:.26em;text-indent:.26em;font-size:19px;margin:14px 0 6px}
+#installCard p{font-size:13px;font-weight:300;line-height:1.65;color:rgba(243,234,216,.85)}
+#installCard .steps{margin:16px auto 4px;text-align:left;max-width:320px;font-size:13px;line-height:1.9;color:rgba(243,234,216,.9)}
+#installCard .steps b{color:var(--gold2);font-weight:600}
+#installClose{margin-top:16px;padding:10px 26px;border-radius:999px;border:1px solid rgba(232,205,147,.7);color:var(--gold2);letter-spacing:.24em;font-size:10px;font-weight:600}
+/* ---------- LOADER STORY ---------- */
+#loader{overflow-y:auto}
+#storySlides{position:relative;width:min(430px,100%);min-height:258px;margin-top:20px}
+.storySlide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1);pointer-events:none}
+.storySlide.on{opacity:1;transform:none}
+.storySlide .k{font-size:9px;letter-spacing:.42em;text-indent:.42em;color:var(--gold);text-transform:uppercase;font-weight:600}
+.storySlide h2{font-family:var(--f-serif);font-weight:500;font-size:clamp(25px,6.4vw,34px);line-height:1.14;margin:9px 0 7px;color:var(--ivory)}
+.storySlide h2 em{color:var(--gold2)}
+.storySlide p{font-size:13px;font-weight:300;line-height:1.65;color:rgba(243,234,216,.82);max-width:390px}
+.storySlide .dir{margin-top:2px;width:min(360px,100%)}.storySlide .dir div{padding:4.5px 2px}
+#storyDots{display:flex;gap:7px;justify-content:center;margin-top:6px}
+#storyDots i{width:5px;height:5px;border-radius:50%;background:rgba(216,184,120,.3);transition:background .4s,transform .4s}
+#storyDots i.on{background:var(--gold2);transform:scale(1.45)}
+#enterBtn{margin-top:20px;padding:13px 34px;border-radius:999px;border:1px solid rgba(232,205,147,.8);color:var(--gold2);letter-spacing:.3em;text-indent:.3em;font-size:10.5px;font-weight:700;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .5s ease,transform .5s ease,background .3s}
+#enterBtn.on{opacity:1;transform:none;pointer-events:auto}
+#enterBtn:hover{background:rgba(216,184,120,.14)}
+#enterAnyway{margin-top:14px;padding:8px 4px;letter-spacing:.26em;font-size:9.5px;font-weight:600;color:rgba(243,234,216,.75);border-bottom:1px solid rgba(216,184,120,.45)}
+#enterAnyway[hidden]{display:none}
+@media(max-height:700px){#loader .ring{width:64px;height:64px}#loader h1{font-size:26px;margin-top:12px}#storySlides{min-height:150px;margin-top:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 
 <!-- LOADING / INTRO -->
 <div id="loader" role="status" aria-label="Loading 12STORIES">
- <div class="ring"><img src="__ASSET_1__" alt="12STORIES logo"></div>
+ <div class="ring"><img src="__ASSET_39__" alt="12STORIES logo" decoding="async"></div>
  <h1>12STORIES</h1>
  <div class="tag">Every Stay Has a Story.</div>
- <p class="what">A boutique stay house in Gurugram — five floors, twenty-eight doors. Ride the lift, walk the corridor, open a door and step inside your stay.</p>
- <div class="dir">
+ <div id="storySlides" aria-live="polite">
+  <div class="storySlide on"><span class="k">Welcome</span><h2>Every Stay<br><em>Has a Story.</em></h2><p>A boutique stay house in Gurugram — five floors, twenty-eight doors, one gold key.</p></div>
+  <div class="storySlide"><span class="k">The Building</span><h2>Ride the lift,<br><em>floor by floor.</em></h2><div class="dir">
   <div><b>4</b> Ten Studios <span>10 identical 1RK</span></div>
   <div><b>3</b> Signature <span>8 themed worlds</span></div>
   <div><b>2</b> Standard <span>8 calm studios</span></div>
   <div><b>1</b> Khwaab · Sukoon <span>the dream · the peace</span></div>
-  <div><b>G</b> Entrance <span>arrival &amp; parking</span></div>
+  <div><b>G</b> Entrance <span>arrival &amp; parking</span></div></div></div>
+  <div class="storySlide"><span class="k">Floor 1 · Two Homes</span><h2><em>Khwaab</em> the dream,<br><em>Sukoon</em> the peace.</h2><p>Khwaab in Sector 57 under fairy lights, Sukoon in Sector 43 with its bedroom jacuzzi — from ₹2,999 a night.</p></div>
+  <div class="storySlide"><span class="k">Floor 3 · Signature</span><h2>Eight rooms.<br><em>Eight worlds.</em></h2><p>Lost Sanctuary to Gameverse — themed studios designed like film sets you sleep inside.</p></div>
+  <div class="storySlide"><span class="k">Floors 2 &amp; 4 · Studios</span><h2>Ten identical studios,<br><em>zero ordinary nights.</em></h2><p>Calm standard studios and ten 1RK homes. Check-in 2 PM, check-out 10 AM — book in one WhatsApp tap.</p></div>
  </div>
+ <div id="storyDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
  <div id="loadBarWrap"><div id="loadTrack"><div id="loadBar"></div></div>
  <div id="loadMeta"><span id="loadStatus">Lighting the lobby</span><span id="loadPct">0%</span></div></div>
+ <button id="enterBtn" type="button">ENTER 12STORIES →</button>
+ <button id="enterAnyway" type="button" hidden>Enter anyway →</button>
 </div>
 
 <section class="view on" id="buildingView" aria-label="12STORIES building">
  <h1 class="sr-only">12STORIES — boutique stays in Gurugram</h1>
  <p class="sr-only">Explore 12STORIES floor by floor: Khwaab and Sukoon 1BHK stays, eight Signature themed studios, eight standard studios and ten identical 1RK studios in Gurugram, Haryana. Every stay has a story.</p>
- <img class="backdrop" src="__ASSET_0__" alt="" aria-hidden="true">
+ <img class="backdrop" src="__ASSET_40__" decoding="async" alt="" aria-hidden="true">
  <div id="stage">
-  <img class="facade" src="__ASSET_0__" alt="12STORIES boutique stay building in Gurugram at night, gold 12 logo glowing on the emerald facade">
+  <img class="facade" src="__ASSET_40__" fetchpriority="high" decoding="async" alt="12STORIES boutique stay building in Gurugram at night, gold 12 logo glowing on the emerald facade">
   <div class="shade"></div>
   <!-- arch plaques centred on the dark green slab, one per floor -->
   <button class="band" style="top:11.5%;height:12%;transition-delay:.28s" onclick="goFloor(4)" aria-label="Floor 4, Ten Studios — ten identical 1RK stays">
@@ -357,7 +438,7 @@ body.loaded .band{opacity:1;transform:none}
     <span class="tag"><span class="n">2</span><span class="rule"></span><span class="t"><b>Standard</b><i></i><small>eight calm studios</small></span><span class="go">→</span></span></button>
   <button class="band" style="top:60%;height:12%;transition-delay:.1s" onclick="goFloor(1)" aria-label="Floor 1, Khwaab and Sukoon">
     <span class="tag"><span class="n">1</span><span class="rule"></span><span class="t"><b>Khwaab·Sukoon</b><i></i><small>the dream · the peace</small></span><span class="go">→</span></span></button>
-  <div class="topbar"><div class="brand"><img src="__ASSET_1__" alt="12STORIES logo"><div><b>12STORIES</b><small>EVERY STAY HAS A STORY</small></div></div></div>
+  <div class="topbar"><div class="brand"><img src="__ASSET_39__" alt="12STORIES logo" decoding="async"><div><b>12STORIES</b><small>EVERY STAY HAS A STORY</small></div></div></div>
   <div class="caption"><div class="line">Tap a floor, <em>step inside.</em></div>
    <div class="capRow"><button id="bookBtn" onclick="openBooking()">BOOK A STAY →</button>
    <button class="polBtn" onclick="openPolicies()">POLICIES</button></div></div>
@@ -379,7 +460,7 @@ body.loaded .band{opacity:1;transform:none}
 </nav>
 
 <div id="doorGlow" aria-hidden="true"></div>
-<div id="doors" aria-hidden="true"><div class="curtain left"></div><div class="curtain right"></div><div class="seam"></div><div class="pelmet"></div><video id="curtainFilm" muted playsinline preload="auto" poster="__ASSET_2__" src="__ASSET_3__" tabindex="-1"></video><div class="filmShade"></div></div>
+<div id="doors" aria-hidden="true"><div class="curtain left"></div><div class="curtain right"></div><div class="seam"></div><div class="pelmet"></div><video id="curtainFilm" muted playsinline preload="metadata" poster="__ASSET_2__" src="__ASSET_3__" tabindex="-1"></video><div class="filmShade"></div></div>
 <div id="doorLabel"><div class="arch"><div class="eyebrow" id="doorEyebrow">FLOOR</div><div class="big" id="doorBig">G</div><div class="hair"></div><div id="doorName"></div></div></div>
 <!-- GLASS BOOKING FORM -->
 <div id="bookWrap" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
@@ -447,7 +528,23 @@ body.loaded .band{opacity:1;transform:none}
 </div>
 
 <button id="music" onclick="toggleMusic()">♪ EMERALD VELVET</button>
-<audio id="audio" src="__ASSET_4__" loop preload="auto"></audio>
+<div id="installApp" role="complementary" aria-label="Install the 12STORIES app">
+ <img src="__ASSET_41__" alt="" width="30" height="30">
+ <span class="iaTxt"><b>12STORIES APP</b><small>Every stay, one tap away</small></span>
+ <button id="installGo" type="button">INSTALL</button>
+ <button id="installX" type="button" aria-label="Dismiss install suggestion">×</button>
+</div>
+<div id="installSheet" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+ <div id="installCard">
+  <img src="__ASSET_41__" alt="12STORIES logo" width="64" height="64">
+  <h2 id="installTitle">12STORIES</h2>
+  <p id="installLead">Add 12STORIES to your home screen — the lift, the floors and booking, one tap away.</p>
+  <div class="steps" id="installSteps"></div>
+  <button id="installClose" type="button">CONTINUE</button>
+ </div>
+</div>
+
+<audio id="audio" src="__ASSET_4__" loop preload="none"></audio>
 
 <script src="assets/assets-0.js"></script>
 <script src="assets/assets-1.js"></script>
@@ -459,6 +556,10 @@ body.loaded .band{opacity:1;transform:none}
 <script src="assets/assets-7.js"></script>
 <script src="assets/assets-8.js"></script>
 <script src="assets/assets-9.js"></script>
+<script src="assets/assets-10.js"></script>
+<script src="assets/assets-11.js"></script>
+<script src="assets/assets-12.js"></script>
+<script src="assets/assets-13.js"></script>
 <script>
 (function(){document.querySelectorAll('*').forEach(function(el){for(var k=0;k<el.attributes.length;k++){var a=el.attributes[k];var m=a.value.match(/^__ASSET_(\d+)__$/);if(m){a.value=window.__A[+m[1]];}}});
 document.querySelectorAll('video,audio').forEach(function(v){try{v.load()}catch(e){}});
@@ -528,8 +629,10 @@ const FLOORS={
 0:{label:'G',name:'Ground · Entrance & Parking',bg:window.__A[19],poster:window.__A[20],rooms:[
  {num:'G',title:'The Entrance',desc:'Gates open. Chandelier lobby. The lift is waiting — choose your floor.',film:window.__A[19],poster:window.__A[20],photos:[window.__A[0]],facts:['Entrance','Parking area','Lift access'],price:'Choose a floor ↑'},
  {num:'G',title:'Parking & Arrival',desc:'Arrive, park, enter. Ground-floor navigation to every stay above.',film:window.__A[21],poster:window.__A[22],photos:[window.__A[23]],facts:['Parking','Concept visual'],price:'Choose a floor ↑'}]},
-1:{label:'1',name:'Floor 1 · Khwaab & Sukoon',bg:window.__A[24],poster:window.__A[25],rooms:[
- {num:'KHWAAB',title:'Khwaab by 12STORIES',desc:'The dream. Fairy-light deck, moonlit bedroom, Sector 57.',film:window.__A[24],poster:window.__A[25],photos:[window.__A[26],window.__A[27],window.__A[28]],facts:['Sector 57, Gurugram','1BHK','Up to 4 guests','Fairy-light deck','Wi-Fi · AC · Kitchen'],price:'From ₹2,999 / night',airbnb:'https://www.airbnb.co.in/rooms/1518665896599974428'},
+1:{label:'1',name:'Floor 1 · Khwaab & Sukoon',bg:window.__A[42],poster:window.__A[43],
+ note:'Two homes, two doors — Khwaab’s film fills this floor, sound on. Tap Khwaab to watch it full-frame.',
+ rooms:[
+ {num:'KHWAAB',title:'Khwaab by 12STORIES',desc:'The dream. Fairy-light deck, moonlit bedroom, Sector 57.',showcase:true,film:window.__A[42],poster:window.__A[43],photos:[window.__A[26],window.__A[27],window.__A[28]],facts:['Sector 57, Gurugram','1BHK','Up to 4 guests','Fairy-light deck','Wi-Fi · AC · Kitchen'],price:'From ₹2,999 / night',airbnb:'https://www.airbnb.co.in/rooms/1518665896599974428'},
  {num:'SUKOON',title:'Sukoon by 12STORIES',desc:'The peace. Bedroom jacuzzi, steam, petals, Sector 43.',film:window.__A[29],poster:window.__A[30],photos:[window.__A[31],window.__A[32],window.__A[33],window.__A[34]],facts:['Sector 43, Gurugram','1BHK','Up to 2 guests','Bedroom jacuzzi','Wi-Fi · AC · Parking · Lift'],price:'From ₹3,499 / night',airbnb:'https://www.airbnb.co.in/rooms/1583729679330345953'}]},
 2:{label:'2',name:'Floor 2 · Standard Studios',bg:window.__A[35],poster:window.__A[36],
  rooms:Array.from({length:8},(_,i)=>({num:'20'+(i+1),title:'Standard Studio 20'+(i+1),desc:'Standard interior, no theme. Same calm studio, day to night.',film:window.__A[35],poster:window.__A[36],photos:studioPhotos,facts:['Studio','Standard interior','AC · TV · Kitchenette','Marble bathroom'],price:'Price on enquiry'}))},
@@ -548,9 +651,16 @@ const curtainFilm=$('curtainFilm');
 if(curtainFilm)curtainFilm.addEventListener('error',()=>{curtainFailed=true});
 function setLift(f){cur=f;$('liftInd').textContent=FLOORS[f].label;document.querySelectorAll('.lbtn[data-f]').forEach(b=>b.classList.toggle('active',+b.dataset.f===f))}
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
-function showBuilding(){show('buildingView');setLift(0)}
+function showBuilding(){pauseShowcase();pauseFloorFilm();show('buildingView');setLift(0);setMusicUI()}
 function goFloor(f){
- startMusicOnce(); /* first floor tap is the gesture that starts Emerald Velvet */
+ pauseShowcase(); /* never let the film's sound follow the guest to another floor */
+ if(f===1){ /* Floor 1 belongs to the Khwaab film: no Emerald Velvet here at all,
+               and nothing resumes automatically after — toggle restarts music */
+   musicStarted=true;silenceMusic();
+ }else{
+   pauseFloorFilm();
+   startMusicOnce(); /* first non-Floor-1 tap is the gesture that starts Emerald Velvet */
+ }
  if(busy)return;busy=true;const fl=FLOORS[f];const from=cur;
  $('doorEyebrow').textContent=f===0?'GROUND FLOOR':'FLOOR';$('doorBig').textContent=fl.label;$('doorName').textContent=fl.name.split('· ')[1]||fl.name;
  const doors=$('doors');
@@ -601,26 +711,37 @@ function goFloor(f){
    },560);
  },1020);
 }
-function renderFloor(f){const fl=FLOORS[f];
- $('floorView').innerHTML=`<div class="floorBg"><video muted loop playsinline preload="metadata" poster="${fl.poster}" src="${fl.bg}"></video></div><div class="floorShade"></div>
+function renderFloor(f){const fl=FLOORS[f];if(f===1)floorFilmStarted=false;
+ $('floorView').innerHTML=`<div class="floorBg${f===1?' feature':''}"><video${f===1?' id="floorFilm" title="Khwaab — Every Stay Has a Story"':''} muted loop playsinline preload="none" poster="${fl.poster}" data-src="${fl.bg}"></video></div><div class="floorShade${f===1?' feature':''}"></div>
  <button class="back" onclick="showBuilding()">← BUILDING</button>
+ ${f===1?`<button id="filmSoundBtn" onclick="toggleFloorFilmSound()" aria-label="Toggle Khwaab film sound">♪ FILM SOUND</button>`:''}
  <div class="floorHead"><div class="eyebrow">${f===0?'Ground':'Floor '+f}</div><h2>${fl.name.split('· ')[1]||fl.name}</h2>
  <p class="sub">${fl.note||fl.rooms.length+' door'+(fl.rooms.length>1?'s':'')+' lined up — drag sideways, tap a door to enter.'}</p></div>
  <div class="corridor">${fl.rooms.map((r,i)=>`
-  <button class="door" onclick="openRoom(${f},${i})" aria-label="Enter ${r.num} ${r.title}${r.style?', '+r.style+' styling':''}"><div class="media">
-   ${r.cover?`<img class="coverImg" src="${r.cover}" alt="${r.title} — ${flatAlt[r.cover.split('/').pop()]||'studio cover'}" ${i>2?'loading="lazy"':''}>${r.style?`<span class="styleTag">${r.style}</span>`:''}`:`<video muted loop playsinline preload="none" poster="${r.poster}" data-src="${r.film}"></video>`}<span class="knob"></span>
+  <button class="door" onclick="openRoom(${f},${i})" aria-label="Enter ${r.num} ${r.title}${r.style?', '+r.style+' styling':''}${r.showcase?' — watch the Khwaab film with sound':''}"><div class="media">
+   ${r.cover?`<img class="coverImg" src="${r.cover}" alt="${r.title} — ${flatAlt[r.cover.split('/').pop()]||'studio cover'}" loading="lazy" decoding="async">${r.style?`<span class="styleTag">${r.style}</span>`:''}`:`<video${r.showcase?' class="feature"':''} muted loop playsinline preload="none" poster="${r.poster}" data-src="${r.film}"></video>${r.showcase?`<span class="styleTag">▶ The Film · 0:37</span>`:''}`}<span class="knob"></span>
    <div class="info"><div class="num">${r.num}</div><h3>${r.title}</h3><p>${r.desc}</p><div class="price">${r.price}</div></div>
   </div></button>`).join('')}</div><div class="hint">← DRAG · TAP A DOOR →</div>`;
 }
-function openRoom(f,i){const r=FLOORS[f].rooms[i];
- $('roomView').innerHTML=`<div class="roomHero">${r.cover?`<img class="heroImg" src="${r.cover}" alt="${r.title} — ${flatAlt[r.cover.split('/').pop()]||'studio cover'}">`:`<video muted loop playsinline autoplay poster="${r.poster}" src="${r.film}"></video>`}<div class="floorShade"></div>
+function openRoom(f,i){const r=FLOORS[f].rooms[i];pauseFloorFilm();if(f===1)silenceMusic();
+ $('roomView').innerHTML=`${r.showcase?`<div class="showcaseHero">
  <button class="back" onclick="goFloor(${f})">← FLOOR ${FLOORS[f].label}</button>
- <div class="roomTitle"><div class="eyebrow">${FLOORS[f].name} · ${r.num}</div><h2>${r.title}</h2></div></div>
+ <div class="showcaseHead"><div class="eyebrow">${FLOORS[f].name} · ${r.num} · Sector 57</div>
+ <h2>Khwaab — <em>Every Stay Has a Story</em></h2>
+ <p>A couple, one late night, one escape — the Khwaab story, with the real flat tour inside. Tap play, sound on.</p></div>
+ <figure class="showcasePlayer">
+  <video class="showcaseVideo" controls playsinline preload="metadata" poster="${r.poster}" src="${r.film}" title="Khwaab — Every Stay Has a Story" aria-label="Khwaab — Every Stay Has a Story, the Khwaab couple film" onplay="duckMusicForFilm()" onended="filmEnded(this)"></video>
+  <button type="button" class="showcasePlay" onclick="playShowcase(this)" aria-label="Play the Khwaab film with sound"><span class="spCircle">▶</span><span class="spTxt">WATCH WITH SOUND</span><span class="spSub">0:37 · one night, one escape</span></button>
+ </figure>
+ <div class="showcaseCap">“One night. One escape.” — Khwaab, Sector 57</div></div>`
+ :`<div class="roomHero">${r.cover?`<img class="heroImg" decoding="async" src="${r.cover}" alt="${r.title} — ${flatAlt[r.cover.split('/').pop()]||'studio cover'}">`:`<video muted loop playsinline autoplay poster="${r.poster}" src="${r.film}"></video>`}<div class="floorShade"></div>
+ <button class="back" onclick="goFloor(${f})">← FLOOR ${FLOORS[f].label}</button>
+ <div class="roomTitle"><div class="eyebrow">${FLOORS[f].name} · ${r.num}</div><h2>${r.title}</h2></div></div>`}
  <div class="roomBody"><p class="sub" style="font-size:16px">${r.desc}</p>
  <div class="facts">${r.facts.map(x=>`<span>${x}</span>`).join('')}</div>
  <div class="serif gold" style="font-size:30px">${r.price}</div>
- ${r.cover&&r.film?`<figure class="roomFilm"><video muted loop playsinline autoplay preload="auto" poster="${r.cover}" src="${r.film}"></video><figcaption>The same 1RK layout, day melting into night.</figcaption></figure>`:''}
- <div class="gallery">${r.photos.map((p,pi)=>`<img loading="lazy" ${p.includes('collage')?'class="wide"':''} src="${p}" alt="${r.title} at 12STORIES Gurugram — ${flatAlt[p.split('/').pop()]||'photo '+(pi+1)}">`).join('')}</div>
+ ${r.cover&&r.film?`<figure class="roomFilm"><video muted loop playsinline autoplay preload="metadata" poster="${r.cover}" src="${r.film}"></video><figcaption>The same 1RK layout, day melting into night.</figcaption></figure>`:''}
+ <div class="gallery">${r.photos.map((p,pi)=>`<img loading="lazy" decoding="async" ${p.includes('collage')?'class="wide"':''} src="${p}" alt="${r.title} at 12STORIES Gurugram — ${flatAlt[p.split('/').pop()]||'photo '+(pi+1)}">`).join('')}</div>
  <div class="ctaRow"><button class="cta fill" onclick="openBooking('${r.title}')">BOOK THIS STAY</button>
  ${r.airbnb?`<a class="cta" target="_blank" rel="noopener" href="${r.airbnb}">BOOK ON AIRBNB</a>`:''}
  <a class="cta" target="_blank" rel="noopener" href="${wa(r.title)}">WHATSAPP ENQUIRY</a>
@@ -629,17 +750,68 @@ function openRoom(f,i){const r=FLOORS[f].rooms[i];
  </div>`;
  show('roomView');$('roomView').scrollTop=0;playVisible();
 }
-function playVisible(){document.querySelectorAll('.view.on video').forEach(v=>{if(v.dataset.src&&!v.src)v.src=v.dataset.src;if(v.play)v.play().catch(()=>{})})}
+function playVisible(){
+ if($('floorView').classList.contains('on')&&cur===1){playFloorFilm();return}
+ document.querySelectorAll('.view.on video:not(.showcaseVideo)').forEach(v=>{if(v.dataset.src&&!v.src)v.src=v.dataset.src;if(v.play)v.play().catch(()=>{})});
+ setMusicUI()}
+/* Floor 1 background film: the Khwaab couple film fills the floor and is the
+   only sound there — Emerald Velvet and every other video stay silent. */
+let floorFilmStarted=false;
+function syncFilmSoundUI(){const v=$('floorFilm'),b=$('filmSoundBtn');
+ const on=!!(v&&!v.muted&&!v.paused);
+ if(b)b.textContent=on?'♪ FILM SOUND ON':'♪ TAP FOR FILM SOUND';
+ setMusicUI()}
+function playFloorFilm(){const v=$('floorFilm');if(!v||floorFilmStarted)return;floorFilmStarted=true;
+ if(v.dataset.src&&!v.src)v.src=v.dataset.src;
+ document.querySelectorAll('video').forEach(o=>{if(o!==v&&!o.paused)o.pause()});
+ silenceMusic();v.muted=false;v.volume=1;
+ const p=v.play();
+ if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{});syncFilmSoundUI()});
+ syncFilmSoundUI()}
+function toggleFloorFilmSound(){const v=$('floorFilm');if(!v)return;floorFilmStarted=true;
+ if(v.muted||v.paused){if(v.dataset.src&&!v.src)v.src=v.dataset.src;
+   document.querySelectorAll('video').forEach(o=>{if(o!==v&&!o.paused)o.pause()});
+   silenceMusic();v.muted=false;v.volume=1;
+   const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;syncFilmSoundUI()});
+ }else v.muted=true;
+ syncFilmSoundUI()}
+function pauseFloorFilm(){const v=$('floorFilm');if(v&&!v.paused)v.pause()}
+/* showcase film: plays only on tap, with its own sound — and ONLY its sound.
+   Every other video and Emerald Velvet stop; nothing resumes automatically,
+   the guest restarts music with the toggle if they want it back. */
+function playShowcase(btn){const v=btn.parentElement.querySelector('video');if(!v)return;
+ v.muted=false;v.volume=1;btn.classList.add('hide');
+ const p=v.play();if(p&&p.catch)p.catch(()=>btn.classList.remove('hide'))}
+function duckMusicForFilm(){const v=document.querySelector('.showcaseVideo');
+ document.querySelectorAll('video').forEach(o=>{if(o!==v&&!o.paused)o.pause()});
+ silenceMusic();setMusicUI()}
+function filmEnded(v){const btn=v.parentElement.querySelector('.showcasePlay');
+ if(btn){btn.querySelector('.spTxt').textContent='WATCH AGAIN';btn.classList.remove('hide')}
+ setMusicUI()}
+function pauseShowcase(){document.querySelectorAll('.showcaseVideo').forEach(v=>{if(!v.paused)v.pause()});setMusicUI()}
 document.addEventListener('pointerdown',playVisible,{passive:true});
 
-/* music: starts on first floor tap, toggle pauses/resumes, never restarts while playing */
+/* music: starts on first floor tap, toggle pauses/resumes, never restarts while playing.
+   Floor 1 is the exception: no Emerald Velvet there at all, only the Khwaab film. */
 let mus=false,musicStarted=false;
-function setMusicUI(){$('music').textContent=mus?'♪ PLAYING':'♪ EMERALD VELVET';$('music').classList.toggle('playing',mus)}
+function onFloor1(){return cur===1&&!$('buildingView').classList.contains('on')}
+function setMusicUI(){const b=$('music');if(!b)return;
+ if(onFloor1()){const v=$('floorFilm'),sv=document.querySelector('.showcaseVideo');
+   const filmOn=!!((v&&!v.muted&&!v.paused)||(sv&&!sv.muted&&!sv.paused));
+   b.textContent=filmOn?'♪ FILM SOUND ON':'♪ FILM SOUND';b.classList.toggle('playing',filmOn);return}
+ b.textContent=mus?'♪ PLAYING':'♪ EMERALD VELVET';b.classList.toggle('playing',mus)}
+function silenceMusic(){const a=$('audio');if(a&&!a.paused)a.pause();mus=false;setMusicUI()}
 function startMusic(){const a=$('audio');if(mus)return;a.volume=0;a.play().then(()=>{mus=true;setMusicUI();
   const fade=setInterval(()=>{a.volume=Math.min(.55,a.volume+.05);if(a.volume>=.55)clearInterval(fade)},90);
  }).catch(()=>{})}
 function startMusicOnce(){if(musicStarted)return;musicStarted=true;startMusic()}
-function toggleMusic(){musicStarted=true;const a=$('audio');
+function toggleMusic(){
+ if(onFloor1()){ /* on Floor 1 the sound toggle belongs to the film, never the music */
+   const sv=document.querySelector('.showcaseVideo');
+   if(sv&&$('roomView').classList.contains('on')){sv.muted=!sv.muted;setMusicUI()}
+   else toggleFloorFilmSound();
+   return}
+ musicStarted=true;const a=$('audio');
  if(mus){a.pause();mus=false;setMusicUI()}else startMusic()}
 
 /* ---------- GLASS BOOKING FORM ---------- */
@@ -699,34 +871,117 @@ function submitBooking(e){e.preventDefault();
  window.open(WA+encodeURIComponent(lines.join('\n')),'_blank','noopener');
  closeBooking();return false}
 
-/* ---------- LOADER: preload everything, then reveal ---------- */
+/* ---------- LOADER STORY: full preload gate ----------
+   The site is revealed only when EVERY floor/room image, film and the music
+   are fully loaded, so nothing renders late. Story slides play meanwhile,
+   progress is the real loaded/total count, Enter appears only at 100%.
+   A failed/timed-out asset offers Retry (and a quiet Enter anyway). */
 (function(){
- const imgs=new Set([window.__A[0],window.__A[23],window.__A[1]]);
- const vids=new Set();
- Object.values(FLOORS).forEach(fl=>{imgs.add(fl.poster);vids.add(fl.bg);
-   /* preload posters + unique door covers; gallery photos lazy-load inside each room */
-   fl.rooms.forEach(r=>{imgs.add(r.poster);if(r.cover)imgs.add(r.cover);vids.add(r.film)})});
- imgs.add(window.__A[2]);vids.add(window.__A[3]);
- const jobs=[];
- imgs.forEach(src=>jobs.push(new Promise(res=>{const im=new Image();im.onload=im.onerror=()=>res();im.src=src})));
- vids.forEach(src=>jobs.push(new Promise(res=>{const v=document.createElement('video');
-   v.preload='auto';v.muted=true;v.playsInline=true;
-   v.oncanplay=v.onerror=()=>res();v.src=src;})));
- if(document.fonts&&document.fonts.ready)jobs.push(document.fonts.ready.catch(()=>{}));
- const total=jobs.length;let done=0;const t0=Date.now();
- const status=p=>p<.3?'Lighting the lobby':p<.55?'Calling the lift':p<.8?'Opening the doors':p<1?'Almost there':'Welcome in';
- function tick(){if(finished)return;done++;const p=done/total;
-   $('loadBar').style.width=Math.round(p*100)+'%';
-   $('loadPct').textContent=Math.round(p*100)+'%';
-   $('loadStatus').textContent=status(p);
-   if(done>=total)finish();}
- jobs.forEach(j=>j.then(tick));
- let finished=false;
- function finish(){if(finished)return;finished=true;
-   const wait=Math.max(0,1500-(Date.now()-t0));
-   setTimeout(()=>{$('loadBar').style.width='100%';$('loadPct').textContent='100%';$('loadStatus').textContent='Welcome in';
-     setTimeout(()=>{$('loader').classList.add('done');document.body.classList.add('loaded');
-       setTimeout(()=>$('loader').remove(),1000);},320);},wait);}
- setTimeout(finish,6000); /* never trap the guest behind the loader */
+ let entered=false,slide=0,complete=false,failed=[];
+ const slides=[...document.querySelectorAll('.storySlide')],dots=[...document.querySelectorAll('#storyDots i')];
+ const bar=$('loadBar'),pct=$('loadPct'),status=$('loadStatus'),enter=$('enterBtn'),anyway=$('enterAnyway');
+ function showSlide(i){slide=i;slides.forEach((s,j)=>s.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));}
+ const slideTimer=setInterval(()=>showSlide((slide+1)%slides.length),1600);
+ function enterSite(){if(entered)return;entered=true;clearInterval(slideTimer);
+   status.textContent='Welcome in';
+   setTimeout(()=>{$('loader').classList.add('done');document.body.classList.add('loaded');
+     setTimeout(()=>{const l=$('loader');if(l)l.remove();},1000);
+   },240);}
+ /* collect every media asset the site can show: all floors/rooms + page media */
+ const found=new Set();
+ (function walk(o){if(!o)return;
+   if(typeof o==='string'){if(o.indexOf('assets/')===0)found.add(o);return}
+   if(Array.isArray(o)){o.forEach(walk);return}
+   if(typeof o==='object')Object.keys(o).forEach(k=>walk(o[k]));})(FLOORS);
+ document.querySelectorAll('img[src],video[src],audio[src]').forEach(el=>{
+   const src=el.getAttribute('src');if(src&&src.indexOf('assets/')===0)found.add(src);
+   const poster=el.getAttribute('poster');if(poster)found.add(poster);});
+ found.add(window.__A[3]);found.add(window.__A[2]);
+ found.add(window.__A[4]);found.add(window.__A[41]);
+ /* smart order: facade + logo, curtain, Floor 1 film, then the rest */
+ const rank=src=>{
+   if(/building-facade-web|logo-384/.test(src))return 0;
+   if(/curtain-reveal/.test(src))return 1;
+   if(/khwaab-couple/.test(src))return 2;
+   if(/khwaab|sukoon/.test(src))return 3;
+   if(/vertical-arrival|vertical-gate|building-facade/.test(src))return 4;
+   return 5;};
+ const queue=[...found].sort((a,b)=>rank(a)-rank(b));
+ if(document.fonts&&document.fonts.ready)queue.unshift('__fonts');
+ const total=queue.length;let done=0;
+ function paint(note){const p=total?done/total:1;
+   bar.style.width=Math.round(p*100)+'%';pct.textContent=Math.round(p*100)+'%';
+   status.textContent=note||((p<.3?'Lighting the lobby':p<.6?'Calling the lift':p<.9?'Opening every door':'Polishing the brass')+' · '+done+' / '+total);}
+ function loadOne(src){
+   if(src==='__fonts')return document.fonts.ready.then(()=>{});
+   if(/\.(jpe?g|png|webp|gif)$/i.test(src))return new Promise((res,rej)=>{
+     const im=new Image();const to=setTimeout(()=>rej(new Error('timeout')),30000);
+     im.onload=()=>{clearTimeout(to);res()};im.onerror=()=>{clearTimeout(to);rej(new Error('image'))};
+     im.src=src;});
+   /* films + music: download in full so playback never waits on the network */
+   const ctl=('AbortController' in window)?new AbortController():null;
+   const to=setTimeout(()=>{if(ctl)ctl.abort()},120000);
+   return fetch(src,ctl?{signal:ctl.signal,cache:'force-cache'}:{cache:'force-cache'})
+     .then(r=>{if(!r.ok)throw new Error(r.status);
+       if(!r.body||!r.body.getReader)return r.blob().then(()=>{});
+       const reader=r.body.getReader();
+       const pump=()=>reader.read().then(({done:d})=>d?undefined:pump());
+       return pump();})
+     .then(()=>clearTimeout(to),e=>{clearTimeout(to);throw e});}
+ function run(list){
+   let next=0;failed=[];
+   enter.classList.remove('on');anyway.hidden=true;paint();
+   const worker=()=>{
+     if(next>=list.length)return Promise.resolve();
+     const src=list[next++];
+     return loadOne(src).then(()=>{done++;paint()},
+       ()=>{failed.push(src);paint()}).then(worker);};
+   const workers=[];for(let i=0;i<Math.min(6,list.length);i++)workers.push(worker());
+   return Promise.all(workers).then(()=>{
+     if(failed.length){
+       paint(failed.length+' item'+(failed.length>1?'s':'')+' could not load — check your connection · '+done+' / '+total);
+       enter.textContent='RETRY LOADING';enter.classList.add('on');anyway.hidden=false;
+     }else{
+       complete=true;done=total;paint('Every floor is ready · '+total+' / '+total);
+       enter.textContent='ENTER 12STORIES →';enter.classList.add('on');
+     }});}
+ enter.addEventListener('click',()=>{
+   if(complete){enterSite();return}
+   if(failed.length){const retry=failed.slice();run(retry);}});
+ anyway.addEventListener('click',enterSite);
+ paint();run(queue);
 })();
-</script></body></html>
+</script>
+<script>
+/* ---------- PWA: install prompt + service worker (GitHub Pages) ---------- */
+(function(){
+ var deferred=null,dismissed=false,bar=document.getElementById('installApp'),
+     sheet=document.getElementById('installSheet'),steps=document.getElementById('installSteps');
+ var standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;maybeShow();});
+ window.addEventListener('appinstalled',function(){deferred=null;bar.classList.remove('on');closeSheet();});
+ function maybeShow(){if(standalone||dismissed)return;
+   var wait=setInterval(function(){if(document.body.classList.contains('loaded')){clearInterval(wait);
+     setTimeout(function(){if(!dismissed&&!standalone)bar.classList.add('on');},900);}},300);}
+ maybeShow();
+ function closeSheet(){sheet.classList.remove('on');setTimeout(function(){sheet.hidden=true;},420);}
+ function openSheet(){
+   steps.innerHTML=isIOS
+     ?'<b>1.</b> Tap the <b>Share</b> button in Safari<br><b>2.</b> Choose <b>Add to Home Screen</b><br><b>3.</b> Tap <b>Add</b> — welcome home'
+     :'<b>1.</b> Open your browser menu <b>⋮</b><br><b>2.</b> Choose <b>Install app</b> / <b>Add to Home Screen</b><br><b>3.</b> Confirm — welcome home';
+   sheet.hidden=false;requestAnimationFrame(function(){sheet.classList.add('on');});}
+ document.getElementById('installGo').addEventListener('click',function(){
+   if(deferred){var d=deferred;deferred=null;
+     /* BeforeInstallPromptEvent's own method: shows the browser install dialog */
+     var showInstallDialog=d['prompt'].bind(d);showInstallDialog();
+     if(d.userChoice)d.userChoice.then(function(c){if(c&&c.outcome==='accepted')bar.classList.remove('on');}).catch(function(){});}
+   else openSheet();});
+ document.getElementById('installX').addEventListener('click',function(){dismissed=true;bar.classList.remove('on');});
+ document.getElementById('installClose').addEventListener('click',closeSheet);
+ sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet();});
+ if('serviceWorker' in navigator&&/(^|\.)github\.io$/.test(location.hostname)){
+   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+})();
+</script>
+</body></html>
