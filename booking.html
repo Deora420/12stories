@@ -206,9 +206,10 @@ html,body{overflow-x:hidden;max-width:100%}
 @media(max-width:640px){.pass{aspect-ratio:auto;min-height:248px}.face{position:absolute;padding:16px 18px}
  .logoPlate{width:138px;height:50px}.pprop{font-size:32px}.pmeta{padding:8px 0}}
 .propRow small{white-space:nowrap}.propRow .pr i{white-space:nowrap}
+.headerLogo{width:132px;height:46px;border-radius:10px}
 </style></head><body>
 <header class="topbar">
- <a class="brand" href="./"><img src="apple-touch-icon.png?v=3" alt="12STORIES"><span><b>12STORIES</b><small>Every Stay Has a Story</small></span></a>
+ <a class="brand" href="./" aria-label="12STORIES home"><span class="logoPlate headerLogo"><img id="headerLogo" alt="12STORIES — Every Stay Has a Story"></span></a>
  <nav class="nav"><a href="./" class="hideS">Stays</a><a href="passport.html" class="hideS">Passport</a><a href="account.html">Account</a><a href="booking.html" class="on">Reserve</a></nav>
 </header>
 <main class="wrap">
@@ -402,5 +403,6 @@ $('bookForm').addEventListener('submit',e=>{
  requestAnimationFrame(()=>syncCards(false));window.addEventListener('resize',()=>syncCards(false));
 })();
 
+document.getElementById('headerLogo').src=document.querySelector('.pass .logoPlate img').src;
 update();syncCards();
 </script></body></html>

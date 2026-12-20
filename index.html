@@ -575,6 +575,7 @@ g.addEventListener('scroll',()=>{const idx=Math.round(g.scrollLeft/step());[...d
 .decorTags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .decorTags span{border:1px solid rgba(216,184,120,.4);border-radius:99px;padding:7px 12px;font-size:11.5px}
 html,body{overflow-x:hidden;max-width:100%}@media(max-width:640px){#lift{right:8px;width:52px}}
+.brand .headerLogoImg{width:132px;height:46px;border-radius:10px;object-fit:cover;border:1px solid rgba(216,184,120,.75)}
 </style>
 <style>
 .bookDates{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
@@ -624,7 +625,7 @@ html,body{overflow-x:hidden;max-width:100%}@media(max-width:640px){#lift{right:8
     <span class="tag"><span class="n">2</span><span class="rule"></span><span class="t"><b>The Calm Collection</b><i></i><small>eight standard studios</small></span><span class="go">→</span></span></button>
   <button class="band" style="top:60%;height:12%;transition-delay:.1s" onclick="goFloor(1)" aria-label="Floor 1, The Dream Homes — Khwaab and Sukoon">
     <span class="tag"><span class="n">1</span><span class="rule"></span><span class="t"><b>The Dream Homes</b><i></i><small>Khwaab · Sukoon</small></span><span class="go">→</span></span></button>
-  <div class="topbar"><div class="brand"><img src="__ASSET_65__" alt="12STORIES logo" decoding="async"><div><b>12STORIES</b><small>EVERY STAY HAS A STORY</small></div></div></div>
+  <div class="topbar"><div class="brand"><img class="headerLogoImg" src="__ASSET_65__" alt="12STORIES — Every Stay Has a Story" decoding="async"></div></div>
   <div class="caption"><div class="eyebrow" style="margin-bottom:6px">G · The Threshold</div><div class="line">Tap a floor, <em>step inside.</em></div>
    <div class="capRow"><button id="bookBtn" onclick="openBooking()">BOOK A STAY →</button>
    <button class="polBtn" onclick="openPolicies()">POLICIES</button></div></div>
