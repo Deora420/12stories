@@ -600,7 +600,7 @@ g.addEventListener('scroll',()=>{const idx=Math.round(g.scrollLeft/step());[...d
    <div><b>1</b> The Dream Homes <span>Khwaab · Sukoon</span></div>
    <div><b>G</b> The Story Passport <span>12 + 2 free stays</span></div>
   </div>
-  <p class="fine"><b>Khwaab</b> Sector 57, fairy-light deck · <b>Sukoon</b> Sector 43, bedroom jacuzzi — <b>₹2,999/night</b> + taxes.<br>Khwaab &amp; Sukoon check-in 1–8 PM · Other stays 2 PM · Check-out 10 AM.</p>
+  <p class="fine"><b>Khwaab</b> Sector 57, fairy-light deck · <b>Sukoon</b> Sector 43, bedroom jacuzzi — <b>₹2,999/night</b> + taxes.<br>Khwaab &amp; Sukoon check-in 1–8 PM · Other stays 2 PM · Check-out 10 AM.<br><a href="https://instagram.com/12.stories.stays" target="_blank" rel="noopener" style="color:var(--gold2)">@12.stories.stays</a> · <a href="https://instagram.com/sukoonby12stories" target="_blank" rel="noopener" style="color:var(--gold2)">@sukoonby12stories</a> · <a href="https://wa.me/919599474791" target="_blank" rel="noopener" style="color:var(--gold2)">WhatsApp +91 95994 74791</a> · Hourly stays ₹800/hour</p>
  </div>
  <div id="loadBarWrap"><div id="loadTrack" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><div id="loadBar"></div></div>
  <div id="loadMeta"><span id="loadStatus">Lighting the lobby</span><span id="loadBig" aria-hidden="true"><span id="loadNum">1</span><span class="pc">%</span></span></div></div>
@@ -1273,7 +1273,8 @@ function renderRoom(f,i){const r=FLOORS[f].rooms[i];
    <div class="bcMeta">${r.checkin||'Check-in 2 PM · Check-out 10 AM'} · Non-refundable${r.price.includes('₹')?' · Taxes calculated at checkout':''}</div>${bookingWidget(r)}
    <div class="ctaRow"><button class="cta fill" onclick="openBooking('${r.title}')">BOOK THIS STAY</button>
    ${r.airbnbId?`<button class="cta" onclick="airbnbBook('${r.airbnbId}')">CHECK DATES · BOOK ON AIRBNB</button>`:(r.airbnb?`<a class="cta" target="_blank" rel="noopener" href="${r.airbnb}">BOOK ON AIRBNB</a>`:'')}
-   <a class="cta" target="_blank" rel="noopener" href="${wa(r.title)}">WHATSAPP ENQUIRY</a></div></div>
+   <a class="cta" target="_blank" rel="noopener" href="${wa(r.title)}">WHATSAPP ENQUIRY</a>
+   <a class="cta" target="_blank" rel="noopener" href="https://wa.me/919599474791?text=${encodeURIComponent('Hi 12STORIES, I want hourly enquiry for '+r.title+' @ ₹800/hour')}">HOURLY ₹800/HR</a></div></div>
   ${filmFig}
   <div class="secHead"><h3>Gallery</h3><span>${r.photos.length} photos · swipe →</span></div>
   <div class="gallery pro">${r.photos.map((p,pi)=>`<figure><button type="button" onclick="openLightbox(${f},${i},${pi})" aria-label="Enlarge photo: ${capOf(p)}"><img loading="${pi===0?'eager':'lazy'}" decoding="async" onerror="imgRetry(this)" src="${p}" alt="${altOf(r,p,pi)}"></button><figcaption>${capOf(p)}</figcaption></figure>`).join('')}</div>
@@ -1286,6 +1287,7 @@ function renderRoom(f,i){const r=FLOORS[f].rooms[i];
   ${r.airbnbId?`<button class="cta" onclick="airbnbBook('${r.airbnbId}')">CHECK DATES · BOOK ON AIRBNB</button>`:(r.airbnb?`<a class="cta" target="_blank" rel="noopener" href="${r.airbnb}">BOOK ON AIRBNB</a>`:'')}
   <a class="cta" target="_blank" rel="noopener" href="${wa(r.title)}">WHATSAPP ENQUIRY</a>
   <button class="cta" onclick="goFloor(${f})">BACK TO CORRIDOR</button></div>
+  <div class="policy" style="text-align:center"><b class="gold">Follow the stories.</b><br><a href="https://instagram.com/12.stories.stays" target="_blank" rel="noopener" style="color:var(--gold2)">@12.stories.stays</a> · <a href="https://instagram.com/sukoonby12stories" target="_blank" rel="noopener" style="color:var(--gold2)">@sukoonby12stories</a><br>WhatsApp <a href="https://wa.me/919599474791" target="_blank" rel="noopener" style="color:var(--gold2)">+91 95994 74791</a> · Hourly enquiry ₹800/hour · Decor available</div>
   ${policy}</div>
   <div class="roomBar"><div><span class="rbPrice">${r.price}</span><span class="rbMeta">${r.num} · ${FLOORS[f].name.split('· ')[1]||''}</span></div>
   <button type="button" onclick="openBooking('${r.title}')">BOOK →</button></div>`;
