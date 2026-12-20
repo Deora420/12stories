@@ -601,7 +601,7 @@ html,body{overflow-x:hidden;max-width:100%}@media(max-width:640px){#lift{right:8
    <div><b>1</b> The Dream Homes <span>Khwaab · Sukoon</span></div>
    <div><b>G</b> The Story Passport <span>12 + 2 free stays</span></div>
   </div>
-  <p class="fine"><b>Khwaab</b> Sector 57, fairy-light deck · <b>Sukoon</b> Sector 43, bedroom jacuzzi — <b>₹2,999/night</b> + taxes.<br>Khwaab &amp; Sukoon check-in 1–8 PM · Other stays 2 PM · Check-out 10 AM.<br><a href="https://instagram.com/12.stories.stays" target="_blank" rel="noopener" style="color:var(--gold2)">@12.stories.stays</a> · <a href="https://instagram.com/sukoonby12stories" target="_blank" rel="noopener" style="color:var(--gold2)">@sukoonby12stories</a> · <a href="https://wa.me/919599474791" target="_blank" rel="noopener" style="color:var(--gold2)">WhatsApp +91 95994 74791</a> · <a href="tel:+919599474791" style="color:var(--gold2)">Call +91 95994 74791</a> · Hourly stays ₹800/hour<br><a href="booking.html" style="color:var(--gold2)">Book your stay →</a> · <a href="account.html" style="color:var(--gold2)">My Account →</a></p>
+  <p class="fine"><b>Khwaab</b> Sector 57, fairy-light deck · <b>Sukoon</b> Sector 43, bedroom jacuzzi — <b>₹2,999/night</b> + taxes.<br>Khwaab &amp; Sukoon check-in 1–8 PM · Other stays 2 PM · Check-out 10 AM.<br><a href="https://instagram.com/12.stories.stays" target="_blank" rel="noopener" style="color:var(--gold2)">@12.stories.stays</a> · <a href="https://instagram.com/sukoonby12stories" target="_blank" rel="noopener" style="color:var(--gold2)">@sukoonby12stories</a> · <a href="https://wa.me/919599474791" target="_blank" rel="noopener" style="color:var(--gold2)">WhatsApp +91 95994 74791</a> · <a href="tel:+919599474791" style="color:var(--gold2)">Call +91 95994 74791</a> · Sector 52 studios hourly ₹499/hour<br><a href="booking.html" style="color:var(--gold2)">Book your stay →</a> · <a href="account.html" style="color:var(--gold2)">My Account →</a></p>
  </div>
  <div id="loadBarWrap"><div id="loadTrack" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><div id="loadBar"></div></div>
  <div id="loadMeta"><span id="loadStatus">Lighting the lobby</span><span id="loadBig" aria-hidden="true"><span id="loadNum">1</span><span class="pc">%</span></span></div></div>
@@ -672,7 +672,7 @@ html,body{overflow-x:hidden;max-width:100%}@media(max-width:640px){#lift{right:8
   <div id="bookSummary"></div>
   <div id="bookErr" role="alert"></div>
   <button id="bookSubmit" type="submit">CONFIRM ON WHATSAPP →</button>
-  <p class="bookNote" style="margin-top:12px">Hourly enquiry ₹800/hour — <a href="tel:+919599474791" style="color:var(--gold2)">Call +91 95994 74791</a> · <a href="https://wa.me/919599474791?text=Hi%2012STORIES%2C%20I%20want%20hourly%20enquiry%20%40%20%E2%82%B9800%2Fhour" target="_blank" rel="noopener" style="color:var(--gold2)">WhatsApp</a></p>
+  <p class="bookNote" style="margin-top:12px">Sector 52 studios hourly enquiry ₹499/hour (Khwaab & Sukoon night stays only) — <a href="tel:+919599474791" style="color:var(--gold2)">Call +91 95994 74791</a> · <a href="https://wa.me/919599474791?text=Hi%2012STORIES%2C%20I%20want%20hourly%20enquiry%20for%20Sector%2052%20studio%20%40%20%E2%82%B9499%2Fhour" target="_blank" rel="noopener" style="color:var(--gold2)">WhatsApp</a></p>
   <p class="bookNote">Check-in <b>1–8 PM</b> Khwaab &amp; Sukoon · <b>2 PM</b> other stays · Check-out <b>10 AM</b><br><b>No refunds — all bookings are non-refundable.</b> Taxes calculated at checkout.<br><button type="button" class="polBtn" onclick="closeBooking();openPolicies()">READ ALL POLICIES</button></p>
  </form>
 </div>
@@ -1280,8 +1280,8 @@ function renderRoom(f,i){const r=FLOORS[f].rooms[i];
    ${r.airbnbId?`<button class="cta" onclick="airbnbBook('${r.airbnbId}')">CHECK DATES · BOOK ON AIRBNB</button>`:(r.airbnb?`<a class="cta" target="_blank" rel="noopener" href="${r.airbnb}">BOOK ON AIRBNB</a>`:'')}
    <a class="cta" target="_blank" rel="noopener" href="${wa(r.title)}">WHATSAPP ENQUIRY</a>
    <a class="cta" href="tel:+919599474791">CALL ENQUIRY</a>
-   <a class="cta" target="_blank" rel="noopener" href="https://wa.me/919599474791?text=${encodeURIComponent('Hi 12STORIES, I want hourly enquiry for '+r.title+' @ ₹800/hour')}">HOURLY ₹800/HR</a>
-    <a class="cta" href="tel:+919599474791">CALL HOURLY ₹800/HR</a></div></div>
+    ${/Khwaab|Sukoon/.test(r.title)?'':`<a class="cta" target="_blank" rel="noopener" href="https://wa.me/919599474791?text=${encodeURIComponent('Hi 12STORIES, I want hourly enquiry for '+r.title+' @ ₹499/hour')}">HOURLY ₹499/HR</a>
+    <a class="cta" href="tel:+919599474791">CALL HOURLY ₹499/HR</a>`}</div></div>
   ${filmFig}
   <div class="secHead"><h3>Gallery</h3><span>${r.photos.length} photos · swipe →</span></div>
   <div class="gallery pro">${r.photos.map((p,pi)=>`<figure><button type="button" onclick="openLightbox(${f},${i},${pi})" aria-label="Enlarge photo: ${capOf(p)}"><img loading="${pi===0?'eager':'lazy'}" decoding="async" onerror="imgRetry(this)" src="${p}" alt="${altOf(r,p,pi)}"></button><figcaption>${capOf(p)}</figcaption></figure>`).join('')}</div>
@@ -1295,7 +1295,7 @@ function renderRoom(f,i){const r=FLOORS[f].rooms[i];
   <a class="cta" target="_blank" rel="noopener" href="${wa(r.title)}">WHATSAPP ENQUIRY</a>
    <a class="cta" href="tel:+919599474791">CALL ENQUIRY</a>
   <button class="cta" onclick="goFloor(${f})">BACK TO CORRIDOR</button></div>
-  <div class="policy" style="text-align:center"><b class="gold">Follow the stories.</b><br><a href="https://instagram.com/12.stories.stays" target="_blank" rel="noopener" style="color:var(--gold2)">@12.stories.stays</a> · <a href="https://instagram.com/sukoonby12stories" target="_blank" rel="noopener" style="color:var(--gold2)">@sukoonby12stories</a><br>WhatsApp <a href="https://wa.me/919599474791" target="_blank" rel="noopener" style="color:var(--gold2)">+91 95994 74791</a> · <a href="tel:+919599474791" style="color:var(--gold2)">Call +91 95994 74791</a> · Hourly enquiry ₹800/hour · Decor available</div>
+  <div class="policy" style="text-align:center"><b class="gold">Follow the stories.</b><br><a href="https://instagram.com/12.stories.stays" target="_blank" rel="noopener" style="color:var(--gold2)">@12.stories.stays</a> · <a href="https://instagram.com/sukoonby12stories" target="_blank" rel="noopener" style="color:var(--gold2)">@sukoonby12stories</a><br>WhatsApp <a href="https://wa.me/919599474791" target="_blank" rel="noopener" style="color:var(--gold2)">+91 95994 74791</a> · <a href="tel:+919599474791" style="color:var(--gold2)">Call +91 95994 74791</a>${/Khwaab|Sukoon/.test(r.title)?'':' · Hourly ₹499/hour'} · Decor available</div>
   ${policy}</div>
   <div class="roomBar"><div><span class="rbPrice">${r.price}</span><span class="rbMeta">${r.num} · ${FLOORS[f].name.split('· ')[1]||''}</span></div>
   <a href="tel:+919599474791" style="margin-left:auto;padding:13px 14px;border-radius:12px;border:1px solid rgba(232,205,147,.55);color:var(--gold2);font-size:10px;font-weight:700;letter-spacing:.22em;text-indent:.22em;white-space:nowrap;text-decoration:none">CALL</a><button type="button" style="margin-left:0" onclick="openBooking('${r.title}')">BOOK →</button></div>`;

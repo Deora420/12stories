@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reserve — 12STORIES | Every Stay Has a Story</title>
-<meta name="description" content="Reserve Khwaab, Sukoon or a Sector 52 studio. Hourly stays ₹800/hr, decor available, Story Passport for exclusive members.">
+<meta name="description" content="Reserve Khwaab, Sukoon or a Sector 52 studio. Sector 52 studios hourly ₹499/hr (Khwaab & Sukoon night only), decor available, Story Passport for exclusive members.">
 <meta name="theme-color" content="#04120d">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -128,6 +128,22 @@ html,body{overflow-x:hidden;max-width:100%}
  form h2{font-size:28px}.two{gap:10px}.f input,.f select{font-size:16px;padding:12px}
  .sum b{font-size:18px}.head h1{font-size:36px}.head p{font-size:13px;line-height:1.6}
 }
+
+/* premium mobile property selector */
+#prop{position:absolute;opacity:0;pointer-events:none;height:1px}
+.propGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.propCard{position:relative;text-align:left;padding:14px 14px 12px;border-radius:16px;border:1px solid rgba(216,184,120,.22);background:linear-gradient(160deg,rgba(216,184,120,.08),rgba(2,12,8,.75));color:var(--ivory);cursor:pointer;transition:.25s;overflow:hidden}
+.propCard:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 20% 0%,rgba(216,184,120,.18),transparent 60%);opacity:0;transition:.25s}
+.propCard b{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;display:block;line-height:1.05;position:relative}
+.propCard span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:5px;position:relative}
+.propCard em{display:block;font-style:normal;font-size:12px;color:var(--gold2);margin-top:8px;font-weight:700;position:relative}
+.propCard.on{border-color:var(--gold2);box-shadow:0 0 0 1px rgba(216,184,120,.5),0 12px 30px rgba(0,0,0,.45),0 0 24px rgba(216,184,120,.18);transform:translateY(-1px)}
+.propCard.on:before{opacity:1}
+.propCard.on:after{content:"✓";position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;background:linear-gradient(90deg,var(--gold3),#b8860b);color:#241a05;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.propCard.wide{grid-column:1/-1}
+.hourNote{font-size:12px;color:var(--muted);margin:-4px 0 14px;line-height:1.5}
+#segHour:disabled{opacity:.38;cursor:not-allowed}
+@media(max-width:640px){.propGrid{gap:9px}.propCard{padding:13px 12px 11px;border-radius:15px}.propCard b{font-size:20px}}
 </style></head><body>
 <header class="topbar">
  <a class="brand" href="./"><img src="apple-touch-icon.png?v=3" alt="12STORIES"><span><b>12STORIES</b><small>Every Stay Has a Story</small></span></a>
@@ -136,7 +152,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <main class="wrap">
  <div class="head"><div class="eyebrow">Reservations</div>
  <h1>Begin your <em>story.</em></h1>
- <p>Starting @ ₹1,999 · Hourly stays ₹800/hr · Decor available · Call / WhatsApp <a href="tel:+919599474791" style="color:var(--gold2)">+91 95994 74791</a></p></div>
+ <p>Starting @ ₹1,999 · Sector 52 studios hourly ₹499/hr (Khwaab & Sukoon night only) · Decor available · Call / WhatsApp <a href="tel:+919599474791" style="color:var(--gold2)">+91 95994 74791</a></p></div>
 
  <section class="panel" aria-label="Booking form">
   <div class="phead"><div class="ttl">12STORIES <span>RESERVE</span></div>
@@ -171,7 +187,7 @@ html,body{overflow-x:hidden;max-width:100%}
     <div class="err" id="err"></div>
     <div class="seg" role="tablist">
      <button type="button" id="segNight" class="on">Night Stay</button>
-     <button type="button" id="segHour">Hourly · ₹800/hr</button>
+     <button type="button" id="segHour">Hourly · ₹499/hr</button>
     </div>
     <div class="f"><label for="name">Full Name</label><input id="name" autocomplete="name" placeholder="Your name"></div>
     <div class="f"><label for="phone">Phone / WhatsApp</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="+91 "></div>
@@ -188,7 +204,8 @@ html,body{overflow-x:hidden;max-width:100%}
      <option value="Riwayat 308|Sector 52 · Gurugram|1999">Riwayat 308 — Sector 52 Studio</option>
      <option value="Raabta 309|Sector 52 · Gurugram|1999">Raabta 309 — Sector 52 Studio</option>
      <option value="Raaz 401|Sector 52 · Gurugram|1999">Raaz 401 — Sector 52 Studio</option>
-    </select></div>
+    </select><div class="propGrid" id="propGrid" role="radiogroup" aria-label="Choose property"></div></div>
+    <p class="hourNote" id="hourNote">Hourly ₹499/hr available on Sector 52 studios only. Khwaab &amp; Sukoon are night stays.</p>
     <div class="two" id="nightDates">
      <div class="f"><label for="cin">Check-in</label><input id="cin" type="date"></div>
      <div class="f"><label for="cout">Check-out</label><input id="cout" type="date"></div>
@@ -245,7 +262,7 @@ $('cin').value=iso(today); $('hdate').value=iso(today);
 const tom=new Date(today); tom.setDate(tom.getDate()+1); $('cout').value=iso(tom);
 function prop(){const[a,b,c]=$('prop').value.split('|');return{name:a,loc:b,rate:+c}}
 function nights(){const a=new Date($('cin').value),b=new Date($('cout').value);return Math.max(1,Math.round((b-a)/864e5)||1)}
-function total(){let t=hourly?800*+$('hours').value:prop().rate*nights();
+function total(){let t=hourly?499*+$('hours').value:prop().rate*nights();
  if($('decor').checked)t+=4000; if($('addPassport').checked)t+=39999; return t}
 function niceDate(v){if(!v)return'—';return new Date(v+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
 function update(){
@@ -255,14 +272,14 @@ function update(){
  if(hourly){$('pIn').textContent=niceDate($('hdate').value);$('pOutL').textContent='Duration';$('pOut').textContent=$('hours').value+' hrs'}
  else{$('pIn').textContent=niceDate($('cin').value);$('pOutL').textContent='Check-out';$('pOut').textContent=niceDate($('cout').value)}
  $('total').textContent=fmt(total());
- let s=p.name+' · '+p.loc+'<br>'+(hourly?niceDate($('hdate').value)+' · '+$('hours').value+' hours @ ₹800/hr':niceDate($('cin').value)+' → '+niceDate($('cout').value)+' · '+nights()+' night'+(nights()>1?'s':''))+
+ let s=p.name+' · '+p.loc+'<br>'+(hourly?niceDate($('hdate').value)+' · '+$('hours').value+' hours @ ₹499/hr':niceDate($('cin').value)+' → '+niceDate($('cout').value)+' · '+nights()+' night'+(nights()>1?'s':''))+
  '<br>'+$('guests').value+' guest(s) · '+$('occ').value+($('decor').checked?'<br>Custom decor added':'')+
  ($('addPassport').checked?'<br>Story Passport ₹39,999 (eligibility approval)':'')+'<br>Estimated total: <b style="color:var(--gold2)">'+fmt(total())+'</b>';
  $('pSummary').innerHTML=s;
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',update));
 $('segNight').onclick=()=>{hourly=false;$('segNight').classList.add('on');$('segHour').classList.remove('on');$('nightDates').style.display='grid';$('hourDates').style.display='none';update()};
-$('segHour').onclick=()=>{hourly=true;$('segHour').classList.add('on');$('segNight').classList.remove('on');$('nightDates').style.display='none';$('hourDates').style.display='grid';update()};
+$('segHour').onclick=()=>{if(/Khwaab|Sukoon/.test(prop().name))return;hourly=true;$('segHour').classList.add('on');$('segNight').classList.remove('on');$('nightDates').style.display='none';$('hourDates').style.display='grid';update()};
 $('flipBtn').onclick=()=>{const f=$('pass').classList.toggle('flipped');$('flipBtn').textContent=f?'Show Pass':'View Summary'};
 $('eligBtn').onclick=()=>$('elig').classList.toggle('open');
 $('eligGo').onclick=()=>{
@@ -290,7 +307,7 @@ $('bookForm').addEventListener('submit',e=>{
  const p=prop();
  const lines=['Hello 12STORIES, I want to reserve.','Ref: '+ref,'Name: '+name,'Phone: '+$('phone').value.trim(),
   'Property: '+p.name+' ('+p.loc+')',
-  hourly?'Hourly: '+$('hdate').value+', '+$('hours').value+' hours @ ₹800/hr':'Check-in: '+$('cin').value+' · Check-out: '+$('cout').value+' ('+nights()+' night'+(nights()>1?'s':'')+')',
+  hourly?'Hourly: '+$('hdate').value+', '+$('hours').value+' hours @ ₹499/hr':'Check-in: '+$('cin').value+' · Check-out: '+$('cout').value+' ('+nights()+' night'+(nights()>1?'s':'')+')',
   'Guests: '+$('guests').value,'Occasion: '+$('occ').value,
   $('decor').checked?'Add custom decor: Yes':'',
   $('addPassport').checked?'Add Story Passport ₹39,999: Yes, please check my eligibility':'',
@@ -303,5 +320,17 @@ $('bookForm').addEventListener('submit',e=>{
   window.scrollTo({top:0,behavior:'smooth'});
  },1600);
 });
-update();
+// premium property cards synced to hidden select
+(function(){const sel=$('prop'),grid=$('propGrid');
+ [...sel.options].forEach((o,i)=>{const[name,loc,rate]=o.value.split('|');const b=document.createElement('button');b.type='button';b.className='propCard'+(i<2?' wide':'');b.setAttribute('role','radio');
+  b.innerHTML='<b>'+name+'</b><span>'+loc+'</span><em>₹'+(+rate).toLocaleString('en-IN')+' / night'+(i>=2?' · Hourly ₹499/hr':' · Night stay only')+'</em>';
+  b.onclick=()=>{sel.value=o.value;syncCards();sel.dispatchEvent(new Event('input',{bubbles:true}))};grid.appendChild(b)});
+ function syncCards(){[...grid.children].forEach((c,i)=>{const on=sel.options[i].value===sel.value;c.classList.toggle('on',on);c.setAttribute('aria-checked',on)});
+  const nightOnly=/Khwaab|Sukoon/.test(prop().name);$('segHour').disabled=nightOnly;
+  $('hourNote').textContent=nightOnly?'Khwaab & Sukoon are night stays only — hourly is not available here.':'Hourly ₹499/hr available on this Sector 52 studio.';
+  if(nightOnly&&hourly)$('segNight').click()}
+ window.syncCards=syncCards;sel.addEventListener('input',syncCards);syncCards();
+})();
+
+update();syncCards();
 </script></body></html>
