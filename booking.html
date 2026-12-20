@@ -215,12 +215,14 @@ html,body{overflow-x:hidden;max-width:100%}
 .face{padding:0;background:#04150e;border:none;clip-path:none;border-radius:22px}
 .face:before,.face:after{display:none}
 .passImg{position:absolute;inset:0;width:100%;height:100%;background:var(--passImg) center/cover no-repeat;border-radius:22px}
-.passText{position:absolute;left:11%;right:11%;top:31.5%;z-index:2;text-align:left}
-.passText .pprop{font-size:clamp(34px,5vw,46px)}
-.passText .pmeta{margin-top:16px;border:none;padding:0}
-.passText .pguest{margin-top:14px}
-.passSummary{position:absolute;left:11%;right:11%;top:30%;z-index:2}
-@media(max-width:640px){.pass{aspect-ratio:1240/1269;min-height:0}.face{padding:0}.passText{top:31.5%}.pprop{font-size:34px}}
+/* text sits BETWEEN the card's golden lines (30.7% / 55.1%), never on them */
+.passText{position:absolute;inset:0;z-index:2;text-align:left}
+.passText .pprop{position:absolute;left:11%;top:33.2%;font-size:clamp(30px,4.6vw,44px);line-height:1}
+.passText #pLoc{position:absolute;left:11%;top:40.6%}
+.passText .pmeta{position:absolute;left:11%;right:24%;top:45.8%;margin:0;border:none;padding:0}
+.passText .pguest{position:absolute;left:11%;right:11%;top:58.2%;margin:0}
+.passSummary{position:absolute;left:11%;right:24%;top:33.5%;z-index:2}
+@media(max-width:640px){.pass{aspect-ratio:1240/1269;min-height:0}.face{padding:0}.passText .pprop{font-size:32px}.passText .pmeta{right:20%}}
 </style></head><body>
 <header class="topbar">
  <a class="brand" href="./" aria-label="12STORIES home"><span class="logoPlate headerLogo"><img id="headerLogo" alt="12STORIES — Every Stay Has a Story"></span></a>
