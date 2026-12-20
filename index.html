@@ -574,6 +574,7 @@ g.addEventListener('scroll',()=>{const idx=Math.round(g.scrollLeft/step());[...d
 .decorSec video{width:min(340px,100%);aspect-ratio:9/16;object-fit:cover;display:block;margin:14px auto;border-radius:12px;border:1px solid rgba(216,184,120,.4)}
 .decorTags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .decorTags span{border:1px solid rgba(216,184,120,.4);border-radius:99px;padding:7px 12px;font-size:11.5px}
+html,body{overflow-x:hidden;max-width:100%}@media(max-width:640px){#lift{right:8px;width:52px}}
 </style>
 <style>
 .bookDates{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
@@ -639,9 +640,9 @@ g.addEventListener('scroll',()=>{const idx=Math.round(g.scrollLeft/step());[...d
  <button class="lbtn" data-f="3" onclick="goFloor(3)" title="Floor 3 · The Signature Worlds" aria-label="Go to floor 3, The Signature Worlds">3</button>
  <button class="lbtn" data-f="2" onclick="goFloor(2)" title="Floor 2 · The Calm Collection" aria-label="Go to floor 2, The Calm Collection">2</button>
  <button class="lbtn" data-f="1" onclick="goFloor(1)" title="Floor 1 · The Dream Homes — Khwaab and Sukoon" aria-label="Go to floor 1, The Dream Homes, Khwaab and Sukoon">1</button>
- <button class="lbtn" data-f="0" onclick="location.href='passport.html'" title="P · The Story Passport" aria-label="Open The Story Passport" style="color:#f0d48a;border-color:rgba(240,212,138,.8)">P</button>
- <button class="lbtn" onclick="location.href='account.html'" title="Account · My Bookings" aria-label="Open your 12STORIES account" style="color:#f0d48a;border-color:rgba(240,212,138,.8)">A</button>
- <button class="lbtn" onclick="location.href='booking.html'" title="Book · Reserve your stay" aria-label="Book your stay" style="color:#f0d48a;border-color:rgba(240,212,138,.8)">B</button>
+ <button class="lbtn" data-f="0" onclick="location.href='passport.html'" title="P · The Story Passport" aria-label="Open The Story Passport" style="color:#f0d48a;border-color:rgba(240,212,138,.8)">P</button><div class="lab" style="font-size:6px">PASSPORT</div>
+ <button class="lbtn" onclick="location.href='account.html'" title="Account · My Bookings" aria-label="Open your 12STORIES account" style="color:#f0d48a;border-color:rgba(240,212,138,.8)">A</button><div class="lab" style="font-size:6px">ACCOUNT</div>
+ <button class="lbtn" onclick="location.href='booking.html'" title="Book · Reserve your stay" aria-label="Book your stay" style="color:#f0d48a;border-color:rgba(240,212,138,.8)">B</button><div class="lab" style="font-size:6px">BOOKING</div>
  <div class="sep"></div>
  <button class="lbtn home" title="Building" onclick="showBuilding()" aria-label="Back to building">⌂</button>
 </nav>
@@ -1403,10 +1404,7 @@ const bookRooms=[];
  $('bkIn').min=iso(today);
  const tmr=new Date(today);tmr.setDate(tmr.getDate()+1);$('bkOut').min=iso(tmr);
 })();
-function openBooking(title){if(title&&bookRooms.includes(title))$('bkRoom').value=title;
- $('bookErr').classList.remove('on');bookSummary();
- const w=$('bookWrap');w.classList.remove('closing');w.classList.add('open');
- $('bookPanel').scrollTop=0;}
+function openBooking(title){location.href='booking.html'+(title?'?room='+encodeURIComponent(title):'')}
 function closeBooking(){const w=$('bookWrap');
  if(!w.classList.contains('open')||w.classList.contains('closing'))return;
  w.classList.add('closing');

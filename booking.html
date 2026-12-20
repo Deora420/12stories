@@ -114,6 +114,20 @@ form .sub{color:var(--muted);font-size:13px;margin:4px 0 20px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 18px 40px;line-height:2}
 footer a{color:var(--gold2)}
 @media(prefers-reduced-motion:reduce){.pass{transition:none}.spin{animation:none}}
+
+/* mobile professional fix */
+html,body{overflow-x:hidden;max-width:100%}
+.grid>*{min-width:0}.passWrap{min-width:0;max-width:100%}
+@media(max-width:640px){
+ .wrap{padding:6px 12px 56px}.topbar{padding:14px 16px}
+ .panel{padding:22px 16px 28px;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+ .steps{gap:12px;font-size:9px;letter-spacing:.08em}.phead .ttl{font-size:11px;letter-spacing:.22em}
+ .face{padding:16px 18px}.pbrand{letter-spacing:.2em;font-size:11px}.pbrand small{letter-spacing:.24em}
+ .pprop{font-size:28px}.pmeta{gap:6px;font-size:11px}.pmeta label{letter-spacing:.16em}
+ .trust{flex-wrap:wrap;gap:8px 16px;text-align:center}
+ form h2{font-size:28px}.two{gap:10px}.f input,.f select{font-size:16px;padding:12px}
+ .sum b{font-size:18px}.head h1{font-size:36px}.head p{font-size:13px;line-height:1.6}
+}
 </style></head><body>
 <header class="topbar">
  <a class="brand" href="./"><img src="apple-touch-icon.png?v=3" alt="12STORIES"><span><b>12STORIES</b><small>Every Stay Has a Story</small></span></a>
@@ -223,6 +237,7 @@ footer a{color:var(--gold2)}
 <a href="https://instagram.com/12.stories.stays" target="_blank" rel="noopener">@12.stories.stays</a> · <a href="https://instagram.com/sukoonby12stories" target="_blank" rel="noopener">@sukoonby12stories</a> · Every Stay Has a Story</footer>
 <script>
 const $=id=>document.getElementById(id), fmt=n=>'₹'+n.toLocaleString('en-IN');
+const _room=new URLSearchParams(location.search).get('room');if(_room){const sel=document.querySelector('select');if(sel)[...sel.options].forEach(o=>{if(_room.toLowerCase().includes(o.text.split(' ')[0].toLowerCase())||o.text.toLowerCase().includes(_room.split(' ')[0].toLowerCase()))sel.value=o.value})}
 let hourly=false, passportEligible=false;
 const today=new Date(), iso=d=>d.toISOString().slice(0,10);
 ['cin','cout','hdate'].forEach(id=>$(id).min=iso(today));
