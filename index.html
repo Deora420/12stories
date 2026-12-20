@@ -396,6 +396,17 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
 @media(min-width:900px){.revCats{grid-template-columns:repeat(3,1fr)}.revCard{flex-basis:332px}}
 @media(max-width:430px){.revCats{grid-template-columns:1fr}.revScore{font-size:52px}.revSource{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.revDots i{transition:none}}
+
+function initSwipe(){document.querySelectorAll('#roomView .gallery').forEach(g=>{if(g.dataset.swipe)return;g.dataset.swipe='1';const n=g.children.length;if(n<2)return;const wrap=document.createElement('div');wrap.className='swipeWrap';g.parentNode.insertBefore(wrap,g);wrap.appendChild(g);
+const prev=document.createElement('button');prev.className='swipeBtn swipePrev';prev.textContent='‹';prev.setAttribute('aria-label','Previous photo');
+const next=document.createElement('button');next.className='swipeBtn swipeNext';next.textContent='›';next.setAttribute('aria-label','Next photo');
+const dots=document.createElement('div');dots.className='swipeDots';dots.innerHTML=Array.from({length:n},(_,k)=>'<i'+(k===0?' class="on"':'')+'></i>').join('');
+const hint=document.createElement('div');hint.className='swipeHint';hint.textContent='Swipe for next photo';
+wrap.append(prev,next,dots,hint);
+const step=()=>g.children[0].offsetWidth+10;
+prev.onclick=()=>g.scrollBy({left:-step(),behavior:'smooth'});
+next.onclick=()=>g.scrollBy({left:step(),behavior:'smooth'});
+g.addEventListener('scroll',()=>{const idx=Math.round(g.scrollLeft/step());[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===idx))},{passive:true});})}
 /* ---------- LIGHTBOX ---------- */
 #lightbox{position:fixed;inset:0;z-index:90;display:none;background:rgba(2,8,5,.96);backdrop-filter:blur(8px)}
 #lightbox.open{display:flex;flex-direction:column}
@@ -542,6 +553,27 @@ body[data-view="floorView"] #installApp,body[data-view="roomView"] #installApp{d
 @media(max-width:380px){#storyCard .dir div{font-size:9px;letter-spacing:.08em;gap:7px}#loader .dir span{font-size:8.5px}#storyCard{padding:14px 13px 11px}}
 @media(max-height:640px){#loader .ring{width:46px;height:46px}#loader h1{font-size:21px;margin-top:8px}#loader .tag{font-size:15px}#storyCard{margin-top:10px;padding:12px 14px 10px}#storyCard .lead{font-size:16.5px}#storyCard .dir div{padding:3.5px 2px}#storyCard .fine{font-size:11.5px;margin-top:7px}#loadBarWrap{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* SWIPE GALLERY + KHWAAB DECOR (owner 20 Dec) */
+.gallery,.gallery.pro{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{display:none}
+.gallery>*{flex:0 0 86%;scroll-snap-align:center}
+.gallery.pro figure:first-child{grid-column:auto}
+.gallery.pro img,.gallery.pro figure:first-child img{aspect-ratio:4/3;height:auto}
+.gallery img{height:auto;aspect-ratio:4/3}
+.swipeWrap{position:relative}
+.swipeBtn{position:absolute;top:42%;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid rgba(232,205,147,.7);background:rgba(4,18,13,.72);color:#e8cd93;font-size:20px;cursor:pointer}
+.swipePrev{left:6px}.swipeNext{right:6px}
+.swipeDots{display:flex;gap:6px;justify-content:center;margin:8px 0 4px}
+.swipeDots i{width:7px;height:7px;border-radius:50%;background:rgba(243,234,216,.3)}
+.swipeDots i.on{background:#e8cd93}
+.swipeHint{text-align:center;font-size:10px;letter-spacing:.24em;color:rgba(243,234,216,.55);text-transform:uppercase;margin-top:2px}
+.decorSec{margin:26px 0 6px;padding:20px;border:1px solid rgba(232,205,147,.45);border-radius:16px;background:linear-gradient(160deg,rgba(18,61,44,.55),rgba(6,26,18,.65))}
+.decorSec h3{font-family:var(--f-serif);font-weight:500;font-size:26px;margin:4px 0 8px}
+.decorSec p{font-size:13.5px;font-weight:300;line-height:1.7;color:rgba(243,234,216,.88)}
+.decorSec video{width:min(340px,100%);aspect-ratio:9/16;object-fit:cover;display:block;margin:14px auto;border-radius:12px;border:1px solid rgba(216,184,120,.4)}
+.decorTags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.decorTags span{border:1px solid rgba(216,184,120,.4);border-radius:99px;padding:7px 12px;font-size:11.5px}
 </style>
 <style>
 .bookDates{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
@@ -1243,8 +1275,9 @@ function renderRoom(f,i){const r=FLOORS[f].rooms[i];
    ${r.airbnbId?`<button class="cta" onclick="airbnbBook('${r.airbnbId}')">CHECK DATES · BOOK ON AIRBNB</button>`:(r.airbnb?`<a class="cta" target="_blank" rel="noopener" href="${r.airbnb}">BOOK ON AIRBNB</a>`:'')}
    <a class="cta" target="_blank" rel="noopener" href="${wa(r.title)}">WHATSAPP ENQUIRY</a></div></div>
   ${filmFig}
-  <div class="secHead"><h3>Gallery</h3><span>${r.photos.length} photos · tap to enlarge</span></div>
+  <div class="secHead"><h3>Gallery</h3><span>${r.photos.length} photos · swipe →</span></div>
   <div class="gallery pro">${r.photos.map((p,pi)=>`<figure><button type="button" onclick="openLightbox(${f},${i},${pi})" aria-label="Enlarge photo: ${capOf(p)}"><img loading="${pi===0?'eager':'lazy'}" decoding="async" onerror="imgRetry(this)" src="${p}" alt="${altOf(r,p,pi)}"></button><figcaption>${capOf(p)}</figcaption></figure>`).join('')}</div>
+  ${r.num==='KHWAAB'?`<div class="decorSec"><div class="eyebrow">CUSTOM DECOR · KHWAAB</div><h3>Tell us the occasion.</h3><p>Proposal, birthday, bride-to-be, anniversary or date night — Khwaab is dressed for your moment before you arrive. Balloons, petals, fairy lights and your words on the wall.</p><div class="decorTags"><span>Will You Marry Me?</span><span>Happy Birthday</span><span>Bride To Be</span><span>Date Night</span><span>Anniversary</span></div><video muted loop playsinline autoplay preload="metadata" poster="assets/khwaab-decor-poster.jpg" src="assets/khwaab-decor.mp4"></video><p style="text-align:center">Decor available on request · Stays starting @ ₹1,999<br><a class="cta fill" style="display:inline-block;margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/919599474791?text=Hi%2012STORIES%2C%20I%20want%20Khwaab%20with%20custom%20decor">BOOK DECOR ON WHATSAPP</a></p></div>`:''}
   ${r.expect?`<div class="expect">${r.expect}</div>`:''}
   ${reviewsHTML(r)}
   ${r.amenities?`<div class="secHead"><h3>Amenities</h3></div><ul class="amen">${r.amenities.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
@@ -1257,7 +1290,7 @@ function renderRoom(f,i){const r=FLOORS[f].rooms[i];
   <div class="roomBar"><div><span class="rbPrice">${r.price}</span><span class="rbMeta">${r.num} · ${FLOORS[f].name.split('· ')[1]||''}</span></div>
   <button type="button" onclick="openBooking('${r.title}')">BOOK →</button></div>`;
  }
- show('roomView');$('roomView').scrollTop=0;initReviews();playVisible();loadIcal(r);
+ show('roomView');$('roomView').scrollTop=0;initReviews();initSwipe();playVisible();loadIcal(r);
 }
 /* ---------- LIGHTBOX ---------- */
 let lb=null,lbReturn=null;
