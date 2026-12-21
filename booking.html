@@ -328,7 +328,12 @@ html,body{overflow-x:hidden;max-width:100%}
      </div>
     </div>
 
-    <div class="sum"><span>Estimated Total</span><span><b id="total">₹3,999</b><small>starting estimate · final on WhatsApp</small></span></div>
+    <div class="two" style="align-items:end">
+     <div class="f"><label for="promo">Promo Code</label><input id="promo" placeholder="Enter promo code" autocomplete="off" style="text-transform:uppercase"></div>
+     <button class="ghost" type="button" id="promoBtn" style="margin:0">Apply</button>
+    </div>
+    <p class="hourNote" id="promoNote">Have a promo code? Apply it here — discount is approved and confirmed on WhatsApp before payment.</p>
+    <div class="sum"><span>Estimated Total</span><span><b id="total">₹3,999</b><small id="taxNote">incl. 5% GST · final on WhatsApp</small></span></div>
     <button class="cta" type="submit">Reserve Now →</button>
     <a class="backLink" href="./">← Back to Stays</a>
    </form>
@@ -355,8 +360,10 @@ $('cin').value=iso(today); $('hdate').value=iso(today);
 const tom=new Date(today); tom.setDate(tom.getDate()+1); $('cout').value=iso(tom);
 function prop(){const[a,b,c]=$('prop').value.split('|');return{name:a,loc:b,rate:+c}}
 function nights(){const a=new Date($('cin').value),b=new Date($('cout').value);return Math.max(1,Math.round((b-a)/864e5)||1)}
-function total(){let t=hourly?499*+$('hours').value:prop().rate*nights();
- if($('decor').checked)t+=4000; if($('addPassport').checked)t+=39999; return t}
+function subtotal(){let t=hourly?499*+$('hours').value:prop().rate*nights();
+ if($('decor').checked)t+=4000; return t}
+function taxAmt(){return Math.round(subtotal()*0.05)}
+function total(){return subtotal()+taxAmt()+($('addPassport').checked?39999:0)}
 function niceDate(v){if(!v)return'—';return new Date(v+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
 function update(){
  const p=prop(); $('pProp').textContent=p.name; $('pLoc').textContent=p.loc;
@@ -364,10 +371,10 @@ function update(){
  $('pGuests').textContent=$('guests').value;
  if(hourly){$('pIn').textContent=niceDate($('hdate').value);$('pOutL').textContent='Duration';$('pOut').textContent=$('hours').value+' hrs'}
  else{$('pIn').textContent=niceDate($('cin').value);$('pOutL').textContent='Check-out';$('pOut').textContent=niceDate($('cout').value)}
- $('total').textContent=fmt(total());
+ $('total').textContent=fmt(total()); $('taxNote').textContent='incl. 5% GST '+fmt(taxAmt())+' · final on WhatsApp';
  let s=p.name+' · '+p.loc+'<br>'+(hourly?niceDate($('hdate').value)+' · '+$('hours').value+' hours @ ₹499/hr':niceDate($('cin').value)+' → '+niceDate($('cout').value)+' · '+nights()+' night'+(nights()>1?'s':''))+
  '<br>'+$('guests').value+' guest(s) · '+$('occ').value+($('decor').checked?'<br>Custom decor added':'')+
- ($('addPassport').checked?'<br>Story Passport ₹39,999 (eligibility approval)':'')+'<br>Estimated total: <b style="color:var(--gold2)">'+fmt(total())+'</b>';
+ ($('addPassport').checked?'<br>Story Passport ₹39,999 (eligibility approval)':'')+($('promo').value.trim()?'<br>Promo code: '+$('promo').value.trim().toUpperCase()+' (approval on WhatsApp)':'')+'<br>Subtotal '+fmt(subtotal())+' + 5% GST '+fmt(taxAmt())+'<br>Estimated total: <b style="color:var(--gold2)">'+fmt(total())+'</b>';
  $('pSummary').innerHTML=s;
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',update));
@@ -387,6 +394,7 @@ $('eligGo').onclick=()=>{
  $('eligResult').classList.add('open');
  if(passportEligible){$('addPassport').checked=true;update()}
 };
+$('promoBtn').onclick=()=>{const c=$('promo').value.trim().toUpperCase();$('promoNote').textContent=c?('Promo code '+c+' added — discount will be approved and confirmed on WhatsApp before payment.'):'Enter a promo code first.';update()};
 $('bookForm').addEventListener('submit',e=>{
  e.preventDefault();
  const name=$('name').value.trim(), phone=$('phone').value.replace(/\D/g,'');
@@ -404,7 +412,7 @@ $('bookForm').addEventListener('submit',e=>{
   'Guests: '+$('guests').value,'Occasion: '+$('occ').value,
   $('decor').checked?'Add custom decor: Yes':'',
   $('addPassport').checked?'Add Story Passport ₹39,999: Yes, please check my eligibility':'',
-  'Estimated total: '+fmt(total())].filter(Boolean).join('\n');
+  $('promo').value.trim()?'Promo code: '+$('promo').value.trim().toUpperCase()+' (please approve discount)':'','Subtotal: '+fmt(subtotal())+' + 5% GST: '+fmt(taxAmt()),'Estimated total (incl. taxes): '+fmt(total())].filter(Boolean).join('\n');
  setTimeout(()=>{
   $('processing').classList.remove('open');$('success').classList.add('open');
   $('pass').classList.add('success');
