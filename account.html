@@ -290,7 +290,7 @@ html,body{overflow-x:hidden;max-width:100%}
       <a href="tel:+919599474791">Call +91 95994 74791</a></div>
     </section>
     <section class="panel span4"><div class="eyebrow">Book Again</div><h3>Your Next Story</h3>
-      <p class="mini">Stays starting <b>₹1,999</b> · Hourly <b>₹499/hr</b> · Decor available for every occasion.</p>
+      <p class="mini">Stays starting <b>₹2,800</b> · Hourly <b>₹499/hr</b> · Decor available for every occasion.</p>
       <div class="actions" style="margin-top:14px"><a href="./">Explore Stays</a><a href="https://wa.me/919599474791?text=Hi%2012STORIES%2C%20I%20want%20to%20book%20a%20stay">Book on WhatsApp</a></div>
     </section>
   </div>
@@ -397,7 +397,7 @@ function bookingHTML(b,manage){
   :`<div class="actions"><button data-act="again" data-id="${b.id}">Book Again</button></div>`}</div></div>`;
 }
 function render(){
-  $('#upcoming').innerHTML=state.upcoming.length?state.upcoming.map(b=>bookingHTML(b,true)).join(''):'<p class="mini">No upcoming stays yet. Your next story starts at ₹1,999.</p>';
+  $('#upcoming').innerHTML=state.upcoming.length?state.upcoming.map(b=>bookingHTML(b,true)).join(''):'<p class="mini">No upcoming stays yet. Your next story starts at ₹2,800.</p>';
   $('#extras').innerHTML=state.extras.map(b=>bookingHTML(b,true)).join('');
   $('#past').innerHTML=state.past.map(b=>bookingHTML(b,false)).join('');
   $('#stamps').innerHTML=Array.from({length:14},(_,i)=>`<div class="stamp ${i<state.stamps?'got':''}">${i<state.stamps?'✦':i+1}</div>`).join('');
