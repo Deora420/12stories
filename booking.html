@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reserve — 12STORIES | Every Stay Has a Story</title>
-<meta name="description" content="Reserve Khwaab, Sukoon or a Sector 52 studio. Sector 52 studios hourly ₹499/hr (Khwaab & Sukoon night only), decor available, Story Passport for exclusive members.">
+<meta name="description" content="Reserve Khwaab, Sukoon, The Opera Collection (Sector 51) or The Winter Collection (Sector 52). Sector 52 studios hourly ₹499/hr (Khwaab & Sukoon night only), decor available, Story Passport for exclusive members.">
 <meta name="theme-color" content="#04120d">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -286,6 +286,13 @@ html,body{overflow-x:hidden;max-width:100%}
     <div class="f"><label for="prop">Property</label><select id="prop">
      <option value="Khwaab|Sector 57 · Gurugram|home">Khwaab — Sector 57</option>
      <option value="Sukoon|Sector 43 · Gurugram|home">Sukoon — Sector 43</option>
+     <option value="Adaa 303|Sector 51 · Gurugram|opera">Adaa 303 — Sector 51 · The Opera Collection</option>
+     <option value="Fitoor 304|Sector 51 · Gurugram|opera">Fitoor 304 — Sector 51 · The Opera Collection</option>
+     <option value="Wafa 305|Sector 51 · Gurugram|opera">Wafa 305 — Sector 51 · The Opera Collection</option>
+     <option value="Nazakat 306|Sector 51 · Gurugram|opera">Nazakat 306 — Sector 51 · The Opera Collection</option>
+     <option value="Junoon 402|Sector 51 · Gurugram|opera">Junoon 402 — Sector 51 · The Opera Collection</option>
+     <option value="Qaraar 406|Sector 51 · Gurugram|opera">Qaraar 406 — Sector 51 · The Opera Collection</option>
+     <option value="Ishq 407|Sector 51 · Gurugram|opera">Ishq 407 — Sector 51 · The Opera Collection</option>
      <option value="Noor 301|Sector 52 · Gurugram|studio">Noor 301 — Sector 52 Studio</option>
      <option value="Meher 302|Sector 52 · Gurugram|studio">Meher 302 — Sector 52 Studio</option>
      <option value="Gul 303|Sector 52 · Gurugram|studio">Gul 303 — Sector 52 Studio</option>
@@ -356,7 +363,7 @@ const _room=new URLSearchParams(location.search).get('room');if(_room){const sel
 let hourly=false, passportEligible=false;
 const today=new Date(), iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const isPeak=d=>{const m=d.getMonth(),day=d.getDate();return (m===11&&day>=20)||(m===0&&day===1)};
-const rateFor=(kind,d)=>isPeak(d)?(kind==='home'?5500:4300):(kind==='home'?4000:2800);
+const rateFor=(kind,d)=>kind==='opera'?3499:(isPeak(d)?(kind==='home'?5500:4300):(kind==='home'?4000:2800));
 const decorRate=()=>isPeak(new Date($('cin').value+'T00:00'))?5500:4000;
 ['cin','cout','hdate'].forEach(id=>$(id).min=iso(today));
 $('cin').value=iso(today); $('hdate').value=iso(today);
