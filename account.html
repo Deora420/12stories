@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-F3VK4M8KFQ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3VK4M8KFQ');</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Your Account — 12STORIES | Every Stay Has a Story</title>
-<meta name="description" content="Sign in to 12STORIES. Manage your bookings, hourly stays, decor and Story Passport in one place.">
+<meta name="description" content="Sign in to 12STORIES. Create your 12STORIES member account for exclusive offers and direct-booking priority.">
 <meta name="theme-color" content="#04120d">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -253,6 +253,8 @@ html,body{overflow-x:hidden;max-width:100%}
         <button type="button" id="tabUp">Create Account</button>
       </div>
       <div class="field" id="nameField" hidden><label for="name">Full name</label><input id="name" type="text" placeholder="Your name" autocomplete="name"></div>
+      <div class="field" id="phoneField" hidden><label for="phone">Phone (optional)</label><input id="phone" type="tel" placeholder="+91 ..." autocomplete="tel"></div>
+      <div class="rowBetween" id="offersRow" hidden><label><input type="checkbox" id="offersOptIn" checked> Send me member offers</label></div>
       <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
       <div class="field"><label for="password">Password</label><input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required></div>
       <div class="rowBetween"><label><input type="checkbox" id="remember" checked> Remember me</label><a href="#" id="forgot">Forgot password?</a></div>
@@ -262,7 +264,7 @@ html,body{overflow-x:hidden;max-width:100%}
         <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
         Continue with Google
       </button>
-      <p class="demoNote"><b>Preview:</b> this account experience is a front-end demo with sample data saved only on this device. Real accounts, bookings and payments connect next — nothing you type here is sent anywhere.</p>
+      <p class="demoNote"><b>Members:</b> one account for exclusive offers and direct-booking priority. Your password is handled securely by our sign-in provider — we never see or store it.</p>
     </form>
   </section>
 </main>
@@ -274,18 +276,19 @@ html,body{overflow-x:hidden;max-width:100%}
   </div>
   <div class="grid">
     <section class="panel span8"><div class="eyebrow">My Bookings</div><h3>Upcoming Stays</h3><div id="upcoming"></div></section>
-    <section class="panel span4"><div class="eyebrow">Story Passport</div><h3>Your Stamps</h3>
-      <div class="stamps" id="stamps"></div>
-      <p class="mini"><b id="stampCount">3 of 14</b> stays stamped. Complete 12 paid stays and 2 are on the house.</p>
-      <div class="actions" style="margin-top:14px"><a href="passport.html">View Passport</a></div>
+    <section class="panel span4"><div class="eyebrow">Member Offers</div><h3>Exclusive for Members</h3>
+      <p class="mini">Direct-booking priority for members, and member offers announced here first. Any promo code is confirmed by our team on WhatsApp before it applies.</p>
+      <div class="actions" style="margin-top:14px"><a href="booking.html">Book Direct</a></div>
+      <div id="passportEntry" hidden style="margin-top:16px"><p class="mini"><b>Story Passport</b> · <span id="passportStamps">0 of 12</span> chapters stamped</p>
+      <div class="actions" style="margin-top:10px"><a href="passport-member.html">Open My Passport</a></div></div>
     </section>
     <section class="panel span6"><div class="eyebrow">Hourly &amp; Decor</div><h3>Short Stays &amp; Occasions</h3><div id="extras"></div></section>
     <section class="panel span6"><div class="eyebrow">Past Stories</div><h3>Previous Stays</h3><div id="past"></div></section>
-    <section class="panel span8"><div class="eyebrow">Profile</div><h3>Guest Profile</h3>
+    <section class="panel span8"><div class="eyebrow">Profile</div><h3>Member Profile</h3>
       <div class="profileRow"><div class="avatar" id="avatar">G</div>
       <div><b id="profName" style="font-family:var(--f-serif);font-size:21px">Guest</b>
       <div class="mini" id="profMeta">Member since 2026 · Gurugram</div></div></div>
-      <div class="actions" style="margin-top:18px"><button data-toast="Profile editing arrives with real accounts.">Edit Profile</button>
+      <div class="actions" style="margin-top:18px"><button id="editProfile">Edit Profile</button>
       <a href="https://wa.me/919599474791?text=Hi%2012STORIES%2C%20I%20need%20help%20with%20my%20booking">WhatsApp Concierge</a>
       <a href="tel:+919599474791">Call +91 95994 74791</a></div>
     </section>
@@ -328,7 +331,7 @@ function physics(){
   raf=requestAnimationFrame(physics);
 }
 function kickPhysics(){if(!raf)raf=requestAnimationFrame(physics)}
-function setLit(on){
+window.setLit=function setLit(on){
   document.body.classList.toggle('lit',on);
   if(on){document.body.classList.remove('flicker');void document.body.offsetWidth;document.body.classList.add('flicker');
     setTimeout(()=>document.body.classList.remove('flicker'),600)}
@@ -363,79 +366,135 @@ drawChain();vel=1.1;kickPhysics();
 let mode='in';
 function setMode(m){mode=m;
   $('#tabIn').classList.toggle('on',m==='in');$('#tabUp').classList.toggle('on',m==='up');
-  $('#nameField').hidden=m==='in';
+  $('#nameField').hidden=m==='in';$('#phoneField').hidden=m==='in';$('#offersRow').hidden=m==='in';
   $('#authTitle').textContent=m==='in'?'Welcome Back':'Begin Your Story';
-  $('#authSub').textContent=m==='in'?'Your next story is waiting for you.':'One account for every stay, stamp and occasion.';
+  $('#authSub').textContent=m==='in'?'Your next story is waiting for you.':'One account for exclusive offers and every occasion.';
   $('#ctaBtn').textContent=m==='in'?'Sign In':'Create Account';
   $('#password').autocomplete=m==='in'?'current-password':'new-password';
 }
 $('#tabIn').onclick=()=>setMode('in');$('#tabUp').onclick=()=>setMode('up');
-$('#forgot').onclick=e=>{e.preventDefault();toast('Password reset arrives with real accounts — for now, WhatsApp us at 95994 74791.')};
-
-/* Mock data + localStorage demo session */
-const seed={
-  upcoming:[
-    {id:'BK-1042',room:'Sukoon · Sector 43',meta:'Fri 26 Dec → Sun 28 Dec · 2 guests · Check-in 1 PM',tag:'Confirmed'},
-    {id:'BK-1057',room:'Khwaab · Sector 57',meta:'Thu 1 Jan → Fri 2 Jan · 2 guests · Decor: Date Night',tag:'Confirmed'}],
-  extras:[
-    {id:'HR-221',room:'Hourly Stay · Sector 52 Studio',meta:'Sat 27 Dec · 4 PM – 7 PM · ₹499/hr',tag:'Hourly'},
-    {id:'DC-118',room:'Decor Add-on · Birthday',meta:'Khwaab · 1 Jan · Cake, balloons & fairy lights',tag:'Decor'}],
-  past:[
-    {id:'BK-0981',room:'Sukoon · Sector 43',meta:'Nov 2026 · 2 nights · Passport stamp earned',tag:'Completed'},
-    {id:'BK-0914',room:'Noor 301 · Sector 52',meta:'Oct 2026 · 1 night · Passport stamp earned',tag:'Completed'},
-    {id:'BK-0870',room:'Khwaab · Sector 57',meta:'Sep 2026 · 1 night · Passport stamp earned',tag:'Completed'}],
-  stamps:3
-};
-function loadState(){try{return JSON.parse(localStorage.getItem('12stories-demo'))||structuredClone(seed)}catch{return structuredClone(seed)}}
-function saveState(s){try{localStorage.setItem('12stories-demo',JSON.stringify(s))}catch{}}
-let state=loadState();
-
-function bookingHTML(b,manage){
-  return `<div class="booking"><div><b>${b.room}</b><small>${b.meta}<br>Booking ${b.id}</small></div>
-  <div style="display:grid;gap:9px;justify-items:end"><span class="pill ${manage?'':'dim'}">${b.tag}</span>
-  ${manage?`<div class="actions"><button data-act="reschedule" data-id="${b.id}">Reschedule</button><button data-act="decor" data-id="${b.id}">Add Decor</button><button class="danger" data-act="cancel" data-id="${b.id}">Cancel</button></div>`
-  :`<div class="actions"><button data-act="again" data-id="${b.id}">Book Again</button></div>`}</div></div>`;
+</script>
+<script>
+/* 12STORIES Firebase config — filled from the dedicated 12STORIES Firebase project (never FutureResume). */
+window.__12S_FIREBASE_CONFIG__ = {apiKey:'AIzaSyAG_haJczqIi-Qbc-9qiNMnsKNeOTbac4Y',authDomain:'stories-members.firebaseapp.com',projectId:'stories-members',storageBucket:'stories-members.firebasestorage.app',messagingSenderId:'659390912378',appId:'1:659390912378:web:957dd8c05145032e18a8c3'}; /* __FIREBASE_CONFIG__ */
+</script>
+<script type="module">
+const $=s=>document.querySelector(s);
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),4200)}
+const cfg=window.__12S_FIREBASE_CONFIG__;
+let auth=null,db=null,fb=null;
+async function init(){
+  if(!cfg){toast('Member accounts are being switched on — please try again shortly.');return false}
+  if(auth)return true;
+  const [appM,authM,fsM]=await Promise.all([
+    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')]);
+  fb={...authM,...fsM};
+  const app=appM.initializeApp(cfg);
+  auth=authM.getAuth(app);db=fsM.getFirestore(app);
+  authM.onAuthStateChanged(auth,async user=>{
+    if(user){await ensureProfile(user);showDash(user)}
+    else{document.body.classList.remove('signedIn')}
+  });
+  return true;
 }
-function render(){
-  $('#upcoming').innerHTML=state.upcoming.length?state.upcoming.map(b=>bookingHTML(b,true)).join(''):'<p class="mini">No upcoming stays yet. Your next story starts at ₹2,800.</p>';
-  $('#extras').innerHTML=state.extras.map(b=>bookingHTML(b,true)).join('');
-  $('#past').innerHTML=state.past.map(b=>bookingHTML(b,false)).join('');
-  $('#stamps').innerHTML=Array.from({length:14},(_,i)=>`<div class="stamp ${i<state.stamps?'got':''}">${i<state.stamps?'✦':i+1}</div>`).join('');
-  $('#stampCount').textContent=`${state.stamps} of 14`;
+async function ensureProfile(user,extra={}){
+  const ref=fb.doc(db,'members',user.uid);
+  const snap=await fb.getDoc(ref);
+  if(!snap.exists()){
+    await fb.setDoc(ref,{name:extra.name||user.displayName||'',email:user.email||'',phone:extra.phone||'',
+      memberSince:fb.serverTimestamp(),tier:'Member',offersOptIn:extra.offersOptIn!==false,passportAccess:false});
+  }else if(extra.name||extra.phone){
+    await fb.updateDoc(ref,{...(extra.name?{name:extra.name}:{}),...(extra.phone?{phone:extra.phone}:{}),
+      ...(extra.offersOptIn!==undefined?{offersOptIn:extra.offersOptIn}:{})});
+  }
+  return (await fb.getDoc(ref)).data();
 }
-document.addEventListener('click',e=>{
-  const btn=e.target.closest('[data-act],[data-toast]');if(!btn)return;
-  if(btn.dataset.toast)return toast(btn.dataset.toast);
-  const id=btn.dataset.id,act=btn.dataset.act;
-  if(act==='cancel'){
-    if(!confirm('Cancel booking '+id+' in this preview?'))return;
-    state.upcoming=state.upcoming.filter(b=>b.id!==id);state.extras=state.extras.filter(b=>b.id!==id);
-    saveState(state);render();toast('Booking '+id+' cancelled in preview. Real cancellations confirm on WhatsApp.');
-  }else if(act==='reschedule')toast('Reschedule request noted for '+id+' — our team confirms new dates on WhatsApp 95994 74791.');
-  else if(act==='decor')toast('Decor add-on noted for '+id+' — tell us the occasion on WhatsApp and we will set the room.');
-  else if(act==='again')toast('Lovely choice. Book again on WhatsApp 95994 74791 or explore stays below.');
-});
-
-function signIn(name,email){
-  const display=(name||email.split('@')[0].replace(/[._-]+/g,' ')).trim()||'Guest';
-  const pretty=display.replace(/\b\w/g,c=>c.toUpperCase());
-  $('#dashName').textContent=pretty;$('#profName').textContent=pretty;$('#avatar').textContent=pretty[0].toUpperCase();
-  $('#profMeta').textContent=email+' · Member since 2026';
-  document.body.classList.add('signedIn');render();window.scrollTo({top:0,behavior:'smooth'});
-  toast('Welcome to 12STORIES, '+pretty.split(' ')[0]+'. This is a preview dashboard.');
-  try{localStorage.setItem('12stories-demo-user',JSON.stringify({name:pretty,email}))}catch{}
+async function showDash(user){
+  let p={};try{p=await ensureProfile(user)}catch(e){}
+  const name=(p.name||user.displayName||(user.email||'Member').split('@')[0]).trim();
+  const pretty=name.replace(/\b\w/g,c=>c.toUpperCase());
+  $('#dashName').textContent=pretty;$('#profName').textContent=pretty;
+  $('#avatar').textContent=(pretty[0]||'M').toUpperCase();
+  const since=p.memberSince&&p.memberSince.toDate?p.memberSince.toDate().getFullYear():new Date().getFullYear();
+  $('#profMeta').textContent=(user.email||'')+' · '+(p.tier||'Member')+' · Member since '+since+(p.phone?' · '+p.phone:'');
+  $('#upcoming').innerHTML='<p class="mini">No bookings on this account yet. When you book direct, your stay will appear here.</p><div class="actions" style="margin-top:14px"><a href="booking.html">Book a Stay</a></div>';
+  $('#extras').innerHTML='<p class="mini">Hourly stays and decor are confirmed by our team on WhatsApp. Members get direct-booking priority.</p><div class="actions" style="margin-top:14px"><a href="https://wa.me/919599474791">WhatsApp Concierge</a></div>';
+  $('#past').innerHTML='<p class="mini">No previous stays on this account yet.</p>';
+  document.body.classList.add('signedIn');window.scrollTo({top:0,behavior:'smooth'});
+  if(!window.__passportSync){
+    window.__passportSync=true;
+    fb.onSnapshot(fb.doc(db,'members',user.uid),snap=>{
+      const m=snap.data()||{};
+      document.getElementById('passportEntry').hidden=!m.passportAccess;
+    });
+    fb.onSnapshot(fb.doc(db,'members',user.uid,'passport','state'),snap=>{
+      const n=(snap.data()||{}).stamps||0;
+      document.getElementById('passportStamps').textContent=n+' of 12';
+    });
+  }
 }
-$('#authForm').addEventListener('submit',e=>{
-  e.preventDefault();
+function errMsg(e){
+  const c=(e&&e.code)||'';
+  if(c.includes('wrong-password')||c.includes('invalid-credential'))return 'Wrong email or password. Please try again.';
+  if(c.includes('user-not-found'))return 'No account with this email yet — create one.';
+  if(c.includes('email-already-in-use'))return 'This email already has an account — sign in instead.';
+  if(c.includes('weak-password'))return 'Password needs at least 6 characters.';
+  if(c.includes('invalid-email'))return 'Please enter a valid email address.';
+  if(c.includes('popup-closed'))return 'Google sign-in was closed before finishing.';
+  if(c.includes('unauthorized-domain'))return 'Sign-in is not enabled on this address yet.';
+  return 'Something went wrong. Please try again.';
+}
+let busy=false;
+$('#authForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
   const email=$('#email').value.trim(),pass=$('#password').value,name=$('#name').value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast('Please enter a valid email address.');
-  if(pass.length<4)return toast('Password needs at least 4 characters for this preview.');
+  if(pass.length<6)return toast('Password needs at least 6 characters.');
   if(mode==='up'&&!name)return toast('Tell us your name so the house can greet you properly.');
-  signIn(name,email);
+  if(!await init())return;
+  busy=true;$('#ctaBtn').textContent='Please wait…';
+  try{
+    await fb.setPersistence(auth,$('#remember').checked?fb.browserLocalPersistence:fb.browserSessionPersistence);
+    if(mode==='up'){
+      const cred=await fb.createUserWithEmailAndPassword(auth,email,pass);
+      await fb.updateProfile(cred.user,{displayName:name});
+      await ensureProfile(cred.user,{name,phone:$('#phone').value.trim(),offersOptIn:$('#offersOptIn').checked});
+      toast('Welcome to 12STORIES, '+name.split(' ')[0]+'. Your member account is ready.');
+    }else{
+      await fb.signInWithEmailAndPassword(auth,email,pass);
+      toast('Welcome back to 12STORIES.');
+    }
+  }catch(err){toast(errMsg(err))}
+  busy=false;$('#ctaBtn').textContent=mode==='in'?'Sign In':'Create Account';
 });
-$('#googleBtn').onclick=()=>signIn('Guest','guest@12stories.in');
-$('#signOut').onclick=()=>{document.body.classList.remove('signedIn');try{localStorage.removeItem('12stories-demo-user')}catch{}setLit(true);window.scrollTo({top:0,behavior:'smooth'});toast('Signed out. The lamp stays on for you.')};
-
-/* Restore demo session */
-try{const u=JSON.parse(localStorage.getItem('12stories-demo-user'));if(u&&u.email)signIn(u.name,u.email)}catch{}
+$('#googleBtn').onclick=async()=>{
+  if(!await init())return;
+  try{await fb.signInWithPopup(auth,new fb.GoogleAuthProvider());toast('Welcome to 12STORIES.')}
+  catch(err){toast(errMsg(err))}
+};
+$('#forgot').onclick=async e=>{
+  e.preventDefault();
+  const email=$('#email').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast('Enter your email above, then tap Forgot password.');
+  if(!await init())return;
+  try{await fb.sendPasswordResetEmail(auth,email);toast('Password reset link sent to '+email)}
+  catch(err){toast(errMsg(err))}
+};
+$('#signOut').onclick=async()=>{
+  if(auth)await fb.signOut(auth);
+  document.body.classList.remove('signedIn');
+  if(window.setLit)setLit(true);
+  window.scrollTo({top:0,behavior:'smooth'});toast('Signed out. The lamp stays on for you.');
+};
+$('#editProfile').onclick=async()=>{
+  if(!auth||!auth.currentUser)return;
+  const name=prompt('Your name',$('#profName').textContent);if(name===null)return;
+  const phone=prompt('Phone (optional)','');if(phone===null)return;
+  try{await ensureProfile(auth.currentUser,{name:name.trim(),phone:phone.trim()});await showDash(auth.currentUser);toast('Profile updated.')}
+  catch(err){toast(errMsg(err))}
+};
+init();
 </script></body></html>

@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.email == 'devanshudeora077@gmail.com'; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Member profile: own read/write only. passportAccess can never be self-set:
+    // create must be false; update cannot change it. Only admin may set it.
+    match /members/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && request.resource.data.passportAccess == false
+        && request.resource.data.tier == 'Member'
+        && request.resource.data.email == request.auth.token.email;
+      allow update: if isAdmin()
+        || (isOwner(uid)
+            && request.resource.data.passportAccess == resource.data.passportAccess
+            && request.resource.data.tier == resource.data.tier
+            && request.resource.data.email == resource.data.email)
+        // Redemption batch exception: flip false->true only together with a
+        // token doc (hash named in passportTokenHash) redeemed by this uid.
+        || (isOwner(uid)
+            && resource.data.passportAccess == false
+            && request.resource.data.passportAccess == true
+            && request.resource.data.passportTokenHash is string
+            && getAfter(/databases/$(database)/documents/passportTokens/$(request.resource.data.passportTokenHash)).data.redeemed == true
+            && getAfter(/databases/$(database)/documents/passportTokens/$(request.resource.data.passportTokenHash)).data.redeemedBy == uid);
+      allow delete: if isAdmin();
+    }
+
+    // Owner-issued one-time Passport QR tokens.
+    // Doc ID = SHA-256 hash of the random token in the QR (raw token never stored).
+    // Fields: buyerEmail, stampsTotal (14), redeemed (bool), redeemedBy (uid|null),
+    //         createdAt, expiresAt. Only admin creates/reads/lists.
+    // A signed-in buyer may redeem exactly once, in one batch that also flips
+    // their own passportAccess to true (validated with getAfter on both docs).
+    match /passportTokens/{tokenHash} {
+      allow read: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (signedIn()
+            && resource.data.redeemed == false
+            && request.resource.data.redeemed == true
+            && request.resource.data.redeemedBy == request.auth.uid
+            && request.resource.data.buyerEmail == resource.data.buyerEmail
+            && (resource.data.buyerEmail == '' || resource.data.buyerEmail == request.auth.token.email)
+            && request.time < resource.data.expiresAt
+            && getAfter(/databases/$(database)/documents/members/$(request.auth.uid)).data.passportAccess == true);
+    }
+    // Member-side flip only via redemption-batch exception in members rule
+    // (passportTokenHash must point at a token redeemed by same uid, same batch).
+    // Test in Rules Playground before launch; fallback = admin manual grant.
+    // Personal passport (holders only): state.stamps set by admin after stays;
+    // chapter memory images uploaded by holder. Real-time via onSnapshot.
+    match /members/{uid}/passport/state {
+      allow read: if isAdmin() || (isOwner(uid)
+        && get(/databases/$(database)/documents/members/$(uid)).data.passportAccess == true);
+      allow write: if isAdmin();
+    }
+    match /members/{uid}/chapters/{chapter} {
+      allow read: if isAdmin() || (isOwner(uid)
+        && get(/databases/$(database)/documents/members/$(uid)).data.passportAccess == true);
+      allow create, update: if isAdmin() || (isOwner(uid)
+        && get(/databases/$(database)/documents/members/$(uid)).data.passportAccess == true
+        && request.resource.data.image is string
+        && request.resource.data.image.size() < 700000);
+      allow delete: if isAdmin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
