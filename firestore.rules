@@ -44,6 +44,7 @@ service cloud.firestore {
             && request.resource.data.redeemed == true
             && request.resource.data.redeemedBy == request.auth.uid
             && request.resource.data.buyerEmail == resource.data.buyerEmail
+            && (resource.data.buyerEmail == '' || resource.data.buyerEmail == request.auth.token.email)
             && request.time < resource.data.expiresAt
             && getAfter(/databases/$(database)/documents/members/$(request.auth.uid)).data.passportAccess == true);
     }

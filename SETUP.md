@@ -37,3 +37,13 @@ Firebase project. Generic subagent cannot operate live browser / sign in.
 - Stamps live only on the separate buyers' passport page, granted by owner.
 - Validate batch rules in Playground before selling; fallback = owner manually
   flips passportAccess in console after payment (always works).
+
+## Security tests required before merge (two test accounts A/B)
+1. A claims test token -> passportAccess true, entry appears, stamps sync live.
+2. B (non-holder): no passport entry in dashboard; direct read of
+   members/A/passport/state and members/A/chapters/1 -> PERMISSION_DENIED.
+3. B tries same QR token -> denied (already redeemed + buyerEmail bound).
+4. B tries setting own passportAccess=true in console/rules playground -> denied.
+5. Unauthenticated read of members/passportTokens -> denied; no list/query allowed
+   (rules grant get only via owner/admin paths, no collection list for members).
+6. Delete test users/docs/tokens after.
