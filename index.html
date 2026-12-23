@@ -800,7 +800,7 @@ html,body{overflow-x:hidden;max-width:100%}@media(max-width:640px){#lift{right:8
 <script src="assets/assets-23.js"></script>
 <script src="assets/assets-24.js"></script>
 <script src="assets/airbnb-logos.js"></script>
-<script src="assets/collection-logos.js"></script>
+<script src="assets/collection-logos.js?v=20261223cat8"></script>
 <script>window.__MAP={"calm-cover-201.jpg": 0, "calm-cover-202.jpg": 1, "calm-cover-203.jpg": 2, "calm-cover-204.jpg": 3, "calm-cover-205.jpg": 4, "calm-cover-206.jpg": 5, "calm-cover-207.jpg": 6, "calm-cover-208.jpg": 7, "flat4-bathroom-dark-moon.jpg": 8, "flat4-bathroom-light.jpg": 9, "flat4-black-balcony-panel.jpg": 10, "flat4-black-bathroom-panel.jpg": 11, "flat4-black-dining-panel.jpg": 12, "flat4-black-kitchenette-panel.jpg": 13, "flat4-emerald-balcony-panel.jpg": 14, "flat4-emerald-dining-panel.jpg": 15, "flat4-emerald-forest-wide.jpg": 16, "flat4-emerald-kitchenette-panel.jpg": 17, "flat4-emerald-welcome-lily.jpg": 18, "flat4-emerald-wide-variant.jpg": 19, "flat4-emerald-wide.jpg": 20, "flat4-gul-cover.jpg": 21, "flat4-kitchenette-door.jpg": 22, "flat4-maroon-welcome.jpg": 23, "flat4-navy-balcony-panel.jpg": 24, "flat4-navy-bedroom-armchair.jpg": 25, "flat4-navy-dining-panel.jpg": 26, "flat4-navy-kitchenette.jpg": 27, "flat4-navy-moon-wide.jpg": 28, "flat4-navy-reverse-wardrobe.jpg": 29, "flat4-navy-welcome-hydrangea.jpg": 30, "flat4-navy-welcome-plant.jpg": 31, "flat4-navy-welcome-white.jpg": 32, "flat4-raaz-cover.jpg": 33, "sig-101-bedroom.jpg": 34, "sig-101-living.jpg": 35, "sig-101-screen.jpg": 36, "sig-102-bedroom.jpg": 37, "sig-102-living.jpg": 38, "sig-102-screen.jpg": 39, "sig-103-bedroom.jpg": 40, "sig-103-living.jpg": 41, "sig-103-screen.jpg": 42, "sig-104-bedroom.jpg": 43, "sig-104-living.jpg": 44, "sig-104-screen.jpg": 45, "sig-105-bedroom.jpg": 46, "sig-105-living.jpg": 47, "sig-105-screen.jpg": 48, "sig-106-bedroom.jpg": 49, "sig-106-living.jpg": 50, "sig-106-screen.jpg": 51, "sig-107-bedroom.jpg": 52, "sig-107-living.jpg": 53, "sig-107-screen.jpg": 54, "sig-108-bedroom.jpg": 55, "sig-108-living.jpg": 56, "sig-108-screen.jpg": 57, "studio-cafe.jpg": 58, "studio-day.jpg": 59, "studio-kitchen.jpg": 60, "studio-night.jpg": 61, "studio-wide.jpg": 62};window.__M=function(k){return window.__A[window.__MAP[k]]};(function(){document.querySelectorAll("*").forEach(function(el){for(var k=0;k<el.attributes.length;k++){var a=el.attributes[k];var m=a.value.match(/^__ASSET_(\d+)__$/);if(m){a.value=window.__A[+m[1]];}}});document.querySelectorAll('script[type="application/ld+json"]').forEach(function(x){x.textContent=x.textContent.replace(/__ASSET_(\d+)__/g,function(_,i){return window.__A[+i]})})})();</script>
 <script>
 const WA='https://wa.me/919599474791?text='; /* booking WhatsApp per owner */
@@ -1031,8 +1031,8 @@ function loadCollection(f){
  const coll=f===2?'opera':f===4?'winter':null; if(!coll)return;
  if(__colLoaded[coll]){applyCollection(f);return}
  __colLoaded[coll]=1;
- const s=document.createElement('script');s.src='assets/collection-'+coll+'-photos.js';
- s.onload=()=>{applyCollection(f);if(cur===f&&document.body.dataset.view==='floorView')renderFloor(f)};
+ const s=document.createElement('script');s.src='assets/collection-'+coll+'-photos.js?v=20261223cat8';
+ s.onload=()=>{applyCollection(f);if(cur===f&&document.body.dataset.view==='floorView')renderFloor(f);else if(document.body.dataset.view==='roomView'&&window.__curRoom&&window.__curRoom.f===f)renderRoom(f,window.__curRoom.i)};
  document.head.appendChild(s);
 }
 function applyCollection(f){
@@ -1293,7 +1293,7 @@ function initReviews(){
   window.addEventListener('pointermove',move);window.addEventListener('pointerup',up)});
  paint();
 }
-function renderRoom(f,i){const r=FLOORS[f].rooms[i];
+function renderRoom(f,i){window.__curRoom={f:f,i:i};const r=FLOORS[f].rooms[i];
  document.querySelectorAll('#floorView video').forEach(v=>{if(!v.paused)v.pause()});
  const pro=f>=1;
  const heroSrc=pro&&r.photos&&r.photos[0]?r.photos[0]:r.cover;
