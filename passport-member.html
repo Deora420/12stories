@@ -348,7 +348,7 @@ b.onclick=function(ev){ev.stopPropagation();started=true;if(on){a.pause();on=fal
 })();
 </script>
 
-<script>window.__12S_FIREBASE_CONFIG__ = {apiKey:'AIzaSyAG_haJczqIi-Qbc-9qiNMnsKNeOTbac4Y',authDomain:'stories-members.firebaseapp.com',projectId:'stories-members',storageBucket:'stories-members.firebasestorage.app',messagingSenderId:'659390912378',appId:'1:659390912378:web:957dd8c05145032e18a8c3'}; /* __FIREBASE_CONFIG__ */</script>
+<script>window.__12S_FIREBASE_CONFIG__ = {apiKey:'AIzaSyAG_haJczqIi-Qbc-9qiNMnsKNeOTbac4Y',authDomain:'stories-members.firebaseapp.com',projectId:'stories-members',storageBucket:'stories-members.firebasestorage.app',messagingSenderId:'659390912378',appId:'1:659390912378:web:957dd8c05145032e18a8c3'}; /* __FIREBASE_CONFIG__ */window.__12S_SHEET_SYNC_URL__='https://script.google.com/macros/s/AKfycbxBoe0ANpsLBfDzDWRB73iK38yMaXR1ydAyNSBL6nCtSmBjG-xKHgqGGw9jKLWZekol/exec';</script>
 <script type="module">
 const statusEl=document.getElementById('passportStatus');
 const grid=document.getElementById('chapterGrid');
@@ -379,7 +379,7 @@ else{
       const batch=fsM.writeBatch(db);
       batch.update(fsM.doc(db,'passportTokens',hash),{redeemed:true,redeemedBy:user.uid,redeemedAt:fsM.serverTimestamp()});
       batch.update(memberRef,{passportAccess:true,passportTokenHash:hash});
-      await batch.commit();
+      await batch.commit();try{const idToken=await user.getIdToken();await fetch(window.__12S_SHEET_SYNC_URL__,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({idToken})});}catch(e){}
       history.replaceState({},'',location.pathname);
       statusEl.textContent='Welcome to your Story Passport. It is now added to your account.';
     }catch(e){statusEl.textContent='This QR could not be claimed — it may already be used, expired, or issued to another buyer. WhatsApp us and we will help.'}
