@@ -434,10 +434,10 @@ $('bookForm').addEventListener('submit',e=>{
 });
 // curved sidebar selector synced to hidden select
 (function(){const sel=$('prop'),list=$('propGrid'),pill=$('propPill'),scroll=$('propScroll');
- const icons=['Kh','Su','301','302','303','304','305','306','307','308','309','401'];
  [...sel.options].forEach((o,i)=>{const[name,loc,kind]=o.value.split('|');const b=document.createElement('button');
+  const parts=name.trim().split(/\s+/),room=/^\d+$/.test(parts[parts.length-1])?parts.pop():'',label=parts.join(' '),icon=room||label.slice(0,2);
   b.type='button';b.className='propRow';b.setAttribute('role','radio');
-  b.innerHTML='<span class="ic">'+icons[i]+'</span><span class="tx"><b>'+name+'</b><small>'+loc.split(' · ')[0]+'</small></span>'+
+  b.innerHTML='<span class="ic">'+icon+'</span><span class="tx"><b>'+label+'</b><small>'+loc.split(' · ')[0]+'</small></span>'+
    '<span class="pr" data-kind="'+kind+'"></span>';
   b.onclick=()=>{sel.value=o.value;syncCards(true);sel.dispatchEvent(new Event('input',{bubbles:true}))};list.appendChild(b)});
  function syncCards(scrollIt){const rows=[...list.querySelectorAll('.propRow')];let idx=0;
@@ -448,7 +448,7 @@ $('bookForm').addEventListener('submit',e=>{
   const nightOnly=/Khwaab|Sukoon/.test(prop().name);$('segHour').disabled=nightOnly;
   $('hourNote').textContent=nightOnly?'Khwaab & Sukoon are night stays only — hourly is not available here.':'Hourly ₹499/hr available on this Sector 52 studio.';
   if(nightOnly&&hourly)$('segNight').click()}
- window.refreshRates=()=>{const d=new Date(($('cin').value||iso(today))+'T00:00');list.querySelectorAll('.pr').forEach((el,i)=>{el.innerHTML='₹'+rateFor(el.dataset.kind,d).toLocaleString('en-IN')+'<i>'+(i>=2?'/ night · ₹499/hr':'/ night only')+'</i>'})};refreshRates();
+ window.refreshRates=()=>{const d=new Date(($('cin').value||iso(today))+'T00:00');list.querySelectorAll('.pr').forEach((el,i)=>{el.innerHTML='₹'+rateFor(el.dataset.kind,d).toLocaleString('en-IN')+'<i>'+(el.dataset.kind==='studio'?'/ night · ₹499/hr':'/ night only')+'</i>'})};refreshRates();
   window.syncCards=syncCards;sel.addEventListener('input',()=>syncCards(false));
  requestAnimationFrame(()=>syncCards(false));window.addEventListener('resize',()=>syncCards(false));
 })();
