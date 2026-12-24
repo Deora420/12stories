@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-F3VK4M8KFQ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3VK4M8KFQ');</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reserve — 12STORIES | Every Stay Has a Story</title>
-<meta name="description" content="Reserve Khwaab, Sukoon, The Opera Collection (Sector 51) or The Winter Collection (Sector 52). Sector 52 studios hourly ₹499/hr (Khwaab & Sukoon night only), decor available, Story Passport for exclusive members.">
+<meta name="description" content="Reserve Khwaab, Sukoon, The Opera Collection (Sector 51) or The Winter Collection (Sector 52). Winter Collection few hours (6 ghante se kam) ₹1,500–₹1,600 + ₹200 cleaning, decor ke saath ₹7,499 on Sukoon/Khwaab/Opera, Story Passport for exclusive members.">
 <meta name="theme-color" content="#04120d">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -239,7 +239,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <main class="wrap">
  <div class="head"><div class="eyebrow">Reservations</div>
  <h1>Begin your <em>story.</em></h1>
- <p>Starting @ ₹4,300 peak · ₹2,800 normal · Sector 52 studios hourly ₹499/hr (Khwaab & Sukoon night only) · Decor available · Call / WhatsApp <a href="tel:+919599474791" style="color:var(--gold2)">+91 95994 74791</a></p></div>
+ <p>Sukoon, Khwaab &amp; The Opera Collection (8 homes, Naghma Coming Soon) ₹3,499/night, decor ke saath ₹7,499 · The Winter Collection ₹2,800/night, few hours ₹1,500–₹1,600 + ₹200 cleaning · Call / WhatsApp <a href="tel:+919599474791" style="color:var(--gold2)">+91 95994 74791</a></p></div>
 
  <section class="panel" aria-label="Booking form">
   <div class="phead"><div class="ttl">12STORIES <span>RESERVE</span></div>
@@ -279,7 +279,7 @@ html,body{overflow-x:hidden;max-width:100%}
     <div class="err" id="err"></div>
     <div class="seg" role="tablist">
      <button type="button" id="segNight" class="on">Night Stay</button>
-     <button type="button" id="segHour">Hourly · ₹499/hr</button>
+     <button type="button" id="segHour">Few Hours · ₹1,500+</button>
     </div>
     <div class="f"><label for="name">Full Name</label><input id="name" autocomplete="name" placeholder="Your name"></div>
     <div class="f"><label for="phone">Phone / WhatsApp</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="+91 "></div>
@@ -293,6 +293,7 @@ html,body{overflow-x:hidden;max-width:100%}
      <option value="Junoon 402|Sector 51 · Gurugram|opera">Junoon 402 — Sector 51 · The Opera Collection</option>
      <option value="Qaraar 406|Sector 51 · Gurugram|opera">Qaraar 406 — Sector 51 · The Opera Collection</option>
      <option value="Ishq 407|Sector 51 · Gurugram|opera">Ishq 407 — Sector 51 · The Opera Collection</option>
+     <option value="Naghma|Sector 51 · Gurugram|opera">Naghma — Sector 51 · The Opera Collection · Coming Soon</option>
      <option value="Noor 301|Sector 52 · Gurugram|studio">Noor 301 — Sector 52 Studio</option>
      <option value="Meher 302|Sector 52 · Gurugram|studio">Meher 302 — Sector 52 Studio</option>
      <option value="Gul 303|Sector 52 · Gurugram|studio">Gul 303 — Sector 52 Studio</option>
@@ -304,7 +305,7 @@ html,body{overflow-x:hidden;max-width:100%}
      <option value="Raabta 309|Sector 52 · Gurugram|studio">Raabta 309 — Sector 52 Studio</option>
      <option value="Raaz 401|Sector 52 · Gurugram|studio">Raaz 401 — Sector 52 Studio</option>
     </select><div class="propPanel"><div class="propScroll" id="propScroll"><div class="propList" id="propGrid" role="radiogroup" aria-label="Choose property"><div class="propPill" id="propPill"></div></div></div><div class="propFade"></div></div></div>
-    <p class="hourNote" id="hourNote">Hourly ₹499/hr available on Sector 52 studios only. Khwaab &amp; Sukoon are night stays.</p>
+    <p class="hourNote" id="hourNote">Few hours (6 ghante se kam) ₹1,500–₹1,600 + ₹200 cleaning — Winter Collection (Sector 52) studios only.</p>
     <div class="two" id="nightDates">
      <div class="f"><label for="cin">Check-in</label><input id="cin" type="date"></div>
      <div class="f"><label for="cout">Check-out</label><input id="cout" type="date"></div>
@@ -312,13 +313,13 @@ html,body{overflow-x:hidden;max-width:100%}
     <div class="cal" id="cal"><div class="calHead"><button type="button" class="calNav" id="calPrev" aria-label="Previous month">‹</button><b id="calTitle"></b><button type="button" class="calNav" id="calNext" aria-label="Next month">›</button></div><div class="calGrid" id="calGrid"></div><p class="calNote" id="calNote"></p></div>
     <div class="two" id="hourDates" style="display:none">
      <div class="f"><label for="hdate">Date</label><input id="hdate" type="date"></div>
-     <div class="f"><label for="hours">Hours</label><select id="hours"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>12</option></select></div>
+     <div class="f"><label for="hours">Hours (under 6)</label><select id="hours"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div>
     </div>
     <div class="two">
-     <div class="f"><label for="guests">Guests</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+     <div class="f"><label for="guests">Guests</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
      <div class="f"><label for="occ">Occasion</label><select id="occ"><option>Just a stay</option><option>Birthday</option><option>Anniversary</option><option>Proposal</option><option>Bride-to-be</option><option>Date night</option><option>Work / Shoot</option></select></div>
     </div>
-    <label class="check"><input type="checkbox" id="decor"><span><b>Add custom decor</b><span>Proposal, birthday, bride-to-be, date night — styled by our team. From ₹4,000, confirmed on WhatsApp.</span></span></label>
+    <label class="check"><input type="checkbox" id="decor"><span><b>Add custom decor</b><span>Proposal, birthday, bride-to-be, date night — styled by our team. Sukoon, Khwaab &amp; Opera par decor ke saath total ₹7,499/night, confirmed on WhatsApp.</span></span></label>
 
     <div class="passport">
      <div class="eyebrow">Exclusive Members Only</div>
@@ -340,7 +341,8 @@ html,body{overflow-x:hidden;max-width:100%}
      <button class="ghost" type="button" id="promoBtn" style="margin:0">Apply</button>
     </div>
     <p class="hourNote" id="promoNote">Have a promo code? Apply it here — discount is approved and confirmed on WhatsApp before payment.</p>
-    <div class="sum"><span>Estimated Total</span><span><b id="total">₹3,999</b><small id="taxNote">incl. 5% GST · final on WhatsApp</small></span></div>
+    <p class="hourNote">Check-in 2 PM · Check-out 10 AM · Half payment pehle, tabhi date lock hoti hai.<br>Extra guest (2 ke baad) ₹750/guest — Sukoon, Khwaab &amp; Opera (max 6). Winter mein extra staying guest nahi, short visitor ₹500.</p>
+    <div class="sum"><span>Estimated Total</span><span><b id="total">₹3,499</b><small id="taxNote">incl. 5% GST · final on WhatsApp</small></span></div>
     <button class="cta" type="submit">Reserve Now →</button>
     <a class="backLink" href="./">← Back to Stays</a>
    </form>
@@ -362,17 +364,17 @@ const $=id=>document.getElementById(id), fmt=n=>'₹'+n.toLocaleString('en-IN');
 const _room=new URLSearchParams(location.search).get('room');if(_room){const sel=document.querySelector('select');if(sel)[...sel.options].forEach(o=>{if(_room.toLowerCase().includes(o.text.split(' ')[0].toLowerCase())||o.text.toLowerCase().includes(_room.split(' ')[0].toLowerCase()))sel.value=o.value})}
 let hourly=false, passportEligible=false;
 const today=new Date(), iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const isPeak=d=>{const m=d.getMonth(),day=d.getDate();return (m===11&&day>=20)||(m===0&&day===1)};
-const rateFor=(kind,d)=>kind==='opera'?3499:(isPeak(d)?(kind==='home'?5500:4300):(kind==='home'?4000:2800));
-const decorRate=()=>isPeak(new Date($('cin').value+'T00:00'))?5500:4000;
+const rateFor=kind=>kind==='studio'?2800:3499;
+const decorRate=()=>4000; /* 3499+4000=7499 decor total on Sukoon/Khwaab/Opera */
+const extraGuestAmt=()=>{const p=prop(),g=+$('guests').value;if(g<=2)return 0;return p.kind==='studio'?500*(g-2):750*(g-2)*(hourly?1:nights())};
 ['cin','cout','hdate'].forEach(id=>$(id).min=iso(today));
 $('cin').value=iso(today); $('hdate').value=iso(today);
 const tom=new Date(today); tom.setDate(tom.getDate()+1); $('cout').value=iso(tom);
-function prop(){const[a,b,c]=$('prop').value.split('|');const d=new Date(($('cin').value||iso(today))+'T00:00');return{name:a,loc:b,kind:c,rate:rateFor(c,d),peak:isPeak(d)}}
+function prop(){const[a,b,c]=$('prop').value.split('|');const d=new Date(($('cin').value||iso(today))+'T00:00');return{name:a,loc:b,kind:c,rate:rateFor(c)}}
 function nights(){const a=new Date($('cin').value),b=new Date($('cout').value);return Math.max(1,Math.round((b-a)/864e5)||1)}
-function stayTotal(){const p=prop();let t=0;const d=new Date($('cin').value+'T00:00');for(let i=0;i<nights();i++){t+=rateFor(p.kind,d);d.setDate(d.getDate()+1)}return t}
-function subtotal(){let t=hourly?499*+$('hours').value:stayTotal();
- if($('decor').checked)t+=decorRate(); return t}
+function stayTotal(){const p=prop();let t=0;const d=new Date($('cin').value+'T00:00');for(let i=0;i<nights();i++){t+=rateFor(p.kind);d.setDate(d.getDate()+1)}return t}
+function subtotal(){let t=hourly?1800:stayTotal(); /* few hours 1600 + 200 cleaning estimate, final 1500-1600+200 on WhatsApp */
+ t+=extraGuestAmt(); if($('decor').checked&&!hourly)t+=decorRate(); return t}
 function taxAmt(){return Math.round(subtotal()*0.05)}
 function total(){return subtotal()+taxAmt()+($('addPassport').checked?39999:0)}
 function niceDate(v){if(!v)return'—';return new Date(v+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
@@ -383,14 +385,14 @@ function update(){
  if(hourly){$('pIn').textContent=niceDate($('hdate').value);$('pOutL').textContent='Duration';$('pOut').textContent=$('hours').value+' hrs'}
  else{$('pIn').textContent=niceDate($('cin').value);$('pOutL').textContent='Check-out';$('pOut').textContent=niceDate($('cout').value)}
  $('total').textContent=fmt(total()); $('taxNote').textContent='incl. 5% GST '+fmt(taxAmt())+' · final on WhatsApp';
- let s=p.name+' · '+p.loc+'<br>'+(hourly?niceDate($('hdate').value)+' · '+$('hours').value+' hours @ ₹499/hr':niceDate($('cin').value)+' → '+niceDate($('cout').value)+' · '+nights()+' night'+(nights()>1?'s':''))+
- (!hourly?'<br>'+fmt(p.rate)+' / night'+(p.peak?' · Peak season':''):'')+'<br>'+$('guests').value+' guest(s) · '+$('occ').value+($('decor').checked?'<br>Custom decor added':'')+
+ let s=p.name+' · '+p.loc+'<br>'+(hourly?niceDate($('hdate').value)+' · '+$('hours').value+' hours few-hours ₹1,500–₹1,600 + ₹200 cleaning':niceDate($('cin').value)+' → '+niceDate($('cout').value)+' · '+nights()+' night'+(nights()>1?'s':''))+
+ (!hourly?'<br>'+fmt(p.rate)+' / night'+(p.name==='Naghma'?' · Coming Soon':''):'')+'<br>'+$('guests').value+' guest(s) · '+$('occ').value+($('decor').checked?'<br>Custom decor added':'')+
  ($('addPassport').checked?'<br>Story Passport ₹39,999 (eligibility approval)':'')+($('promo').value.trim()?'<br>Promo code: '+$('promo').value.trim().toUpperCase()+' (approval on WhatsApp)':'')+'<br>Subtotal '+fmt(subtotal())+' + 5% GST '+fmt(taxAmt())+'<br>Estimated total: <b style="color:var(--gold2)">'+fmt(total())+'</b>';
  $('pSummary').innerHTML=s;
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',update));
 $('segNight').onclick=()=>{hourly=false;$('segNight').classList.add('on');$('segHour').classList.remove('on');$('nightDates').style.display='grid';$('hourDates').style.display='none';$('cal').style.display='block';update()};
-$('segHour').onclick=()=>{if(/Khwaab|Sukoon/.test(prop().name))return;hourly=true;$('segHour').classList.add('on');$('segNight').classList.remove('on');$('nightDates').style.display='none';$('hourDates').style.display='grid';$('cal').style.display='none';update()};
+$('segHour').onclick=()=>{if(prop().kind!=='studio')return;hourly=true;$('segHour').classList.add('on');$('segNight').classList.remove('on');$('nightDates').style.display='none';$('hourDates').style.display='grid';$('cal').style.display='none';update()};
 $('flipBtn').onclick=()=>{const f=$('pass').classList.toggle('flipped');$('flipBtn').textContent=f?'Show Pass':'View Summary'};
 $('eligBtn').onclick=()=>$('elig').classList.toggle('open');
 $('eligGo').onclick=()=>{
@@ -411,6 +413,7 @@ $('bookForm').addEventListener('submit',e=>{
  const name=$('name').value.trim(), phone=$('phone').value.replace(/\D/g,'');
  const err=$('err');
  if(name.length<2||phone.length<10){err.textContent='Please add your name and a valid WhatsApp number so we can confirm.';err.classList.add('open');return}
+ if(prop().name==='Naghma'){err.textContent='Naghma is Coming Soon — abhi booking nahi, WhatsApp par enquiry karo.';err.classList.add('open');return}
  if(!hourly&&new Date($('cout').value)<=new Date($('cin').value)){err.textContent='Check-out must be after check-in.';err.classList.add('open');return}
  err.classList.remove('open');
  const ref='12S-'+Math.random().toString(36).slice(2,6).toUpperCase();
@@ -419,8 +422,8 @@ $('bookForm').addEventListener('submit',e=>{
  const p=prop();
  const lines=['Hello 12STORIES, I want to reserve.','Ref: '+ref,'Name: '+name,'Phone: '+$('phone').value.trim(),
   'Property: '+p.name+' ('+p.loc+')',
-  hourly?'Hourly: '+$('hdate').value+', '+$('hours').value+' hours @ ₹499/hr':'Check-in: '+$('cin').value+' · Check-out: '+$('cout').value+' ('+nights()+' night'+(nights()>1?'s':'')+')',
-  'Guests: '+$('guests').value,'Occasion: '+$('occ').value,
+  hourly?'Few hours: '+$('hdate').value+', '+$('hours').value+' hours (₹1,500-1,600 + ₹200 cleaning)':'Check-in: '+$('cin').value+' · Check-out: '+$('cout').value+' ('+nights()+' night'+(nights()>1?'s':'')+')',
+  'Guests: '+$('guests').value+(extraGuestAmt()?' (extra guest/visitor '+fmt(extraGuestAmt())+')':''),'Check-in 2 PM · Check-out 10 AM · Half payment first to lock date','Occasion: '+$('occ').value,
   $('decor').checked?'Add custom decor: Yes':'',
   $('addPassport').checked?'Add Story Passport ₹39,999: Yes, please check my eligibility':'',
   $('promo').value.trim()?'Promo code: '+$('promo').value.trim().toUpperCase()+' (please approve discount)':'','Subtotal: '+fmt(subtotal())+' + 5% GST: '+fmt(taxAmt()),'Estimated total (incl. taxes): '+fmt(total())].filter(Boolean).join('\n');
@@ -445,10 +448,10 @@ $('bookForm').addEventListener('submit',e=>{
   const row=rows[idx];if(row){pill.style.height=row.offsetHeight+'px';
    pill.style.transform='translateY('+(idx*(row.offsetHeight+4))+'px)';
    if(scrollIt)row.scrollIntoView({block:'nearest',behavior:'smooth'})}
-  const nightOnly=/Khwaab|Sukoon/.test(prop().name);$('segHour').disabled=nightOnly;
-  $('hourNote').textContent=nightOnly?'Khwaab & Sukoon are night stays only — hourly is not available here.':'Hourly ₹499/hr available on this Sector 52 studio.';
+  const nightOnly=prop().kind!=='studio';$('segHour').disabled=nightOnly;
+  $('hourNote').textContent=prop().name==='Naghma'?'Naghma — Coming Soon. ₹3,499/night jab open hogi, abhi enquiry WhatsApp par.':nightOnly?'Few hours sirf Winter Collection (Sector 52) studios par hai — ye night stay hai.':'Few hours (6 ghante se kam) ₹1,500–₹1,600 + ₹200 cleaning on this Winter studio.';
   if(nightOnly&&hourly)$('segNight').click()}
- window.refreshRates=()=>{const d=new Date(($('cin').value||iso(today))+'T00:00');list.querySelectorAll('.pr').forEach((el,i)=>{el.innerHTML='₹'+rateFor(el.dataset.kind,d).toLocaleString('en-IN')+'<i>'+(el.dataset.kind==='studio'?'/ night · ₹499/hr':'/ night only')+'</i>'})};refreshRates();
+ window.refreshRates=()=>{const d=new Date(($('cin').value||iso(today))+'T00:00');list.querySelectorAll('.pr').forEach((el,i)=>{el.innerHTML='₹'+rateFor(el.dataset.kind).toLocaleString('en-IN')+'<i>'+(el.dataset.kind==='studio'?'/ night · few hrs ₹1,500+':'/ night')+'</i>'})};refreshRates();
   window.syncCards=syncCards;sel.addEventListener('input',()=>syncCards(false));
  requestAnimationFrame(()=>syncCards(false));window.addEventListener('resize',()=>syncCards(false));
 })();

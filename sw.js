@@ -1,5 +1,5 @@
 /* 12STORIES service worker v4 — network-first so updates (curtain film, fixes) reach phones immediately */
-const CACHE="12stories-v12";
+const CACHE="12stories-v13";
 const CORE=["./","./index.html","./manifest.webmanifest","./og-image.jpg","./icon-192.png","./icon-512.png","./icon.svg","./icon-maskable.svg","./apple-touch-icon.png","./favicon-32.png","./logo-384.jpg","./building-facade-web.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -282,7 +282,7 @@ html,body{overflow-x:hidden;max-width:100%}
       <div id="passportEntry" hidden style="margin-top:16px"><p class="mini"><b>Story Passport</b> · <span id="passportStamps">0 of 12</span> chapters stamped</p>
       <div class="actions" style="margin-top:10px"><a href="passport-member.html">Open My Passport</a></div></div>
     </section>
-    <section class="panel span6"><div class="eyebrow">Hourly &amp; Decor</div><h3>Short Stays &amp; Occasions</h3><div id="extras"></div></section>
+    <section class="panel span6"><div class="eyebrow">Few Hours &amp; Decor</div><h3>Short Stays &amp; Occasions</h3><div id="extras"></div></section>
     <section class="panel span6"><div class="eyebrow">Past Stories</div><h3>Previous Stays</h3><div id="past"></div></section>
     <section class="panel span8"><div class="eyebrow">Profile</div><h3>Member Profile</h3>
       <div class="profileRow"><div class="avatar" id="avatar">G</div>
@@ -293,7 +293,7 @@ html,body{overflow-x:hidden;max-width:100%}
       <a href="tel:+919599474791">Call +91 95994 74791</a></div>
     </section>
     <section class="panel span4"><div class="eyebrow">Book Again</div><h3>Your Next Story</h3>
-      <p class="mini">Stays starting <b>₹2,800</b> · Hourly <b>₹499/hr</b> · Decor available for every occasion.</p>
+      <p class="mini">Stays starting <b>₹2,800</b> · Sukoon, Khwaab &amp; Opera (8 homes, Naghma Coming Soon) <b>₹3,499/night</b>, decor ke saath <b>₹7,499</b> · Winter few hours <b>₹1,500–₹1,600 + ₹200 cleaning</b>.</p>
       <div class="actions" style="margin-top:14px"><a href="./">Explore Stays</a><a href="https://wa.me/919599474791?text=Hi%2012STORIES%2C%20I%20want%20to%20book%20a%20stay">Book on WhatsApp</a></div>
     </section>
   </div>
@@ -425,7 +425,7 @@ async function showDash(user){
   const since=p.memberSince&&p.memberSince.toDate?p.memberSince.toDate().getFullYear():new Date().getFullYear();
   $('#profMeta').textContent=(user.email||'')+' · '+(p.tier||'Member')+' · Member since '+since+(p.phone?' · '+p.phone:'');
   $('#upcoming').innerHTML='<p class="mini">No bookings on this account yet. When you book direct, your stay will appear here.</p><div class="actions" style="margin-top:14px"><a href="booking.html">Book a Stay</a></div>';
-  $('#extras').innerHTML='<p class="mini">Hourly stays and decor are confirmed by our team on WhatsApp. Members get direct-booking priority.</p><div class="actions" style="margin-top:14px"><a href="https://wa.me/919599474791">WhatsApp Concierge</a></div>';
+  $('#extras').innerHTML='<p class="mini">Few-hours Winter stays (₹1,500–₹1,600 + ₹200 cleaning) and decor (Sukoon/Khwaab/Opera total ₹7,499) are confirmed by our team on WhatsApp. Extra guest after 2: ₹750/guest (Winter short visitor ₹500). Check-in 2 PM, check-out 10 AM, half payment first to lock. Members get direct-booking priority.</p><div class="actions" style="margin-top:14px"><a href="https://wa.me/919599474791">WhatsApp Concierge</a></div>';
   $('#past').innerHTML='<p class="mini">No previous stays on this account yet.</p>';
   document.body.classList.add('signedIn');window.scrollTo({top:0,behavior:'smooth'});
   if(!window.__passportSync){
