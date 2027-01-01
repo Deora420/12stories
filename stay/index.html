@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome to 12 Stories</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04120d">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon-32.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@500;700;800&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{--night:#04120d;--green:#062019;--panel:#0b2f24;--gold:#d8b878;--gold2:#e8cd93;--ivory:#f3ead8;--soft:#c3cdc1;
+--serif:"Cormorant Garamond","Amiri","Tiro Devanagari Hindi",Georgia,serif;--sans:Manrope,"Noto Sans Arabic","Noto Sans Devanagari",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:dark;background:var(--night);color:var(--ivory);font:500 16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2{font:700 clamp(36px,8vw,52px)/1.05 var(--serif);font-variant-numeric:lining-nums;text-wrap:balance}
+:lang(ar) :is(h1,h2),:lang(fa) :is(h1,h2),:lang(hi) :is(h1,h2){line-height:1.4;font-size:clamp(32px,7vw,46px)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}[hidden]{display:none!important}
+.in{width:min(100%,1120px);margin-inline:auto;padding-inline:max(18px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#door{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#0c211f,#0a1b17 45%,#04120d 82%)}
+#scene{position:relative;width:min(100vw,max(360px,86vh*.5625));width:min(100vw,max(360px,86svh*.5625));aspect-ratio:9/16;flex:none;transition:transform 1s cubic-bezier(.6,0,.3,1),opacity .45s .55s}
+#scene>img{width:100%;height:100%;-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}
+@media(min-width:560px){#scene>img{-webkit-mask:linear-gradient(#000 84%,#0000),linear-gradient(90deg,#0000,#000 12% 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#000 84%,#0000) intersect,linear-gradient(90deg,#0000,#000 12% 88%,#0000)}}
+#door.go #scene{transform:scale(3.2);opacity:0;transform-origin:50% 79%}
+.win{position:absolute;width:27.4%;height:10.6%;padding:0;border:0;background:none;display:flex;align-items:flex-end}
+.win::before{content:"";position:absolute;inset:-14% -6%;background:radial-gradient(closest-side,#ffc86a80,#ffb54a00);opacity:0;transition:opacity .25s}
+.win:is(:hover,:focus-visible,.on)::before{opacity:1}
+.win b{position:relative;width:100%;min-height:44px;display:grid;place-content:center;text-align:center;font-weight:700;font-size:clamp(15px,4.2vw,18px);line-height:1.15;color:#fff6e2;background:linear-gradient(#0f4334f2,#062019f2);border:1.5px solid var(--gold);border-radius:22px 22px 7px 7px;box-shadow:inset 0 0 0 3px #062019,inset 0 0 0 4px #d8b87855,0 6px 14px #0009;transition:background .2s,color .2s}
+.win:is(:hover,.on) b{background:linear-gradient(#f6e2b0,#d8b878);color:#062019}
+#door.go .win:not(.on){opacity:.15;transition:opacity .3s}
+#hi{position:absolute;left:34.6%;width:31.4%;top:47.5%;height:17%;display:grid;place-content:center;text-align:center;font:700 clamp(23px,6.4vw,31px)/1.1 var(--serif);color:var(--gold2);transition:opacity .35s}
+#ask{position:relative;margin-top:-16px;padding:0 20px 26px;text-align:center;font:700 clamp(25px,6.6vw,32px)/1.3 var(--serif);transition:opacity .3s;min-height:80px}
+#ask small{display:block;font:500 15px/1.5 var(--sans);color:var(--soft)}
+#door.go :is(#ask,#hi){opacity:0}
+</style>
+<section id="door" aria-labelledby="ask">
+  <div id="scene">
+    <img src="img/house.jpg" alt="The 12 Stories building at night with its windows lit" width="1080" height="1920">
+    <div id="hi" aria-hidden="true">Welcome</div>
+    <div id="wins"></div>
+  </div>
+  <p id="ask"><span>Tap your language</span><small dir="auto">Sector 51 and 52, Gurugram</small></p>
+</section>
+
+<main id="app" hidden>
+<style>
+#app{animation:in .6s both}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+header{position:sticky;top:0;z-index:5;background:#04120df2;border-bottom:1px solid #d8b87840}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+header img{height:42px;width:auto}
+#lang{min-height:44px;padding:0 16px;border:1.5px solid var(--gold);border-radius:22px;background:none;display:flex;align-items:center;gap:9px;font-weight:700}
+#lang svg{width:19px;flex:none}
+#stays{background:var(--green);padding-block:34px 48px}
+#stays h1{margin-bottom:8px}#stays .in>p{color:var(--soft);max-width:56ch}
+#cards{display:grid;gap:34px;margin-top:28px}@media(min-width:720px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+.card{display:flex;flex-direction:column}
+.arch{position:relative;border:2px solid #d8b87866;border-bottom:0;border-radius:999px 999px 0 0;padding:8px 8px 0;transition:border-color .25s}
+.roll{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:999px 999px 0 0;aspect-ratio:1/1.08;background:#000}
+.roll::-webkit-scrollbar{display:none}.roll img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:50% 72%;scroll-snap-align:start}
+.nav{position:absolute;bottom:12px;width:44px;height:44px;border:0;border-radius:50%;background:#04120dcc;color:var(--gold2);display:grid;place-content:center}
+.nav svg{width:20px}.nav.p{inset-inline-start:20px}.nav.n{inset-inline-end:20px}
+.sill{flex:1;background:var(--panel);border:2px solid #d8b87866;border-top:0;padding:18px;display:flex;flex-direction:column;gap:16px;transition:border-color .25s,background .25s}
+.card.on :is(.arch,.sill){border-color:var(--gold2)}.card.on .sill{background:#0f4031}
+.top{display:flex;gap:18px;align-items:center}.top img{width:104px;height:132px;object-fit:contain;flex:none}
+.top h3{font:700 27px/1.15 var(--serif)}.top p{color:var(--gold2)}.price{font-weight:800;font-size:38px;line-height:1.15;letter-spacing:-.03em;color:var(--ivory)!important}
+.top small{font-size:15px;color:var(--soft)}
+.sill ul{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15.5px}.sill li::before,#know li::before{content:"";display:inline-block;width:7px;height:7px;rotate:45deg;background:var(--gold);margin-inline-end:10px;vertical-align:2px}
+.pick{margin-top:auto;min-height:52px;border:1.5px solid var(--gold);border-radius:26px;background:none;font-weight:700;color:var(--gold2)}
+.card.on .pick{background:linear-gradient(#f4e3b2,#d8b878);color:var(--green)}
+</style>
+<header><div class="in"><img src="img/logo.webp" alt="12 Stories. Every stay has a story" width="440" height="140"><button id="lang" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg><span id="langname"></span></button></div></header>
+<section id="stays"><div class="in"><h1 data-t="h1"></h1><p data-t="sub"></p><div id="cards"></div></div></section>
+
+<style>
+#plan{background:var(--night);padding-block:44px 52px}#plan h2{margin-bottom:22px}
+#two{display:grid;gap:26px}@media(min-width:820px){#two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}}
+#lift{display:flex;flex-direction:column;border:2px solid var(--gold);border-radius:30px;padding:20px 18px 24px;background:repeating-linear-gradient(90deg,#0c3327 0 3px,#0a2c22 3px 6px);box-shadow:inset 0 0 0 5px #062019,inset 0 0 0 6px #d8b87870}
+#led{flex:1;background:#0b0a05;border:1.5px solid #d8b87899;border-radius:14px;min-height:118px;padding:14px 16px;display:grid;place-content:center;text-align:center;color:#ffcf7a}
+#led b{font-size:42px;line-height:1.1;font-weight:800;letter-spacing:-.03em}#led span{font-size:16px;line-height:1.4}#led b.t{font-size:21px;line-height:1.35;letter-spacing:0}
+#btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+#btns button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700;font-size:15.5px;line-height:1.25;text-align:center}
+#btns i{font:700 36px/1 var(--serif);font-variant-numeric:lining-nums;width:84px;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;color:var(--ivory);background:radial-gradient(circle at 35% 28%,#1d6a52,#0a2f24 70%);border:3px solid var(--gold);box-shadow:inset 0 0 0 4px #062019,inset 0 0 0 5px #d8b87880,0 6px 14px #0008;transition:.2s}
+#btns [aria-pressed=true]{color:var(--gold2)}#btns [aria-pressed=true] i{color:#3a2400;background:radial-gradient(circle at 40% 32%,#fff1c4,#f3bd55 75%);box-shadow:inset 0 0 0 3px #fff3cf80,0 0 30px #ffbf5499}
+#form{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #d8b87838;min-height:68px}
+.row label,.row>span{font-weight:700}.row small{display:block;font-weight:500;font-size:14px;color:var(--soft)}
+.row input{height:46px;width:min(56%,210px);flex:none;border:1.5px solid #d8b87899;border-radius:12px;background:var(--panel);padding:0 12px;font-size:16px}
+.step{display:flex;align-items:center;gap:4px;flex:none}.step button{width:46px;height:46px;border:1.5px solid var(--gold);border-radius:50%;background:none;font-size:22px;line-height:1;color:var(--gold2)}.step button:disabled{opacity:.3;cursor:default}.step output{width:46px;text-align:center;font-weight:800;font-size:21px}
+#sum{margin-top:22px;background:var(--ivory);color:var(--green);border-radius:20px;padding:20px}
+#sum p{line-height:1.45}#s1{font:700 27px/1.2 var(--serif);font-variant-numeric:lining-nums}#s2{font-weight:800;font-size:19px;margin-top:6px}
+#send{display:flex;align-items:center;justify-content:center;gap:11px;min-height:58px;margin-top:16px;padding:8px 18px;border-radius:29px;background:var(--green);color:var(--gold2);font-weight:800;font-size:18px;line-height:1.25;text-decoration:none;text-align:center}#send:hover{background:#0f4334}#send svg{width:26px;flex:none}
+#sum small{display:block;margin-top:12px;font-size:14.5px;line-height:1.5;text-align:center}#sum small b{white-space:nowrap}
+</style>
+<section id="plan"><div class="in"><h2 data-t="h2"></h2><div id="two">
+  <div id="lift"><div id="led" aria-live="polite"></div><div id="btns"></div></div>
+  <div id="form">
+    <div class="row"><label for="date" data-t="inn"></label><input id="date" type="date"></div>
+    <div class="row" id="nrow"><span data-t="nights"></span><div class="step" dir="ltr"><button type="button" data-s="n-" aria-label="−">−</button><output id="n"></output><button type="button" data-s="n+" aria-label="+">+</button></div></div>
+    <div class="row"><span><span data-t="guests"></span><small id="gnote"></small></span><div class="step" dir="ltr"><button type="button" data-s="g-" aria-label="−">−</button><output id="g"></output><button type="button" data-s="g+" aria-label="+">+</button></div></div>
+    <div class="row"><label for="name" data-t="name"></label><input id="name" type="text" autocomplete="name" maxlength="60" dir="auto"></div>
+    <div id="sum"><p id="s1"></p><p id="s2"></p>
+      <a id="send" target="_blank" rel="noopener" href="https://wa.me/919599474791"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.500 20.500l1.300-4.300A8.700 8.700 0 1 1 8 19.400z"/><path d="M8.800 8.300c-.4 3.600 3.300 7.300 6.900 6.900l.6-1.900-2.100-1-1 .9c-1-.5-1.900-1.400-2.400-2.400l.9-1-1-2.100z"/></svg><span data-t="send"></span></a>
+      <small><span data-t="note"></span> <b dir="ltr">+91 95994 74791</b></small></div>
+  </div></div></div></section>
+
+<style>
+#know{background:var(--ivory);color:var(--green);padding-block:42px 46px}#know ul{display:grid;gap:12px 40px;margin-top:20px;font-size:17px}@media(min-width:720px){#know ul{grid-template-columns:1fr 1fr}}
+#know li{display:flex;align-items:baseline}#know li::before{flex:none;background:#8a6420}
+footer{background:var(--night);padding-block:30px;text-align:center;color:var(--soft)}footer img{height:70px;width:auto;margin:0 auto}
+</style>
+<section id="know"><div class="in"><h2 data-t="h3"></h2><ul id="rules"></ul></div></section>
+<footer><div class="in"><img src="img/logo.webp" alt="12 Stories" width="440" height="140"></div></footer>
+</main>
+
+<script>
+{
+/* ---- OWNER: put your 15-day and 1-month prices here (numbers only). While one is null, guests are told the price comes on WhatsApp. ---- */
+const RATES={winter:{night:2800,d15:null,month:null},opera:{night:3499,d15:null,month:null}};
+const WA='919599474791',EXTRA=750;
+const STAY={winter:{en:'Winter Collection',sec:52,max:2,pics:4,f:['bed','ac','tv','wifi','kit','fr','wash','hot','park']},opera:{en:'Opera Collection',sec:51,max:6,pics:4,f:['bed','sofa','balc','ac','wifi','kit','desk','hot','park']}};
+const L={
+en:{n:'English',hi:'Welcome',ask:'Tap your language',h1:'Choose your stay',sub:'The whole studio is yours. Prices are in Indian rupees (₹).',winter:'The Winter Collection',opera:'The Opera Collection',sec:'Sector',per:'per night + taxes',pick:'Choose this',on:'Chosen',h2:'How long will you stay?',day:'Per day',d15:'15 days',month:'1 month',soon:'We send you this price on WhatsApp',tot:'total + taxes',tax:'+ taxes',inn:'Check-in date',nights:'Nights',guests:'Guests',max:'Up to',extra:'per extra guest after 2',name:'Your name',send:'Send on WhatsApp',note:'WhatsApp opens with your choice written in English. Press send there. Our number:',h3:'Good to know',
+f:{bed:'Queen bed',ac:'Air conditioning',tv:'TV with Netflix',wifi:'Wi-Fi',kit:'Kitchen',fr:'Fridge, microwave, kettle',wash:'Washing machine',hot:'Hot water',park:'Free parking',sofa:'Sofa',balc:'Balcony',desk:'Work desk'},
+r:['Check-in from 2 PM, check-out by 10 AM','Pay half in advance to hold your dates','Bookings are non-refundable','Photo ID for every guest. From abroad, bring your passport','Taxes are added to the prices shown','No parties. Quiet hours 10 PM to 8 AM']},
+ar:{n:'العربية',hi:'أهلاً وسهلاً',ask:'اختر لغتك',h1:'اختر مكان إقامتك',sub:'الاستوديو بالكامل لك وحدك. الأسعار بالروبية الهندية (₹).',winter:'مجموعة وينتر',opera:'مجموعة أوبرا',sec:'القطاع',per:'لليلة الواحدة + الضرائب',pick:'اختر هذا',on:'تم الاختيار',h2:'كم ستكون مدة إقامتك؟',day:'باليوم',d15:'15 يوماً',month:'شهر واحد',soon:'نرسل لك هذا السعر عبر واتساب',tot:'المجموع + الضرائب',tax:'+ الضرائب',inn:'تاريخ الوصول',nights:'عدد الليالي',guests:'عدد الضيوف',max:'الحد الأقصى',extra:'لكل ضيف إضافي بعد ضيفين',name:'اسمك',send:'أرسل عبر واتساب',note:'سيفتح واتساب ورسالتك مكتوبة بالإنجليزية. اضغط إرسال هناك. رقمنا:',h3:'معلومات مهمة',
+f:{bed:'سرير كوين',ac:'تكييف هواء',tv:'تلفاز مع نتفليكس',wifi:'واي فاي',kit:'مطبخ',fr:'ثلاجة وميكروويف وغلاية',wash:'غسالة ملابس',hot:'ماء ساخن',park:'موقف سيارات مجاني',sofa:'أريكة',balc:'شرفة',desk:'مكتب للعمل'},
+r:['تسجيل الوصول من الساعة 2 ظهراً والمغادرة حتى الساعة 10 صباحاً','ادفع نصف المبلغ مقدماً لتثبيت الحجز','الحجوزات غير قابلة للاسترداد','هوية رسمية بصورة لكل ضيف، وجواز السفر للقادمين من خارج الهند','تضاف الضرائب إلى الأسعار المعروضة','ممنوع إقامة الحفلات. الهدوء من 10 مساءً حتى 8 صباحاً']},
+ru:{n:'Русский',hi:'Добро пожаловать',ask:'Выберите язык',h1:'Выберите жильё',sub:'Вся студия только для вас. Цены в индийских рупиях (₹).',winter:'Коллекция Winter',opera:'Коллекция Opera',sec:'Сектор',per:'за ночь + налоги',pick:'Выбрать',on:'Выбрано',h2:'На какой срок вы приехали?',day:'Посуточно',d15:'15 дней',month:'1 месяц',soon:'Эту цену мы пришлём вам в WhatsApp',tot:'всего + налоги',tax:'+ налоги',inn:'Дата заезда',nights:'Ночей',guests:'Гостей',max:'Максимум',extra:'за каждого гостя сверх двух',name:'Ваше имя',send:'Отправить в WhatsApp',note:'Откроется WhatsApp с готовым сообщением на английском. Нажмите там «Отправить». Наш номер:',h3:'Полезно знать',
+f:{bed:'Двуспальная кровать',ac:'Кондиционер',tv:'Телевизор с Netflix',wifi:'Wi-Fi',kit:'Кухня',fr:'Холодильник, микроволновка, чайник',wash:'Стиральная машина',hot:'Горячая вода',park:'Бесплатная парковка',sofa:'Диван',balc:'Балкон',desk:'Рабочий стол'},
+r:['Заезд с 14:00, выезд до 10:00','Предоплата 50% закрепляет ваши даты','Оплата за бронирование не возвращается','Удостоверение с фото для каждого гостя. Гостям из-за рубежа нужен паспорт','Налоги добавляются к указанным ценам','Без вечеринок. Тихие часы с 22:00 до 8:00']},
+kk:{n:'Қазақша',hi:'Қош келдіңіз',ask:'Тіліңізді таңдаңыз',h1:'Тұратын жеріңізді таңдаңыз',sub:'Бүкіл студия тек сізге беріледі. Бағалар үнді рупиясымен (₹).',winter:'Winter жинағы',opera:'Opera жинағы',sec:'Сектор',per:'бір түнге + салық',pick:'Осыны таңдау',on:'Таңдалды',h2:'Қанша уақыт тұрасыз?',day:'Күндік',d15:'15 күн',month:'1 ай',soon:'Бұл бағаны WhatsApp арқылы жібереміз',tot:'барлығы + салық',tax:'+ салық',inn:'Келу күні',nights:'Түн саны',guests:'Қонақ саны',max:'Ең көбі',extra:'екі қонақтан кейінгі әр қонаққа',name:'Атыңыз',send:'WhatsApp арқылы жіберу',note:'WhatsApp ағылшынша дайын хабарламамен ашылады. Сол жерде жіберу түймесін басыңыз. Біздің нөмір:',h3:'Білген жөн',
+f:{bed:'Екі кісілік төсек',ac:'Кондиционер',tv:'Netflix бар теледидар',wifi:'Wi-Fi',kit:'Ас үй',fr:'Тоңазытқыш, микротолқынды пеш, шәйнек',wash:'Кір жуғыш машина',hot:'Ыстық су',park:'Тегін автотұрақ',sofa:'Диван',balc:'Балкон',desk:'Жұмыс үстелі'},
+r:['Кіру 14:00-ден, шығу 10:00-ге дейін','Күндерді бекіту үшін жартысын алдын ала төлеңіз','Брондау ақысы қайтарылмайды','Әр қонаққа фотосы бар құжат керек. Шетелден келгендерге паспорт қажет','Көрсетілген бағаларға салық қосылады','Кеш өткізуге болмайды. Тыныштық уақыты 22:00–8:00']},
+uz:{n:'O‘zbekcha',hi:'Xush kelibsiz',ask:'Tilingizni tanlang',h1:'Turar joyingizni tanlang',sub:'Butun studiya faqat sizniki. Narxlar hind rupiyasida (₹).',winter:'Winter to‘plami',opera:'Opera to‘plami',sec:'Sektor',per:'bir kecha + soliq',pick:'Shuni tanlash',on:'Tanlandi',h2:'Qancha vaqt turasiz?',day:'Kunlik',d15:'15 kun',month:'1 oy',soon:'Bu narxni WhatsApp orqali yuboramiz',tot:'jami + soliq',tax:'+ soliq',inn:'Kelish sanasi',nights:'Kechalar soni',guests:'Mehmonlar soni',max:'Ko‘pi bilan',extra:'ikkitadan ortiq har bir mehmon uchun',name:'Ismingiz',send:'WhatsApp orqali yuborish',note:'WhatsApp inglizcha tayyor xabar bilan ochiladi. U yerda yuborish tugmasini bosing. Raqamimiz:',h3:'Bilib qo‘ying',
+f:{bed:'Ikki kishilik karavot',ac:'Konditsioner',tv:'Netflix bilan televizor',wifi:'Wi-Fi',kit:'Oshxona',fr:'Muzlatkich, mikroto‘lqinli pech, choynak',wash:'Kir yuvish mashinasi',hot:'Issiq suv',park:'Bepul avtoturargoh',sofa:'Divan',balc:'Balkon',desk:'Ish stoli'},
+r:['Kirish 14:00 dan, chiqish 10:00 gacha','Sanalarni band qilish uchun yarmini oldindan to‘lang','Bron uchun to‘lov qaytarilmaydi','Har bir mehmon uchun fotosuratli hujjat. Chet eldan kelganlarga pasport kerak','Ko‘rsatilgan narxlarga soliq qo‘shiladi','Bazm o‘tkazish mumkin emas. Tinchlik vaqti 22:00–8:00']},
+fa:{n:'فارسی',hi:'خوش آمدید',ask:'زبان خود را انتخاب کنید',h1:'محل اقامت خود را انتخاب کنید',sub:'تمام استودیو فقط برای شماست. قیمت‌ها به روپیه هند (₹) است.',winter:'مجموعه وینتر',opera:'مجموعه اپرا',sec:'سکتور',per:'برای هر شب + مالیات',pick:'انتخاب این',on:'انتخاب شد',h2:'چه مدت می‌مانید؟',day:'روزانه',d15:'15 روز',month:'1 ماه',soon:'این قیمت را در واتساپ برایتان می‌فرستیم',tot:'مجموع + مالیات',tax:'+ مالیات',inn:'تاریخ ورود',nights:'تعداد شب‌ها',guests:'تعداد مهمانان',max:'حداکثر',extra:'برای هر مهمان اضافه بر دو نفر',name:'نام شما',send:'ارسال در واتساپ',note:'واتساپ با پیام آماده به انگلیسی باز می‌شود. آنجا دکمه ارسال را بزنید. شماره ما:',h3:'خوب است بدانید',
+f:{bed:'تخت دونفره',ac:'کولر گازی',tv:'تلویزیون با نتفلیکس',wifi:'وای‌فای',kit:'آشپزخانه',fr:'یخچال، مایکروویو، کتری',wash:'ماشین لباسشویی',hot:'آب گرم',park:'پارکینگ رایگان',sofa:'مبل',balc:'بالکن',desk:'میز کار'},
+r:['ورود از ساعت 14:00، خروج تا ساعت 10:00','برای قطعی شدن تاریخ، نصف مبلغ را پیش‌پرداخت کنید','مبلغ رزرو قابل بازگشت نیست','کارت شناسایی عکس‌دار برای هر مهمان. مهمانان خارجی گذرنامه بیاورند','مالیات به قیمت‌های نمایش داده‌شده اضافه می‌شود','برگزاری مهمانی ممنوع است. ساعات سکوت 22:00 تا 8:00']},
+hi:{n:'हिन्दी',hi:'आपका स्वागत है',ask:'अपनी भाषा चुनें',h1:'अपना स्टे चुनें',sub:'पूरा स्टूडियो सिर्फ़ आपका। कीमतें भारतीय रुपये (₹) में हैं।',winter:'विंटर कलेक्शन',opera:'ओपेरा कलेक्शन',sec:'सेक्टर',per:'प्रति रात + टैक्स',pick:'इसे चुनें',on:'चुन लिया',h2:'आप कितने दिन रुकेंगे?',day:'प्रतिदिन',d15:'15 दिन',month:'1 महीना',soon:'यह कीमत हम आपको WhatsApp पर भेजेंगे',tot:'कुल + टैक्स',tax:'+ टैक्स',inn:'चेक-इन की तारीख',nights:'कितनी रातें',guests:'कितने मेहमान',max:'अधिकतम',extra:'2 के बाद हर अतिरिक्त मेहमान',name:'आपका नाम',send:'WhatsApp पर भेजें',note:'WhatsApp खुलेगा, संदेश अंग्रेज़ी में लिखा होगा। वहाँ भेजें दबाएँ। हमारा नंबर:',h3:'ज़रूरी बातें',
+f:{bed:'क्वीन बेड',ac:'एसी',tv:'टीवी, Netflix के साथ',wifi:'वाई-फ़ाई',kit:'किचन',fr:'फ्रिज, माइक्रोवेव, केतली',wash:'वॉशिंग मशीन',hot:'गर्म पानी',park:'मुफ़्त पार्किंग',sofa:'सोफ़ा',balc:'बालकनी',desk:'काम करने की मेज़'},
+r:['चेक-इन दोपहर 2 बजे से, चेक-आउट सुबह 10 बजे तक','तारीख पक्की करने के लिए आधा भुगतान पहले करें','बुकिंग का पैसा वापस नहीं होता','हर मेहमान का फोटो पहचान पत्र। विदेशी मेहमान पासपोर्ट लाएँ','दिखाई गई कीमतों पर टैक्स अलग से लगेगा','पार्टी की अनुमति नहीं। रात 10 से सुबह 8 बजे तक शांति रखें']},
+fr:{n:'Français',hi:'Bienvenue',ask:'Choisissez votre langue',h1:'Choisissez votre séjour',sub:'Le studio entier est à vous. Prix en roupies indiennes (₹).',winter:'La collection Winter',opera:'La collection Opera',sec:'Secteur',per:'par nuit + taxes',pick:'Choisir',on:'Choisi',h2:'Combien de temps restez-vous ?',day:'À la journée',d15:'15 jours',month:'1 mois',soon:'Nous vous envoyons ce prix sur WhatsApp',tot:'au total + taxes',tax:'+ taxes',inn:'Date d’arrivée',nights:'Nuits',guests:'Personnes',max:'Maximum',extra:'par personne en plus de deux',name:'Votre nom',send:'Envoyer sur WhatsApp',note:'WhatsApp s’ouvre avec votre choix écrit en anglais. Appuyez sur envoyer. Notre numéro :',h3:'Bon à savoir',
+f:{bed:'Lit double',ac:'Climatisation',tv:'Télévision avec Netflix',wifi:'Wi-Fi',kit:'Cuisine',fr:'Réfrigérateur, micro-ondes, bouilloire',wash:'Lave-linge',hot:'Eau chaude',park:'Parking gratuit',sofa:'Canapé',balc:'Balcon',desk:'Bureau'},
+r:['Arrivée dès 14 h, départ avant 10 h','Payez la moitié à l’avance pour bloquer vos dates','Les réservations ne sont pas remboursables','Pièce d’identité avec photo pour chaque personne. Passeport si vous venez de l’étranger','Les taxes s’ajoutent aux prix affichés','Pas de fêtes. Calme de 22 h à 8 h']}};
+const EN={ar:'Arabic',en:'English',ru:'Russian',kk:'Kazakh',uz:'Uzbek',fa:'Persian / Dari',hi:'Hindi',fr:'French'},ORDER=['ar','en','ru','kk','uz','fa','hi','fr'];
+const $=i=>document.getElementById(i),m=x=>'₹'+x.toLocaleString('en-IN'),ltr=x=>`<bdi dir="ltr">${x}</bdi>`,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const S={lang:'',stay:'winter',len:'night',n:1,g:2};
+const LEN=[['night','1','day'],['d15','15','d15'],['month','30','month']];
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',back=arrow.replace('M9 5l7 7-7 7','M15 5l-7 7 7 7');
+
+$('wins').innerHTML=ORDER.map((k,i)=>`<button type="button" class="win" data-l="${k}" lang="${k}" style="left:${i%2?66.6:6}%;top:${[14.2,27,40.2,53.2][i>>1]}%"><b>${L[k].n}</b></button>`).join('');
+$('date').value=$('date').min=iso(new Date());
+
+function words(){
+  const t=L[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=/ar|fa/.test(S.lang)?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('langname').textContent=t.n;
+  $('cards').innerHTML=Object.entries(STAY).map(([k,s])=>`<article class="card" data-c="${k}"><div class="arch" dir="ltr"><div class="roll" dir="ltr" tabindex="0" role="group" aria-label="${t[k]}">${Array.from({length:s.pics},(_,i)=>`<img src="img/${k[0]}${i+1}.jpg" alt="${t[k]} ${i+1}" ${i?'loading="lazy"':''}>`).join('')}</div><button type="button" class="nav p" data-go="-1" aria-label="‹">${back}</button><button type="button" class="nav n" data-go="1" aria-label="›">${arrow}</button></div>
+  <div class="sill"><div class="top"><img src="img/${k}.webp" alt=""><div><h3>${t[k]}</h3><p>${t.sec} ${s.sec}</p><p class="price">${ltr(m(RATES[k].night))}</p><small>${t.per}</small></div></div><ul>${s.f.map(f=>`<li>${t.f[f]}</li>`).join('')}</ul><button type="button" class="pick"></button></div></article>`).join('');
+  $('btns').innerHTML=LEN.map(([k,d,w])=>`<button type="button" data-len="${k}"><i>${d}</i>${t[w]}</button>`).join('');
+  $('rules').innerHTML=t.r.map(x=>`<li>${x}</li>`).join('');paint()}
+
+function paint(){
+  const t=L[S.lang],s=STAY[S.stay],r=RATES[S.stay],p=r[S.len],day=S.len==='night';S.g=Math.min(S.g,s.max);
+  document.querySelectorAll('.card').forEach(c=>{const on=c.dataset.c===S.stay,b=c.querySelector('.pick');c.classList.toggle('on',on);b.textContent=on?'✓ '+t.on:t.pick;b.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('[data-len]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.len===S.len));
+  $('led').innerHTML=p?`<b>${ltr(m(p))}</b><span>${day?t.per:t[S.len]+' '+t.tax}</span>`:`<b class="t">${t.soon}</b>`;
+  $('nrow').hidden=!day;$('n').textContent=S.n;$('g').textContent=S.g;
+  $('gnote').innerHTML=`${t.max} ${s.max}`+(s.max>2?`<br>${ltr(m(EXTRA))} ${t.extra}`:'');
+  const dis=(k,v)=>document.querySelector(`[data-s="${k}"]`).disabled=v;dis('n-',S.n<2);dis('n+',S.n>13);dis('g-',S.g<2);dis('g+',S.g>=s.max);
+  $('s1').textContent=t[S.stay]+' · '+(day?`${t.nights}: ${S.n}`:t[S.len]);
+  $('s2').innerHTML=p?(day&&S.n>1?`${ltr(`${m(p)} × ${S.n} = ${m(p*S.n)}`)} ${t.tax}`:`${ltr(m(p))} ${t.tax}`):t.soon;
+  const d=$('date').value,[y,mo,da]=d.split('-').map(Number),when=d?new Date(y,mo-1,da).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'not decided',who=$('name').value.trim(),x=S.g-2;
+  const msg=['Hi 12 Stories, I scanned your QR code.','',`Stay: ${s.en}, Sector ${s.sec}`,`Length: ${day?S.n+(S.n>1?' nights':' night'):S.len==='d15'?'15 days':'1 month'}`,`Check-in: ${when}`,`Guests: ${S.g}${x>0?` (${x} extra at ${m(EXTRA)} each)`:''}`,`Price: ${p?(day&&S.n>1?`${m(p)} x ${S.n} = ${m(p*S.n)}`:m(p))+' + taxes':'please send me the '+(S.len==='d15'?'15-day':'monthly')+' price'}`,...(who?[`Name: ${who}`]:[]),`My language: ${EN[S.lang]}`].join('\n');
+  $('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg)}
+
+function open(k,quick){
+  if(!L[k])return;S.lang=k;words();
+  const show=()=>{$('door').hidden=true;$('door').classList.remove('go');$('app').hidden=false;scrollTo({top:0,behavior:'instant'})};
+  if(quick||calm)return show();
+  document.querySelector(`.win[data-l="${k}"]`).classList.add('on');$('door').classList.add('go');setTimeout(show,950)}
+function lobby(){$('app').hidden=true;$('door').hidden=false;document.documentElement.dir='ltr';document.querySelectorAll('.win').forEach(w=>w.classList.remove('on'));scrollTo({top:0,behavior:'instant'})}
+function route(){const k=location.hash.slice(1);if(L[k]){if(k!==S.lang||$('app').hidden)open(k,true)}else if(!k)lobby()}
+
+document.addEventListener('click',e=>{
+  const w=e.target.closest('.win');if(w){open(w.dataset.l);history.replaceState(null,'','#'+w.dataset.l);return}
+  if(e.target.closest('#lang')){history.replaceState(null,'',location.pathname+location.search);lobby();return}
+  const g=e.target.closest('[data-go]');if(g){const r=g.parentElement.querySelector('.roll'),n=r.children.length,i=(Math.round(r.scrollLeft/r.clientWidth)+ +g.dataset.go+n)%n;r.scrollTo({left:i*r.clientWidth,behavior:calm?'auto':'smooth'});return}
+  const c=e.target.closest('.pick');if(c){S.stay=c.closest('.card').dataset.c;paint();$('plan').scrollIntoView();return}
+  const b=e.target.closest('[data-len]');if(b){S.len=b.dataset.len;paint();return}
+  const s=e.target.closest('[data-s]');if(s){const[k,o]=s.dataset.s;S[k]+=o==='+'?1:-1;paint()}});
+document.addEventListener('keydown',e=>{if(e.target.classList.contains('roll')&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();e.target.parentElement.querySelector(e.key==='ArrowRight'?'.n':'.p').click()}});
+$('date').addEventListener('input',paint);$('name').addEventListener('input',paint);addEventListener('hashchange',route);
+
+let turn=1;const say=()=>{const k=ORDER[turn++%ORDER.length];$('hi').textContent=L[k].hi;$('hi').lang=k;const a=$('ask').firstElementChild;a.textContent=L[k].ask;a.lang=k;a.dir='auto'};
+if(!calm)setInterval(()=>{if($('door').hidden||$('door').classList.contains('go'))return;$('hi').style.opacity=0;setTimeout(()=>{say();$('hi').style.opacity=''},350)},2400);
+const hot=window.claude?.hot,boot=d=>{if(d?.lang&&L[d.lang]){Object.assign(S,d.S);$('date').value=d.date||'';$('name').value=d.name||'';open(d.lang,true)}else route()};
+hot?.snapshot?.(()=>({lang:$('app').hidden?'':S.lang,S:{...S},date:$('date').value,name:$('name').value}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
